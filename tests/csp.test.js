@@ -52,3 +52,14 @@ test('pinch-zoom is not disabled for the page (WCAG 1.4.4)', () => {
     assert.ok(!/user-scalable\s*=\s*(no|0)/.test(vp) && !/maximum-scale\s*=\s*1(\.0*)?\b/.test(vp), `${f} blocks zoom: ${vp}`);
   }
 });
+
+test('the social preview tags point at an image that ships with the site', () => {
+  const html = read('index.html');
+  const img = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+  assert.ok(img && /^https:\/\//.test(img), 'og:image must be an absolute https URL');
+  const file = img.split('/').pop();
+  assert.ok(readFileSync(new URL('../' + file, import.meta.url)).length > 10000, `${file} is missing`);
+  assert.match(read('.github/workflows/pages.yml'), new RegExp(`\\b${file.replace('.', '\\.')}\\b`), `${file} is not deployed`);
+  for (const p of ['og:title', 'og:description', 'og:url', 'og:image:alt']) assert.match(html, new RegExp(`property="${p}"`));
+  assert.match(html, /name="twitter:card" content="summary_large_image"/);
+});

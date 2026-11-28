@@ -45,3 +45,10 @@ test('the game loads nothing from other sites, and every self-hosted font file e
   }
   assert.match(read('css/fonts/OFL.txt'), /SIL OPEN FONT LICENSE Version 1\.1/);
 });
+
+test('pinch-zoom is not disabled for the page (WCAG 1.4.4)', () => {
+  for (const f of ['index.html', 'privacy.html', 'terms.html', '404.html']) {
+    const vp = read(f).match(/<meta name="viewport" content="([^"]+)"/)[1];
+    assert.ok(!/user-scalable\s*=\s*(no|0)/.test(vp) && !/maximum-scale\s*=\s*1(\.0*)?\b/.test(vp), `${f} blocks zoom: ${vp}`);
+  }
+});

@@ -114,3 +114,8 @@ Consequences: the inbox needs watching; a change of address means updating both 
 Context: the launch check flagged `user-scalable=no`, which stops people with low vision zooming the menus and text (WCAG 1.4.4).
 Decision: drop `user-scalable=no`; the page uses `touch-action: manipulation` (pinch-zoom on, double-tap zoom off) and the game canvas keeps `touch-action: none`, so taps and swipes in play never zoom.
 Consequences: a pinch on the menus zooms them; a pinch on the running game does nothing, as before.
+
+## 2026-11-28: A social preview image from the game itself
+Context: links to the game shared in chats and social apps showed no picture.
+Decision: `og-image.jpg` (1200×630, about 125 KB) is a capture of the title scene with the menus hidden and a one-line pitch, plus Open Graph and Twitter card tags in `index.html` with absolute URLs.
+Consequences: the tags name `https://tanilancc.github.io/stickgirlrun/`, so they change with a custom domain; the image is redrawn by hand when the title scene changes.

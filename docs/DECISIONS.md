@@ -109,3 +109,8 @@ Consequences: GitHub Pages is the only third party and the privacy policy says s
 Context: parents with a privacy question rarely have a GitHub account, and the policy gave issues as the only route.
 Decision: `privacy.html` and `terms.html` give the owner's business address, info@tanilancc.com, first, with GitHub issues as a public alternative. The owner's personal address is never used on the site.
 Consequences: the inbox needs watching; a change of address means updating both pages and their effective dates.
+
+## 2026-11-28: Pinch-zoom allowed outside the play area
+Context: the launch check flagged `user-scalable=no`, which stops people with low vision zooming the menus and text (WCAG 1.4.4).
+Decision: drop `user-scalable=no`; the page uses `touch-action: manipulation` (pinch-zoom on, double-tap zoom off) and the game canvas keeps `touch-action: none`, so taps and swipes in play never zoom.
+Consequences: a pinch on the menus zooms them; a pinch on the running game does nothing, as before.

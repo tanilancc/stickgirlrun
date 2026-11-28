@@ -26,12 +26,15 @@ html, body {
   -webkit-user-select: none;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
+  /* pinch-zoom stays available on menus and text (WCAG 1.4.4); only double-tap zoom is off */
+  touch-action: manipulation;
 }
 
 canvas#game {
   position: fixed;
   inset: 0;
   display: block;
+  /* the play area takes every touch as a jump or slide, so no zoom or scroll here */
   touch-action: none;
 }
 

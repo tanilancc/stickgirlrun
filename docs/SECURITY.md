@@ -16,7 +16,7 @@ device and is shown only on that device, HTML-escaped (`esc()` in `main.js`).
 ## Third parties
 | Service | What it receives |
 |---|---|
-| GitHub Pages (hosting) | each visitor's IP address, user agent and the pages requested, like any web host |
+| GitHub Pages (hosting, at `play.tanilancc.com`) | each visitor's IP address, user agent and the pages requested, like any web host |
 
 Nothing else is loaded from outside: no scripts from CDNs, no trackers, no embeds.
 The fonts (Fraunces, Barlow Condensed, Caveat; SIL Open Font License, `css/fonts/OFL.txt`) are
@@ -62,3 +62,12 @@ None. The deploy uses GitHub's built-in, short-lived workflow token. No API keys
 - Never add inline `<script>` or `style="..."` attributes in `index.html` or in HTML built by `src/`; use classes in `css/style.css` (setting `el.style.x` from JS is fine).
 - Editing the `<style>` block in `privacy.html`, `terms.html` or `404.html` changes its hash: recompute the `sha256-` value in that page's CSP, or the page loses its styling.
 - Fonts are local (`font-src 'self'`). A new font goes in `css/fonts/` with its license added to `OFL.txt`; never load one from a CDN.
+
+## Domain
+- `play.tanilancc.com` is a CNAME to `tanilancc.github.io`, managed at Cloudflare with the proxy **off**
+  ("DNS only"): Cloudflare answers DNS lookups but never sees players' traffic, so it is not a third
+  party that receives visitor data. Turning the proxy on would change that and needs a privacy-policy update.
+- `tanilancc.com` is verified in the owner's GitHub Pages settings, so no other GitHub account can
+  serve a site on its subdomains (protects against subdomain takeover).
+- HTTPS uses GitHub's certificate for `play.tanilancc.com`; "Enforce HTTPS" is on in the repo's Pages settings.
+- If the domain is ever dropped, delete the CNAME at Cloudflare first, then clear the custom domain on GitHub.

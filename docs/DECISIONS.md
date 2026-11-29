@@ -129,3 +129,8 @@ Consequences: crawlers read `robots.txt` only at a domain's root, so on `tanilan
 Context: 2 of 4 deploys failed with "No artifacts named github-pages were found", although tests and the upload had succeeded: the deploy step asked for the artifact a second after uploading it, in the same job, and a re-run failed the same way.
 Decision: follow GitHub's Pages starter workflow: a `build` job collects and uploads the site, and a `deploy` job (needing `build`) configures Pages and deploys. The deploy job holds only `pages: write` and `id-token: write`.
 Consequences: one more short job per deploy; the deploy no longer races the artifact listing.
+
+## 2026-11-29: The game moves to play.tanilancc.com
+Context: the launch check's last item was a custom domain; the owner already has tanilancc.com on Cloudflare.
+Decision: a CNAME `play` → `tanilancc.github.io` at Cloudflare with the proxy off ("DNS only"), the custom domain set in the repo's Pages settings, `tanilancc.com` verified on GitHub, and HTTPS enforced. Every absolute link (preview tags, sitemap, robots.txt) and the 404 page's root-relative links now use the new address; the site is served at `/`, not `/stickgirlrun/`.
+Consequences: robots.txt now sits at a domain root, so crawlers read it. Old `tanilancc.github.io/stickgirlrun/` links redirect. A test keeps the old address out of the shipped pages.

@@ -124,3 +124,8 @@ Consequences: the tags name `https://tanilancc.github.io/stickgirlrun/`, so they
 Context: the launch check found neither file.
 Decision: `sitemap.xml` lists the game, privacy and terms pages; `robots.txt` allows everything and names the sitemap. Both are deployed.
 Consequences: crawlers read `robots.txt` only at a domain's root, so on `tanilancc.github.io/stickgirlrun/` it has no effect until the game has its own domain; until then the sitemap is submitted in Google Search Console and Bing Webmaster Tools. Both files hold absolute URLs that change with a custom domain, and `lastmod` should be bumped when those pages change.
+
+## 2026-11-29: Separate build and deploy jobs for Pages
+Context: 2 of 4 deploys failed with "No artifacts named github-pages were found", although tests and the upload had succeeded: the deploy step asked for the artifact a second after uploading it, in the same job, and a re-run failed the same way.
+Decision: follow GitHub's Pages starter workflow: a `build` job collects and uploads the site, and a `deploy` job (needing `build`) configures Pages and deploys. The deploy job holds only `pages: write` and `id-token: write`.
+Consequences: one more short job per deploy; the deploy no longer races the artifact listing.

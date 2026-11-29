@@ -118,7 +118,11 @@ export class EndlessTrack {
     const hearts = L.pickups.length;
     const heartOk = () => tier > 0.9 && !this.heartLegs.has(leg);
     placePattern(b, this.rng, stage, this.diff, speed, tier, this.recent, heartOk);
-    if (L.pickups.length > hearts) this.heartLegs.add(leg);
+    if (L.pickups.length > hearts) {
+      this.heartLegs.add(leg);
+      // one-hit modes have no heart to win back; the slot is still used so the road is unchanged
+      if (this.diff.hearts <= 1) L.pickups.length = hearts;
+    }
   }
 
   /** A breather, then a hop across a gap into the next landscape, past its signpost. */

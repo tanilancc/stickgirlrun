@@ -49,8 +49,9 @@ export class World {
     this.falls = 0;
     this.combo = 0;
     this.comboT = 0;
-    // An endless run needs an end, so even kids get a (generous) number of hearts there.
-    const endlessHearts = this.diff.id === 'kids' ? (mode === 'duo' ? 7 : 5) : mode === 'duo' ? 5 : 3;
+    // An endless run needs an end, so even kids get a (generous) number of hearts there;
+    // Teen / Adult is one-hit everywhere, the endless road included.
+    const endlessHearts = this.diff.id === 'kids' ? (mode === 'duo' ? 7 : 5) : this.diff.hearts;
     this.maxHearts = invincible ? Infinity : endless ? endlessHearts : mode === 'duo' ? this.diff.duoHearts : this.diff.hearts;
     this.hearts = this.maxHearts;
     this.listeners = [];

@@ -127,10 +127,19 @@ function bindChoice(groupId, key) {
   group.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
+    const before = store.settings[key];
     store.settings[key] = b.dataset.value;
     save(store);
     audio.click();
     sync();
+    // the demo behind the title runs whoever was chosen: one runner or both
+    if (key === 'runner' && before !== b.dataset.value && app.attract && !app.switching) {
+      app.switching = true;
+      fadeThrough(() => {
+        app.switching = false;
+        if (app.attract) startAttract(app.attractIdx, runningTeam());
+      });
+    }
   });
   sync();
 }
@@ -316,7 +325,8 @@ function openMap() {
 
 // ---------------------------------------------------------------- attract mode
 
-/** Attract mode shows the player's own pair first, then random pairs from the cast. */
+/** Attract mode shows the player's own runner (or pair) first, then random cast members,
+ *  one or two at a time to match the "Who runs" choice. */
 function randomPair() {
   const pick = () => ROSTER_ORDER[Math.floor(Math.random() * ROSTER_ORDER.length)];
   const a = pick();
@@ -325,11 +335,15 @@ function randomPair() {
   return [a, b];
 }
 
+function randomTeam() {
+  return store.settings.runner === 'duo' ? randomPair() : [randomPair()[0]];
+}
+
 function startAttract(i, team = null) {
   app.attract = true;
   app.attractIdx = i % STAGES.length;
   app.attractT = 0;
-  const w = new World({ stageIndex: app.attractIdx, diffId: 'adult', team: team || randomPair(), autopilot: true, invincible: true });
+  const w = new World({ stageIndex: app.attractIdx, diffId: 'adult', team: team || randomTeam(), autopilot: true, invincible: true });
   app.world = w;
   renderer.setWorld(w);
   input.enabled = false;
@@ -663,7 +677,7 @@ function showEnding(s, chapter = 0) {
 function backToMap() {
   fadeThrough(() => {
     input.enabled = false;
-    startAttract(app.world && !app.world.endless ? app.world.stageIndex : 0, store.settings.team);
+    startAttract(app.world && !app.world.endless ? app.world.stageIndex : 0, runningTeam());
     openMap();
   });
 }
@@ -734,7 +748,7 @@ function closeCast() {
   const changed = store.settings.team.join() !== cast.before;
   if (changed) {
     fadeThrough(() => {
-      startAttract(app.attractIdx, store.settings.team);
+      startAttract(app.attractIdx, runningTeam());
       showScreen('title');
     });
   } else showScreen('title');
@@ -885,7 +899,7 @@ function tick(now) {
   requestAnimationFrame(tick);
 }
 
-startAttract(0, store.settings.team);
+startAttract(0, runningTeam());
 syncWho();
 showScreen('title');
 requestAnimationFrame(tick);

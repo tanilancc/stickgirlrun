@@ -282,8 +282,8 @@ ending screens. It is one unbroken road through all fifty-one landscapes, in ord
   hand-lettered signpost. The sky, weather, music and ambience cross-fade as you go.
 - Speed keeps climbing landscape after landscape, then holds at a cap a person can still react
   to: 690 for Teen / Adult and 500 for Kids.
-- An endless run needs an end, so hearts are limited (Kids 5, Teen / Adult 3, more in duo).
-  One heart pickup appears per landscape, on top of a tall obstacle.
+- An endless run needs an end: Kids get 5 hearts (7 in duo), with one heart pickup per landscape
+  on top of a tall obstacle; Teen / Adult is one hit, as everywhere else.
 - Your score is the distance in metres. Your best is saved per difficulty and planted as a
   **BEST** flag on the road, so you can see yourself beat it.
 - The road is generated a few seconds ahead of the runners and forgotten behind them, so memory
@@ -296,8 +296,8 @@ ending screens. It is one unbroken road through all fifty-one landscapes, in ord
 | Speed | about 20% slower, gentle ramp | full speed, ramps up through the stage |
 | Hazards | fewer and further apart, no moving hazards | denser patterns, rollers, falling icicles |
 | Jumping | every tap is a full jump | tap for a hop, hold for a full jump |
-| Getting hit | spill a few coins, keep going | lose a heart (3 solo, 5 shared in duo) |
-| Falling in a pit | float back up under an umbrella | costs a heart, then the umbrella |
+| Getting hit | spill a few coins, keep going | the run ends; **Try again** restarts the stage (in duo, either runner's hit ends it) |
+| Falling in a pit | float back up under an umbrella | the run ends, same as a hit |
 
 ## Controls
 

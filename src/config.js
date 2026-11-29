@@ -61,8 +61,9 @@ export const DIFFICULTY = Object.freeze({
     rampMul: 1,
     lengthMul: 1,
     density: 1,
-    hearts: 3,
-    duoHearts: 5,
+    // one hit or one fall ends the run; "Try again" restarts the stage from the beginning
+    hearts: 1,
+    duoHearts: 1,
     variableJump: true,
     coyote: 0.1,
     hazardInset: 3,

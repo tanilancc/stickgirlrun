@@ -596,6 +596,9 @@ export function buildLevel(stage, diff) {
     const heartOk = () => diff.id !== 'kids' && tier > 1.2 && L.pickups.length < 2;
     placePattern(b, rng, stage, diff, speed, tier, recent, heartOk);
   }
+  // One-hit modes have no heart to win back. The generator still places (and draws random
+  // numbers for) the hearts and then drops them, so the layout of every level stays the same.
+  if (diff.hearts <= 1) L.pickups = L.pickups.filter((p) => p.type !== 'heart');
   // A long pattern can run past the nominal length: the finish line always sits on the
   // final, hazard-free stretch of ground.
   L.length = L.finishX = Math.round(Math.max(length, b.x + 320));

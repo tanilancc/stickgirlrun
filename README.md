@@ -22,7 +22,7 @@ faster **Teen / Adult** mode.
 
 ## Play it
 
-**Online:** <https://tanilancc.github.io/stickgirlrun/> (deployed by GitHub Pages from `main`).
+**Online:** <https://play.tanilancc.com/> (deployed by GitHub Pages from `main`; the old `tanilancc.github.io/stickgirlrun/` address redirects there).
 
 **Locally:** there is no build step and no dependencies. ES modules need to be served over HTTP:
 
@@ -38,7 +38,7 @@ and no `.env` to configure.
 difficulties (about a minute).
 
 **Try any stage without playing through:** add `?unlock=all` to the address, for example
-<https://tanilancc.github.io/stickgirlrun/?unlock=all> or <http://localhost:8080/?unlock=all>.
+<https://play.tanilancc.com/?unlock=all> or <http://localhost:8080/?unlock=all>.
 It opens every stage and the endless road on both difficulties, keeps any stars already earned,
 and is saved in that browser, so it lasts after you take it off the address again. To start
 over, clear the site's data in the browser.

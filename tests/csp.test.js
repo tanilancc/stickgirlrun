@@ -69,7 +69,7 @@ test('the sitemap lists only pages that exist and ship, and robots.txt points at
   const deploy = read('.github/workflows/pages.yml');
   const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   assert.ok(locs.length >= 3);
-  const base = 'https://tanilancc.github.io/stickgirlrun/';
+  const base = 'https://play.tanilancc.com/';
   for (const u of locs) {
     assert.ok(u.startsWith(base), `${u} is outside the site`);
     const file = u.slice(base.length) || 'index.html';
@@ -78,4 +78,12 @@ test('the sitemap lists only pages that exist and ship, and robots.txt points at
   }
   for (const f of ['sitemap.xml', 'robots.txt']) assert.ok(deploy.includes(f), `${f} is not deployed`);
   assert.match(read('robots.txt'), new RegExp(`^Sitemap: ${base}sitemap\\.xml$`, 'm'));
+});
+
+test('shipped pages use the play.tanilancc.com address, not the old github.io path', () => {
+  for (const f of ['index.html', 'privacy.html', 'terms.html', '404.html', 'sitemap.xml', 'robots.txt']) {
+    const s = read(f);
+    assert.ok(!s.includes('tanilancc.github.io/stickgirlrun'), `${f} still uses the old address`);
+    assert.ok(!/href="\/stickgirlrun\//.test(s), `${f} links to the old /stickgirlrun/ path`);
+  }
 });

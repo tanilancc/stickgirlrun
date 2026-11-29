@@ -119,3 +119,8 @@ Consequences: a pinch on the menus zooms them; a pinch on the running game does 
 Context: links to the game shared in chats and social apps showed no picture.
 Decision: `og-image.jpg` (1200×630, about 125 KB) is a capture of the title scene with the menus hidden and a one-line pitch, plus Open Graph and Twitter card tags in `index.html` with absolute URLs.
 Consequences: the tags name `https://tanilancc.github.io/stickgirlrun/`, so they change with a custom domain; the image is redrawn by hand when the title scene changes.
+
+## 2026-11-28: sitemap.xml and robots.txt
+Context: the launch check found neither file.
+Decision: `sitemap.xml` lists the game, privacy and terms pages; `robots.txt` allows everything and names the sitemap. Both are deployed.
+Consequences: crawlers read `robots.txt` only at a domain's root, so on `tanilancc.github.io/stickgirlrun/` it has no effect until the game has its own domain; until then the sitemap is submitted in Google Search Console and Bing Webmaster Tools. Both files hold absolute URLs that change with a custom domain, and `lastmod` should be bumped when those pages change.

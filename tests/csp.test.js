@@ -63,3 +63,19 @@ test('the social preview tags point at an image that ships with the site', () =>
   for (const p of ['og:title', 'og:description', 'og:url', 'og:image:alt']) assert.match(html, new RegExp(`property="${p}"`));
   assert.match(html, /name="twitter:card" content="summary_large_image"/);
 });
+
+test('the sitemap lists only pages that exist and ship, and robots.txt points at it', () => {
+  const sm = read('sitemap.xml');
+  const deploy = read('.github/workflows/pages.yml');
+  const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.ok(locs.length >= 3);
+  const base = 'https://tanilancc.github.io/stickgirlrun/';
+  for (const u of locs) {
+    assert.ok(u.startsWith(base), `${u} is outside the site`);
+    const file = u.slice(base.length) || 'index.html';
+    assert.ok(read(file).length > 0, `${file} is missing`);
+    assert.ok(deploy.includes(file), `${file} is not deployed`);
+  }
+  for (const f of ['sitemap.xml', 'robots.txt']) assert.ok(deploy.includes(f), `${f} is not deployed`);
+  assert.match(read('robots.txt'), new RegExp(`^Sitemap: ${base}sitemap\\.xml$`, 'm'));
+});

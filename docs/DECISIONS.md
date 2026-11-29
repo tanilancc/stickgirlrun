@@ -134,3 +134,9 @@ Consequences: one more short job per deploy; the deploy no longer races the arti
 Context: the launch check's last item was a custom domain; the owner already has tanilancc.com on Cloudflare.
 Decision: a CNAME `play` → `tanilancc.github.io` at Cloudflare with the proxy off ("DNS only"), the custom domain set in the repo's Pages settings, `tanilancc.com` verified on GitHub, and HTTPS enforced. Every absolute link (preview tags, sitemap, robots.txt) and the 404 page's root-relative links now use the new address; the site is served at `/`, not `/stickgirlrun/`.
 Consequences: robots.txt now sits at a domain root, so crawlers read it. Old `tanilancc.github.io/stickgirlrun/` links redirect. A test keeps the old address out of the shipped pages.
+
+## 2026-11-29: Teen / Adult is one-hit
+Context: the owner expected a hit to end the run and send the player back to the start; Teen / Adult allowed 3 hits (5 in duo), and Kids never ends a run.
+Options: keep the rules and explain them, add a separate one-hit mode, make Teen / Adult one-hit, or make every mode one-hit.
+Decision: Teen / Adult becomes one-hit: the first hit or fall ends the run (either runner's, in duo), and **Try again** restarts the stage from the beginning. This also applies on the endless road. Heart pickups no longer appear in Teen / Adult. Kids is unchanged: gentle, no game over.
+Consequences: Teen / Adult is much harder; the autopilot test still proves every stage can be cleared without a single hit. Adult levels shift slightly because heart pickups no longer draw from the seeded generator.

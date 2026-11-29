@@ -8,7 +8,7 @@ or a laptop with nothing to install.
 
 ## Target users
 - **Kids** of around 5 to 12, in a gentle mode (slower, wider gaps, no game over).
-- **Teens and adults** in a faster mode with hearts, moving hazards and stars to chase.
+- **Teens and adults** in a faster, one-hit mode: the first hit or fall ends the run and the stage starts again, with moving hazards and stars to chase.
 - **Two players** side by side on one device (duo).
 
 **Under-13 flag:** children are a core audience. The game therefore collects nothing, sends nothing,

@@ -1,0 +1,8 @@
+# Every page may be crawled; the 404 page carries its own noindex tag.
+# Crawlers only read robots.txt at the root of a domain, so this file takes
+# effect when the game moves to its own domain. Until then the sitemap
+# below is submitted to search engines directly.
+User-agent: *
+Allow: /
+
+Sitemap: https://tanilancc.github.io/stickgirlrun/sitemap.xml

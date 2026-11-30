@@ -25,7 +25,7 @@ test('a team of two cast members runs as a duo, and one runs alone', () => {
   assert.equal(solo.maxHearts, duo.diff.hearts);
 });
 
-test('saves from before the cast keep their progress and pick Mila or Arlo', async () => {
+test('saves from before the cast keep their progress and get the default pair', async () => {
   const mem = new Map();
   globalThis.localStorage = { getItem: (k) => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)) };
   mem.set('long-run-home.v1', JSON.stringify({ settings: { runner: 'boy', diff: 'adult', muted: true }, progress: { adult: { unlocked: 4, stars: [3, 2, 1, 0, 0, 0], coins: [9, 9, 9, 0, 0, 0] } } }));
@@ -40,6 +40,12 @@ test('saves from before the cast keep their progress and pick Mila or Arlo', asy
   // an unknown runner in a saved team falls back to the default pair
   mem.set('long-run-home.v1', JSON.stringify({ settings: { runner: 'duo', team: ['nobody', 'curly'] } }));
   assert.deepEqual(load().settings.team, DEFAULT_TEAM);
+  // a save still on the old default pair (Mila and Arlo) moves to Nini and Tami...
+  mem.set('long-run-home.v1', JSON.stringify({ settings: { runner: 'a', team: ['girl', 'boy'] } }));
+  assert.deepEqual(load().settings.team, ['tutu', 'pinafore']);
+  // ...unless the player chose that pair themselves in the cast screen
+  mem.set('long-run-home.v1', JSON.stringify({ settings: { runner: 'a', team: ['girl', 'boy'], teamChosen: true } }));
+  assert.deepEqual(load().settings.team, ['girl', 'boy']);
   delete globalThis.localStorage;
 });
 

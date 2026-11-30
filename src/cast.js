@@ -132,6 +132,9 @@ export const ROSTER = {
 /** The order runners appear on the cast screen. */
 export const ROSTER_ORDER = ['girl', 'boy', 'blueshirt', 'polo', 'braids', 'curly', 'headband', 'tutu', 'pinafore', 'bluedress'];
 
-export const DEFAULT_TEAM = ['girl', 'boy'];
+// The pair a new player starts with: Nini and Tami. Mila and Arlo stay in the cast.
+export const DEFAULT_TEAM = ['tutu', 'pinafore'];
+/** The default pair before 2026-11-30, for moving untouched saves onto the new one. */
+export const OLD_DEFAULT_TEAM = ['girl', 'boy'];
 
 export const lookOf = (id) => ROSTER[id] || ROSTER.girl;

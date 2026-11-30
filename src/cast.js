@@ -2,8 +2,8 @@
 // are drawn from stick-figure portraits: round heads with faces, their own hair, glasses and
 // jewellery, and the clothes they wear in their pictures. Every look is data read by figure.js.
 //
-// Names here are placeholders that describe each portrait. Players can rename any runner on
-// the cast screen; those names stay on their own device.
+// Names are the ones the owner gave each portrait.
+// Players can rename any runner on the cast screen; those names stay on their own device.
 
 const SKIN = { a: '#c98f62', b: '#b57a50', c: '#a96e48', d: '#d29d72' };
 const HAIR = '#17110d';
@@ -13,7 +13,7 @@ export const ROSTER = {
   boy: { name: 'Arlo', tag: 'stick boy', accent: '#2f8f8a', accent2: '#e3b04b' },
 
   blueshirt: {
-    name: 'Blue Shirt',
+    name: 'Narn',
     tag: 'messy hair · printed shirt',
     accent: '#5a9ad0',
     accent2: '#e8c060',
@@ -26,7 +26,7 @@ export const ROSTER = {
     shoes: '#2a2018',
   },
   polo: {
-    name: 'Navy Polo',
+    name: 'Prut',
     tag: 'swept hair · polo shirt',
     accent: '#2e4a7a',
     accent2: '#e0b050',
@@ -39,7 +39,7 @@ export const ROSTER = {
     shoes: '#2a2018',
   },
   braids: {
-    name: 'Braids',
+    name: 'Nimi',
     tag: 'glasses · two braids · cardigan',
     accent: '#c8785a',
     accent2: '#6a8ac0',
@@ -54,7 +54,7 @@ export const ROSTER = {
     shoes: '#5a3020',
   },
   curly: {
-    name: 'Curly',
+    name: 'Sree',
     tag: 'curly hair · beard · striped polo',
     accent: '#2f7a64',
     accent2: '#e8a050',
@@ -68,7 +68,7 @@ export const ROSTER = {
     shoes: '#2a2018',
   },
   headband: {
-    name: 'Headband',
+    name: 'Ahi',
     tag: 'wavy hair · earrings · blazer',
     accent: '#c84a4a',
     accent2: '#3a4a6a',
@@ -82,7 +82,7 @@ export const ROSTER = {
     shoes: '#1a1416',
   },
   tutu: {
-    name: 'Tutu',
+    name: 'Nini',
     tag: 'pink glasses · polka dots · tutu',
     accent: '#f07aa8',
     accent2: '#9ad0e8',
@@ -97,7 +97,7 @@ export const ROSTER = {
     shoes: '#f07aa8',
   },
   pinafore: {
-    name: 'Pinafore',
+    name: 'Tami',
     tag: 'bob · bindi · hoop earrings',
     accent: '#d8a03a',
     accent2: '#d84a6a',
@@ -113,7 +113,7 @@ export const ROSTER = {
     laces: '#d84a6a',
   },
   bluedress: {
-    name: 'Blue Dress',
+    name: 'Porr',
     tag: 'ponytail · bindi · gold jewellery',
     accent: '#2a5ab0',
     accent2: '#e8b84a',

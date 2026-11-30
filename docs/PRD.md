@@ -22,7 +22,7 @@ both difficulties with **zero hits and zero falls** (`npm test`, run on every pu
 - Accounts, cloud saves, leaderboards or anything that needs a server.
 - Ads, in-app purchases, analytics or tracking.
 - Multiplayer over the network (duo is on one device only).
-- Real names or likenesses of the cast in the public repo (in-game names stay on the device).
+- Photos or likenesses of the cast in the public repo: the figures are redrawn in code, and only the first names the owner chose are used.
 
 ## Slices
 1. Core: seeded level generator, runner physics, autopilot, fairness tests. Status: done
@@ -41,8 +41,5 @@ both difficulties with **zero hits and zero falls** (`npm test`, run on every pu
 14. Privacy policy and terms of use pages, linked from the title screen. Status: done
 
 ## Open questions
-- The real names for the eight cast runners: they show placeholders (Blue Shirt, Navy Polo, Braids,
-  Curly, Headband, Tutu, Pinafore, Blue Dress) until the owner says which name goes with which figure,
-  and whether real names may go in a public repo at all.
 - Should `?unlock=all` stay in the public build, or move behind a less guessable switch?
 - A lawyer's review of `privacy.html` and `terms.html` (governing law is settled: Virginia, USA).

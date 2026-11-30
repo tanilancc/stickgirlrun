@@ -1,7 +1,7 @@
 // Progress + settings in localStorage. Every access is guarded: private windows and blocked
 // storage simply fall back to an in-memory state so the game always runs.
 
-import { ROSTER, DEFAULT_TEAM } from './cast.js';
+import { ROSTER, DEFAULT_TEAM, OLD_DEFAULT_TEAM } from './cast.js';
 import { STAGES as ALL_STAGES, INSERTED_STAGES } from './stages.js';
 
 const KEY = 'long-run-home.v1';
@@ -46,6 +46,9 @@ export function load() {
     if (!['a', 'b', 'duo'].includes(settings.runner)) settings.runner = 'a';
     const team = Array.isArray(settings.team) ? settings.team.filter((id) => ROSTER[id]) : [];
     settings.team = team.length === 2 && team[0] !== team[1] ? team : [...DEFAULT_TEAM];
+    // A save still holding the old default pair that the player never changed moves to the new
+    // default; once a player picks anyone in the cast screen, their pair is kept as chosen.
+    if (!settings.teamChosen && settings.team.join() === OLD_DEFAULT_TEAM.join()) settings.team = [...DEFAULT_TEAM];
     settings.names = settings.names && typeof settings.names === 'object' ? settings.names : {};
     return {
       order: [...IDS],

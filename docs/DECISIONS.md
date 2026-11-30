@@ -145,3 +145,13 @@ Consequences: Teen / Adult is much harder; the autopilot test still proves every
 Context: the eight cast runners showed descriptive placeholders while the owner decided on names and whether they may be public.
 Decision: the owner chose first names and matched each to its card: Narn (Blue Shirt), Prut (Navy Polo), Sree (Curly), Ahi (Headband), Nini (Tutu), Tami (Pinafore), Porr (Blue Dress), Nimi (Braids). Ids, and so saves and any names players typed, are unchanged.
 Consequences: these first names are now in the public repo and on the live site, at the owner's request. Photos and surnames stay out.
+
+## 2026-11-30: Nini and Tami are the default pair
+Context: the owner wanted their own cast on the title screen instead of Mila and Arlo, without duplicate names.
+Decision: `DEFAULT_TEAM` is Nini (tutu) and Tami (pinafore). Mila and Arlo stay the story's heroes and stay in the cast. A save still holding the old default pair moves to the new one unless the player picked a runner in the cast screen (`settings.teamChosen`).
+Consequences: the intro text and endings still tell Mila and Arlo's story; players who chose Mila and Arlo themselves keep them.
+
+## 2026-11-30: Privacy policy made precise after an outside review
+Context: a review found the policy's headline ("collects no personal information") inaccurate, because GitHub Pages logs visitors' IP addresses for security, which can be a persistent identifier under COPPA; it also flagged the public GitHub issue tracker as a privacy contact route, an over-broad worldwide-compliance claim, and missing GDPR notice details.
+Decision: rewrite `privacy.html` to say exactly what happens (nothing sent to the owner, data saved on the device, host logs IPs for security), add a UK/EU section with purpose, lawful basis, recipients, transfer, retention, rights and complaint route, note the Virginia CDPA thresholds, and make email the only privacy contact. The terms and the title-screen line ("progress stays on your device") now match.
+Consequences: the pages still are not a lawyer's work and say so; the owner's legal name is not yet in the policy.

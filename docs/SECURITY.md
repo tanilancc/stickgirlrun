@@ -16,7 +16,7 @@ device and is shown only on that device, HTML-escaped (`esc()` in `main.js`).
 ## Third parties
 | Service | What it receives |
 |---|---|
-| GitHub Pages (hosting, at `play.tanilancc.com`) | each visitor's IP address, user agent and the pages requested, like any web host |
+| GitHub Pages (hosting, at `play.tanilancc.com`) | each visitor's IP address, user agent and the pages requested; GitHub states it logs and stores visitors' IP addresses for security purposes, with its own retention |
 
 Nothing else is loaded from outside: no scripts from CDNs, no trackers, no embeds.
 The fonts (Fraunces, Barlow Condensed, Caveat; SIL Open Font License, `css/fonts/OFL.txt`) are
@@ -43,7 +43,7 @@ None. The deploy uses GitHub's built-in, short-lived workflow token. No API keys
 ## Legal pages
 - Privacy policy: [`privacy.html`](../privacy.html), linked from the title screen. Written from the
   data inventory above: nothing collected, what localStorage holds and how to delete it, GitHub Pages
-  named as the only third party, children (COPPA, GDPR) covered, contact by email at info@tanilancc.com or via GitHub issues.
+  named as the only third party, children (COPPA, GDPR) covered, contact by email at info@tanilancc.com (GitHub issues only for public bug reports).
 - Terms of use: [`terms.html`](../terms.html), linked from the title screen: free, parental
   supervision, a flashing-lights warning, fair use, Apache-2.0 code, no warranty, contact.
 - Refund policy: N/A, nothing is sold (stated in the terms).
@@ -71,3 +71,12 @@ None. The deploy uses GitHub's built-in, short-lived workflow token. No API keys
   serve a site on its subdomains (protects against subdomain takeover).
 - HTTPS uses GitHub's certificate for `play.tanilancc.com`; "Enforce HTTPS" is on in the repo's Pages settings.
 - If the domain is ever dropped, delete the CNAME at Cloudflare first, then clear the custom domain on GitHub.
+
+## Privacy policy wording (2026-11-30 revision)
+After an outside review, the policy no longer claims the game "collects nothing". It states precisely:
+the game sends nothing about players to the owner; it saves data on the device; GitHub Pages logs
+and stores IP addresses for security (a COPPA persistent identifier, used only for internal
+operations). It names the owner and contact email, explains UK/EU GDPR points (purpose, lawful basis,
+recipients, US transfer, retention, rights, complaint to the ICO) without claiming worldwide compliance,
+notes the Virginia CDPA thresholds, and uses email, not public GitHub issues, for privacy questions.
+Before publishing anything that changes network behaviour, re-check that the game contacts only GitHub Pages.

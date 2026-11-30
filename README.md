@@ -259,7 +259,7 @@ portraits: round heads with faces, their own hair (messy, swept, braids, curls, 
 ponytail), glasses, bindis, earrings, a beard, and the clothes from their pictures, from a printed
 shirt and a striped polo to a cardigan, a blazer, a pinafore, a polka-dot tutu and a blue dress
 with gold dots. Pick one runner for each of the two spots; solo play uses either spot, and duo uses
-both. The runners are Nini, Tami, Porr and Nimi, Narn and Prut, Sree and Ahi. Every runner can
+both. A new player starts with Nini and Tami; Mila and Arlo are always in the cast. The runners are Nini, Tami, Porr and Nimi, Narn and Prut, Sree and Ahi. Every runner can
 be renamed on that screen, and the names a player types stay on their own device.
 
 ![The cast](docs/screenshots/cast.jpg)

@@ -717,6 +717,7 @@ function pickCast(id) {
   const other = 1 - cast.slot;
   if (t[other] === id) t[other] = t[cast.slot];
   t[cast.slot] = id;
+  store.settings.teamChosen = true;
   save(store);
   audio.unlock();
   audio.click();

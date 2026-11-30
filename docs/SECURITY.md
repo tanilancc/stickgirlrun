@@ -76,7 +76,7 @@ None. The deploy uses GitHub's built-in, short-lived workflow token. No API keys
 After an outside review, the policy no longer claims the game "collects nothing". It states precisely:
 the game sends nothing about players to the owner; it saves data on the device; GitHub Pages logs
 and stores IP addresses for security (a COPPA persistent identifier, used only for internal
-operations). It names the owner and contact email, explains UK/EU GDPR points (purpose, lawful basis,
+operations). It names the operator, Tanilan CC, and the contact email, explains UK/EU GDPR points (purpose, lawful basis,
 recipients, US transfer, retention, rights, complaint to the ICO) without claiming worldwide compliance,
 notes the Virginia CDPA thresholds, and uses email, not public GitHub issues, for privacy questions.
 Before publishing anything that changes network behaviour, re-check that the game contacts only GitHub Pages.

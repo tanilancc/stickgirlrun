@@ -67,7 +67,7 @@ Context: the owner wanted to test new chapters without playing through 45 stages
 Options: a hidden key combo, a console snippet, or a URL parameter.
 Decision: `?unlock=all` opens every stage and the endless road on both difficulties and keeps stars.
 Consequences: anyone who knows the address can skip ahead in their own browser; acceptable for a
-single-player game with no rankings (see SECURITY.md). Open question in PRD.md: keep it in the public build?
+single-player game with no rankings (see SECURITY.md). On 2026-11-30 the owner confirmed it stays public.
 
 ## 2026-11-18: Project docs in `docs/`
 Context: the project grew to eight chapters with only a README and the first design brief.

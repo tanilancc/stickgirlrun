@@ -41,5 +41,4 @@ both difficulties with **zero hits and zero falls** (`npm test`, run on every pu
 14. Privacy policy and terms of use pages, linked from the title screen. Status: done
 
 ## Open questions
-- Should `?unlock=all` stay in the public build, or move behind a less guessable switch?
 - A lawyer's review of `privacy.html` and `terms.html` (governing law is settled: Virginia, USA).

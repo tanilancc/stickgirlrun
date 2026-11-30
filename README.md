@@ -259,7 +259,8 @@ portraits: round heads with faces, their own hair (messy, swept, braids, curls, 
 ponytail), glasses, bindis, earrings, a beard, and the clothes from their pictures, from a printed
 shirt and a striped polo to a cardigan, a blazer, a pinafore, a polka-dot tutu and a blue dress
 with gold dots. Pick one runner for each of the two spots; solo play uses either spot, and duo uses
-both. Every runner can be renamed on that screen, and the names stay on the player's device.
+both. The runners are Nini, Tami, Porr and Nimi, Narn and Prut, Sree and Ahi. Every runner can
+be renamed on that screen, and the names a player types stay on their own device.
 
 ![The cast](docs/screenshots/cast.jpg)
 
@@ -267,7 +268,7 @@ They use the same skeleton, IK and physics as Mila and Arlo, so any runner can c
 Ponytails, braids and long hair are verlet chains that stream and bounce as they run. Faces and
 clothes are lit by the stage, so they darken at night and pick up the outline in the dark stages.
 The children in the cast are drawn a little smaller. The title screen's attract mode shows your
-pair first, then random pairs from the cast.
+runner (or pair) first, then random cast members, one or two at a time to match "Who runs".
 
 ![Two of the cast in Canal City](docs/screenshots/cast-canal.jpg)
 

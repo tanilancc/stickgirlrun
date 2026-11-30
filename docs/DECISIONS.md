@@ -140,3 +140,8 @@ Context: the owner expected a hit to end the run and send the player back to the
 Options: keep the rules and explain them, add a separate one-hit mode, make Teen / Adult one-hit, or make every mode one-hit.
 Decision: Teen / Adult becomes one-hit: the first hit or fall ends the run (either runner's, in duo), and **Try again** restarts the stage from the beginning. This also applies on the endless road. Heart pickups no longer appear in Teen / Adult. Kids is unchanged: gentle, no game over.
 Consequences: Teen / Adult is much harder; the autopilot test still proves every stage can be cleared without a single hit. Adult levels shift slightly because heart pickups no longer draw from the seeded generator.
+
+## 2026-11-29: The cast get the owner's names
+Context: the eight cast runners showed descriptive placeholders while the owner decided on names and whether they may be public.
+Decision: the owner chose first names and matched each to its card: Narn (Blue Shirt), Prut (Navy Polo), Sree (Curly), Ahi (Headband), Nini (Tutu), Tami (Pinafore), Porr (Blue Dress), Nimi (Braids). Ids, and so saves and any names players typed, are unchanged.
+Consequences: these first names are now in the public repo and on the live site, at the owner's request. Photos and surnames stay out.

@@ -10,6 +10,7 @@ import { RETURN_STAGES } from './stages-return.js';
 import { FAIR_STAGES } from './stages-fair.js';
 import { WINTER_STAGES } from './stages-winter.js';
 import { KITE_STAGES } from './stages-kites.js';
+import { DESERT_STAGES } from './stages-desert.js';
 
 const HOME_STAGES = [
   {
@@ -263,7 +264,7 @@ const HOME_STAGES = [
   },
 ];
 
-export const STAGES = [...HOME_STAGES, ...WORLD_STAGES, ...SKY_STAGES, ...ALPINE_STAGES, ...SEA_STAGES, ...RETURN_STAGES, ...FAIR_STAGES, ...WINTER_STAGES, ...KITE_STAGES];
+export const STAGES = [...HOME_STAGES, ...WORLD_STAGES, ...SKY_STAGES, ...ALPINE_STAGES, ...SEA_STAGES, ...RETURN_STAGES, ...FAIR_STAGES, ...WINTER_STAGES, ...KITE_STAGES, ...DESERT_STAGES];
 
 /** Chapters group stages on the map; the last stage of each has its own ending. */
 const PARTS = [
@@ -275,6 +276,7 @@ const PARTS = [
   { name: 'The Harvest Fair', subtitle: 'Six autumn places, and the lights of the fair', stages: FAIR_STAGES },
   { name: 'First Snow', subtitle: 'Six winter places, and the longest night', stages: WINTER_STAGES },
   { name: 'Where the Kites Fly', subtitle: 'Six places east, and a sky full of kites', stages: KITE_STAGES },
+  { name: 'The Desert Road', subtitle: 'Six desert places, and a market under the stars', stages: DESERT_STAGES },
 ];
 
 /** Chapters as runs of stage indices; each one ends on its own ending screen. */

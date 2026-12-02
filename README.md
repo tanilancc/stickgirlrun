@@ -7,8 +7,9 @@ more. Chapter three climbs through wild places to a summit under falling stars a
 side to a turquoise lake, and chapter four runs down to the sea, ending at a bonfire on the beach. Chapter five brings them home again,
 to the same cabin on a summer evening, and chapter six follows a poster on the gate to the harvest
 fair, three valleys over. Chapter seven brings the first snow, and ends in the town square on
-midwinter night, and chapter eight follows a kite east to a festival by the sea. The long way
-round is an endless road through all fifty-one. It plays
+midwinter night, and chapter eight follows a kite east to a festival by the sea. Chapter nine
+follows a caravan across the desert to a night market under the stars. The long way
+round is an endless road through all fifty-seven. It plays
 on desktop (keyboard or gamepad) and on phones (touch). One or two players can play, in a gentle **Kids** mode or a
 faster **Teen / Adult** mode.
 
@@ -34,7 +35,7 @@ Then open <http://localhost:8080>. Any static server works too (`python3 -m http
 You need Node.js 22 or newer for `npm start` and `npm test`; there is nothing to `npm install`
 and no `.env` to configure.
 
-**Test:** `npm test` runs every suite, including the autopilot through all 51 stages on both
+**Test:** `npm test` runs every suite, including the autopilot through all 57 stages on both
 difficulties (about a minute).
 
 **Try any stage without playing through:** add `?unlock=all` to the address, for example
@@ -247,6 +248,33 @@ full of kites. At the top, the great dragon kite goes up:
 
 ![A sky full of kites](docs/screenshots/a-sky-full-of-kites.jpg)
 
+## Chapter nine: The Desert Road
+
+When the dragon kite comes down, there is a little brass lamp tied to its string and a note:
+follow the caravan. Six desert places lead from a dry riverbed at dawn to a market that only opens
+after dark.
+
+| # | Stage | Time of day | What gets in your way |
+|---|-------|-------------|-----------------------|
+| 52 | Dry Riverbed | dawn | camel saddles, thorn bushes, low acacia boughs, black goat-hair tents, tumbleweed |
+| 53 | Palm Oasis | morning | water jars, reed fences, palms leaning over the path, a domed well house, the spring, rolling melons |
+| 54 | Mud-Brick Kasbah | hot noon | stacks of mud bricks, bread ovens, carpets hung across the lane, kasbah walls, rolling rugs |
+| 55 | Valley of Arches | windy afternoon | sandstone slabs, yuccas, rock arches, balanced rocks, slot canyons, rolling boulders |
+| 56 | The White Desert | late afternoon | chalk blocks and spires, chalk ledges, giant chalk mushrooms, rolling balls of chalk |
+| 57 | Star Market | night | sacks of spices, racks of lamps, strings of lanterns, tea stalls, rolling drums, then the caravan's camp |
+
+| | |
+|---|---|
+| ![Dry Riverbed](docs/screenshots/dry-riverbed.jpg) | ![Palm Oasis](docs/screenshots/palm-oasis.jpg) |
+| ![Mud-Brick Kasbah](docs/screenshots/mud-brick-kasbah.jpg) | ![Valley of Arches](docs/screenshots/valley-of-arches.jpg) |
+| ![The White Desert](docs/screenshots/the-white-desert.jpg) | ![Star Market](docs/screenshots/star-market.jpg) |
+
+A caravan walks the far bank at dawn, a water wheel turns in the oasis, dust devils skate through
+the arches and a fennec fox watches from the chalk. At the end of the market, the caravan has a
+fire going and a place saved:
+
+![More stars than sky](docs/screenshots/more-stars-than-sky.jpg)
+
 Each stage is hand-tuned data (palette, hazards, weather, music) fed to a seeded generator, so a
 stage is identical every time you play it and can be learned. Finish a stage to unlock the next.
 You earn up to three stars for coins collected and for running clean.
@@ -275,7 +303,7 @@ runner (or pair) first, then random cast members, one or two at a time to match 
 ## Endless: The Long Way Round
 
 Clearing stage 6 opens the endless postcard on the map, and a **Keep running** button on the
-ending screens. It is one unbroken road through all fifty-one landscapes, in order, over and over:
+ending screens. It is one unbroken road through all fifty-seven landscapes, in order, over and over:
 
 ![Crossing from the meadow into the pines](docs/screenshots/endless-crossing.jpg)
 
@@ -343,7 +371,7 @@ trails follow the exact path of a full jump, so they double as a hint for when t
 `tests/autopilot.test.js` drives an autopilot through **every stage on both difficulties** and
 requires it to finish with **zero hits and zero falls**. `tests/endless.test.js` does the same for
 more than one full lap of the endless road, and checks that it is deterministic, cycles through
-all fifty-one landscapes, keeps every gap jumpable and keeps memory flat. `tests/level.test.js`
+all fifty-seven landscapes, keeps every gap jumpable and keeps memory flat. `tests/level.test.js`
 also checks that every stage only names props that exist. The autopilot does not know the level:
 it simulates candidate button presses with the same physics the player gets. So the generator can
 never ship an impossible sequence. The same autopilot runs the title-screen attract mode.
@@ -367,6 +395,7 @@ src/stages-return.js        chapter five, home again
 src/stages-fair.js          chapter six, the harvest fair
 src/stages-winter.js        chapter seven, first snow
 src/stages-kites.js         chapter eight, where the kites fly
+src/stages-desert.js        chapter nine, the desert road
 src/level.js                seeded level generator + spatial queries   (pure, tested)
 src/runner.js               runner physics                              (pure, tested)
 src/bot.js                  simulation-based autopilot                  (tested)
@@ -383,6 +412,7 @@ src/backgrounds-return.js   chapter five landscapes
 src/backgrounds-fair.js     chapter six landscapes, mill wheel, train, big wheel
 src/backgrounds-winter.js   chapter seven landscapes, skaters, chairlift, the great tree
 src/backgrounds-kites.js    chapter eight landscapes, balloons, kites, prayer flags
+src/backgrounds-desert.js   chapter nine landscapes, caravans, a water wheel, dust devils, market lamps
 src/art.js                  ground, obstacles, movers, decor, coins, finish, cabin
 src/art-world.js            chapter two ground, props, movers, decor, pavilion
 src/art-skies.js            chapter three ground, props, movers, decor, observatory
@@ -392,6 +422,7 @@ src/art-return.js           chapter five ground, props, decor, the cabin in summ
 src/art-fair.js             chapter six ground, props, movers, decor, the fair gate
 src/art-winter.js           chapter seven ground, props, decor, the tree lighting
 src/art-kites.js            chapter eight ground, props, rollers, the dragon kite
+src/art-desert.js           chapter nine ground, props, rollers, the caravan's camp
 src/fx.js                   particles, weather, grade/vignette/grain
 src/renderer.js             camera + frame composition
 src/audio.js                synthesized sound and music

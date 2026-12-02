@@ -516,6 +516,46 @@ export class AudioEngine {
       this.loopNoise('bandpass', 700, 0.8, 0.03, { rate: 0.1, depth: 150, target: 'freq' });
       this.every(1.4, 3, () => this.tone({ type: 'sine', f: 1800 + Math.random() * 600, f2: 900, d: 0.06, g: 0.008, dest: this.ambBus }));
       this.every(2, 4, () => this.noiseHit({ type: 'lowpass', f: 140, q: 1, d: 0.2, g: 0.03, dest: this.ambBus, pan: 0.4 }));
+    } else if (id === 'wadi') {
+      // a dawn breeze over the sand, camel bells somewhere along the bank, a lark going up
+      this.loopNoise('lowpass', 420, 0.5, 0.04, { rate: 0.08, depth: 160, target: 'freq' });
+      this.every(2.5, 5, () => {
+        const t = this.ctx.currentTime;
+        for (let k = 0; k < 3; k++) this.tone({ t: t + k * 0.35, type: 'triangle', f: 1180 + k * 40, a: 0.002, d: 0.5, g: 0.012, dest: this.ambBus });
+      });
+      this.every(4, 8, () => this.bird());
+    } else if (id === 'oasis') {
+      // water trickling from the spring, the creak of the water wheel, birds in the palms
+      this.loopNoise('bandpass', 2200, 1.2, 0.02, { rate: 1.5, depth: 0.01, target: 'gain' });
+      this.every(3, 5, () => this.noiseHit({ type: 'bandpass', f: 420, q: 8, a: 0.05, d: 0.4, g: 0.02, dest: this.ambBus, pan: -0.3 }));
+      this.every(1.2, 3, () => this.bird());
+    } else if (id === 'kasbah') {
+      // the hot still hum of noon, a hammer on brass, a call from a rooftop
+      this.loopNoise('lowpass', 300, 0.5, 0.03, { rate: 0.05, depth: 0.01, target: 'gain' });
+      this.every(2, 4, () => {
+        const t = this.ctx.currentTime;
+        for (let k = 0; k < 3; k++) this.tone({ t: t + k * 0.22, type: 'triangle', f: 1600, a: 0.001, d: 0.3, g: 0.01, dest: this.ambBus });
+      });
+      this.every(10, 18, () => this.tone({ type: 'sine', f: 440, f2: 392, a: 0.4, d: 2, g: 0.008, dest: this.ambBus }));
+    } else if (id === 'arches') {
+      // wind through the stone windows: a low moan rising and falling, sand hissing
+      this.loopNoise('bandpass', 260, 3, 0.05, { rate: 0.15, depth: 120, target: 'freq' });
+      this.loopNoise('highpass', 4000, 0.4, 0.02, { rate: 0.3, depth: 0.015, target: 'gain' });
+    } else if (id === 'whitedesert') {
+      // almost silence: a faint wind, and now and then a fox's yip far off
+      this.loopNoise('lowpass', 300, 0.4, 0.02, { rate: 0.04, depth: 100, target: 'freq' });
+      this.every(9, 16, () => this.tone({ type: 'sine', f: 900, f2: 1400, a: 0.01, d: 0.18, g: 0.01, dest: this.ambBus }));
+    } else if (id === 'souk') {
+      // the market at night: voices, a darbuka drum, glasses clinking, crickets at the edges
+      this.loopNoise('bandpass', 650, 0.8, 0.05, { rate: 0.2, depth: 200, target: 'freq' });
+      const beat = [1, 0, 0, 1, 0, 1, 0, 0];
+      let i = 0;
+      this.every(0.27, 0.28, () => {
+        if (beat[i++ % beat.length]) this.noiseHit({ type: 'lowpass', f: 160, q: 1, d: 0.18, g: 0.04, dest: this.ambBus, pan: 0.3 });
+        else if (Math.random() < 0.4) this.noiseHit({ type: 'bandpass', f: 2400, q: 4, d: 0.05, g: 0.015, dest: this.ambBus, pan: 0.3 });
+      });
+      this.every(2, 5, () => this.tone({ type: 'sine', f: 2600 + Math.random() * 400, a: 0.001, d: 0.4, g: 0.01, dest: this.ambBus }));
+      this.every(0.4, 0.9, () => this.tone({ type: 'square', f: 4400, a: 0.001, d: 0.03, g: 0.004, dest: this.ambBus }));
     } else if (id === 'kites') {
       // a sea wind, kites humming and rattling on their strings, people laughing
       this.loopNoise('lowpass', 600, 0.6, 0.06, { rate: 0.12, depth: 0.04, target: 'gain' });

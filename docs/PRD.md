@@ -15,7 +15,7 @@ or a laptop with nothing to install.
 shows no ads, has no accounts and no chat (see SECURITY.md). Keep it that way.
 
 ## Goals / success metric
-Every stage can be finished by a player who reacts in time: the autopilot clears all 51 stages on
+Every stage can be finished by a player who reacts in time: the autopilot clears all 57 stages on
 both difficulties with **zero hits and zero falls** (`npm test`, run on every push).
 
 ## Non-goals
@@ -37,8 +37,9 @@ both difficulties with **zero hits and zero falls** (`npm test`, run on every pu
 10. Chapter six, The Harvest Fair (6 stages). Status: done
 11. Chapter seven, First Snow (6 stages). Status: done
 12. Chapter eight, Where the Kites Fly (6 stages). Status: done
-13. `?unlock=all` to try any stage without playing through. Status: done
-14. Privacy policy and terms of use pages, linked from the title screen. Status: done
+13. Chapter nine, The Desert Road (6 stages). Status: done
+14. `?unlock=all` to try any stage without playing through. Status: done
+15. Privacy policy and terms of use pages, linked from the title screen. Status: done
 
 ## Open questions
 - A lawyer's review of `privacy.html` and `terms.html` (governing law is settled: Virginia, USA).

@@ -160,3 +160,9 @@ Consequences: the pages still are not a lawyer's work and say so. On 2026-11-30 
 Context: the owner asked for the next stage and chose a desert and oasis theme.
 Decision: six stages after Kite Hill (52 to 57): Dry Riverbed, Palm Oasis, Mud-Brick Kasbah, Valley of Arches, The White Desert and Star Market, ending at a caravan's camp. Dunes and a salt flat were left out because chapters two and four already have them. New module trio `stages-desert.js`, `backgrounds-desert.js`, `art-desert.js`; Kite Hill's ending now opens chapter nine.
 Consequences: 57 stages; moving background parts need names unique across chapters (`waterwheel` and `lamp` already existed, so the desert uses `noria` and `soukLamp`); the autopilot and kids-gentleness tests cover the new stages, and the Dry Riverbed's weights were tuned to keep Kids gentler.
+
+## 2026-12-03: Missing security headers accepted, not added through Cloudflare
+Context: the second launch check found no HSTS, `X-Content-Type-Options` or frame-protection headers; GitHub Pages cannot send custom headers.
+Options: accept and document the platform limit, or proxy `play.tanilancc.com` through Cloudflare and add the headers there.
+Decision: accept. HTTPS is already forced by redirect, the site has no logins, cookies or forms to hijack, and the CSP meta tag blocks injected scripts. Proxying through Cloudflare would make it a second processor of every player's traffic, which the children's privacy policy deliberately avoids.
+Consequences: SECURITY.md lists this as an accepted risk. Revisit if the game ever adds accounts, payments or forms, or moves to a host that can set headers.

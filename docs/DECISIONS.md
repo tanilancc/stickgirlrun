@@ -166,3 +166,8 @@ Context: the second launch check found no HSTS, `X-Content-Type-Options` or fram
 Options: accept and document the platform limit, or proxy `play.tanilancc.com` through Cloudflare and add the headers there.
 Decision: accept. HTTPS is already forced by redirect, the site has no logins, cookies or forms to hijack, and the CSP meta tag blocks injected scripts. Proxying through Cloudflare would make it a second processor of every player's traffic, which the children's privacy policy deliberately avoids.
 Consequences: SECURITY.md lists this as an accepted risk. Revisit if the game ever adds accounts, payments or forms, or moves to a host that can set headers.
+
+## 2026-12-03: Title small print made readable over bright stages
+Context: the second launch check measured the controls hint and the Privacy/Terms line (13–14px, 55% opacity) at 2.58:1 over the Salt Flat and about 3:1 over other bright stages in the title demo, below WCAG AA's 4.5:1. On phones the sound button also covered the end of the Privacy/Terms line.
+Decision: a soft dark fade along the bottom of the title screen, those two lines at 82% opacity, and extra bottom padding on narrow screens so the small print clears the sound button.
+Consequences: measured worst case is now 7.38:1 across seven bright stages; the title screen's look is otherwise unchanged.

@@ -62,7 +62,10 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
 #screen-title {
   align-items: center;
-  background: linear-gradient(90deg, rgba(12, 10, 8, 0.84) 0%, rgba(12, 10, 8, 0.6) 36%, rgba(12, 10, 8, 0) 68%);
+  /* the left fade keeps the menu readable; the bottom fade keeps the small print readable over bright stages (WCAG AA) */
+  background:
+    linear-gradient(0deg, rgba(12, 10, 8, 0.78) 0%, rgba(12, 10, 8, 0.5) 12%, rgba(12, 10, 8, 0) 26%),
+    linear-gradient(90deg, rgba(12, 10, 8, 0.84) 0%, rgba(12, 10, 8, 0.6) 36%, rgba(12, 10, 8, 0) 68%);
   overflow-y: auto;
 }
 
@@ -165,8 +168,8 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .cta span { display: inline-block; transition: transform 0.2s; margin-left: 6px; }
 .cta:hover span { transform: translateX(5px); }
 
-.keys { font-size: 14px; letter-spacing: 0.04em; color: var(--faint); margin: 18px 0 0; line-height: 1.8; }
-.legal-links { font-size: 13px; letter-spacing: 0.04em; color: var(--faint); margin: 10px 0 0; }
+.keys { font-size: 14px; letter-spacing: 0.04em; color: rgba(243, 235, 221, 0.82); margin: 18px 0 0; line-height: 1.8; }
+.legal-links { font-size: 13px; letter-spacing: 0.04em; color: rgba(243, 235, 221, 0.82); margin: 10px 0 0; }
 .legal-links a { color: inherit; }
 kbd {
   font-family: var(--cond);
@@ -679,3 +682,8 @@ kbd {
 #touch-hints .z-tap { left: 40%; top: 0; width: 60%; height: 100%; }
 small.unit { font-size: 0.55em; opacity: 0.6; }
 dd.dd-word { font-size: 20px; }
+
+/* On narrow screens the title's small print runs under the sound button; leave room for it. */
+@media (max-width: 640px) {
+  #screen-title .title-block { padding-bottom: 64px; }
+}

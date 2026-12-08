@@ -13,6 +13,7 @@ import { KITE_STAGES } from './stages-kites.js';
 import { DESERT_STAGES } from './stages-desert.js';
 import { GREEN_STAGES } from './stages-green.js';
 import { MED_STAGES } from './stages-med.js';
+import { TRAIN_STAGES } from './stages-train.js';
 
 const HOME_STAGES = [
   {
@@ -266,7 +267,7 @@ const HOME_STAGES = [
   },
 ];
 
-export const STAGES = [...HOME_STAGES, ...WORLD_STAGES, ...SKY_STAGES, ...ALPINE_STAGES, ...SEA_STAGES, ...RETURN_STAGES, ...FAIR_STAGES, ...WINTER_STAGES, ...KITE_STAGES, ...DESERT_STAGES, ...GREEN_STAGES, ...MED_STAGES];
+export const STAGES = [...HOME_STAGES, ...WORLD_STAGES, ...SKY_STAGES, ...ALPINE_STAGES, ...SEA_STAGES, ...RETURN_STAGES, ...FAIR_STAGES, ...WINTER_STAGES, ...KITE_STAGES, ...DESERT_STAGES, ...GREEN_STAGES, ...MED_STAGES, ...TRAIN_STAGES];
 
 /** Chapters group stages on the map; the last stage of each has its own ending. */
 const PARTS = [
@@ -281,6 +282,7 @@ const PARTS = [
   { name: 'The Desert Road', subtitle: 'Six desert places, and a market under the stars', stages: DESERT_STAGES },
   { name: 'Into the Green', subtitle: 'Six rainforest places, and the Great Tree lit up at night', stages: GREEN_STAGES },
   { name: 'The Blue Coast', subtitle: 'Six summer places by the sea, and the festa on the quay at midnight', stages: MED_STAGES },
+  { name: 'Night Train', subtitle: 'A ticket found under a plate, a sleeper berth, and six stops through the night', stages: TRAIN_STAGES },
 ];
 
 /** Chapters as runs of stage indices; each one ends on its own ending screen. */

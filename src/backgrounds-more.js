@@ -3,8 +3,9 @@
 // and a dyn(ctx, d, x, y, t, P) drawer that returns false for parts that are not its own.
 
 import * as med from './backgrounds-med.js';
+import * as train from './backgrounds-train.js';
 
-const CHAPTERS = [med];
+const CHAPTERS = [med, train];
 
 export const MORE_THEMES = Object.assign({}, ...CHAPTERS.map((c) => c.THEMES));
 export const moreDyn = (...a) => CHAPTERS.some((c) => c.dyn(...a));

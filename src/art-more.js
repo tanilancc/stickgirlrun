@@ -3,8 +3,9 @@
 // pit, roller and foreground drawers, which return false for anything that is not theirs.
 
 import * as med from './art-med.js';
+import * as train from './art-train.js';
 
-const CHAPTERS = [med];
+const CHAPTERS = [med, train];
 
 export const MORE_SEG = Object.assign({}, ...CHAPTERS.map((c) => c.SEG));
 export const MORE_OB = Object.assign({}, ...CHAPTERS.map((c) => c.OB));

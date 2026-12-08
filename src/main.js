@@ -662,6 +662,11 @@ const ENDINGS = [
   {
     title: 'Fireworks over the bay.',
     text: (who) => `${who('reach', 'reaches')} the end of the quay just as the first rocket goes up, and the whole town turns to watch the sky over the bay. The olive grove, the lemon terraces, the white village, the port, the sea caves, and now this. Sixty-nine places, and a seat saved at the long table.`,
+    note: 'When the plates are cleared there is something tucked under one: a ticket for the night train, one berth, no return. Chapter twelve is open.',
+  },
+  {
+    title: 'The kettle at the last stop.',
+    text: (who) => `${who('step', 'steps')} down from the last carriage as the engine sighs to a stop, and the station master already has the kettle on. The prairie halt, the grand station, the trestle, the tunnels, the sleeping city, and now this. Seventy-five places, and a cup of tea waiting on the bench.`,
     note: `That is every stage. The long way round still goes on and on, through all ${NUM_WORDS[STAGES.length]} places.`,
   },
 ];

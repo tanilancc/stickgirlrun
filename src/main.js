@@ -667,6 +667,11 @@ const ENDINGS = [
   {
     title: 'The kettle at the last stop.',
     text: (who) => `${who('step', 'steps')} down from the last carriage as the engine sighs to a stop, and the station master already has the kettle on. The prairie halt, the grand station, the trestle, the tunnels, the sleeping city, and now this. Seventy-five places, and a cup of tea waiting on the bench.`,
+    note: 'In the morning a bus stops outside the station, its sign lit up: CITY CENTRE. Chapter thirteen is open.',
+  },
+  {
+    title: 'All the lights of the city.',
+    text: (who) => `${who('come', 'comes')} out on to the deck at the very top of the tallest tower, and the whole city is lit up below, all the way to the dark. The flower market, the park, the subway, the building site, the rooftops, and now this. Eighty-one places, and a table laid on top of the world.`,
     note: `That is every stage. The long way round still goes on and on, through all ${NUM_WORDS[STAGES.length]} places.`,
   },
 ];

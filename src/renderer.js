@@ -24,6 +24,7 @@ const DUST = {
   canopy: '#a88a5a', falls: '#c8d8d8', riverboat: '#a88a5a', igapo: '#6a5a3a', firefly: '#5a6a3a', greattree: '#5a5a3a',
   olives: '#c8b088', lemons: '#d8a878', whitevillage: '#f4f2ec', fishport: '#b8b4aa', grotto: '#e0b888', festa: '#8a8090',
   prairie: '#c8b090', station: '#a8a8a8', trestle: '#a88a68', tunnels: '#e8eef4', nightcity: '#6a6a80', terminus: '#8a8070',
+  flowermarket: '#b8aca4', citypark: '#a89070', subway: '#a8a8a0', buildsite: '#c0a070', highrise: '#94848a', towertop: '#6e6e84',
   pumpkin: '#b8a888', mill: '#a89060', moor: '#8a7a6a', viaduct: '#c8bca8', vineyard: '#d8b080', fair: '#a89a70',
 };
 /** Surfaces that throw up water instead of (or as well as) dust. */

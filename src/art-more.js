@@ -4,8 +4,9 @@
 
 import * as med from './art-med.js';
 import * as train from './art-train.js';
+import * as city from './art-city.js';
 
-const CHAPTERS = [med, train];
+const CHAPTERS = [med, train, city];
 
 export const MORE_SEG = Object.assign({}, ...CHAPTERS.map((c) => c.SEG));
 export const MORE_OB = Object.assign({}, ...CHAPTERS.map((c) => c.OB));

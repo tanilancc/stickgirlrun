@@ -673,6 +673,48 @@ export class AudioEngine {
       this.loopNoise('highpass', 4800, 4, 0.008, { rate: 7, depth: 0.006, target: 'gain' });
       this.every(1, 1.01, () => this.noiseHit({ type: 'bandpass', f: 3000, q: 4, a: 0.001, d: 0.03, g: 0.01, dest: this.ambBus, pan: -0.3 }));
       this.every(6, 11, () => this.noiseHit({ type: 'highpass', f: 1500, q: 0.5, a: 0.4, d: 2, g: 0.02, dest: this.ambBus, pan: 0.5 }));
+    } else if (id === 'flowermarket') {
+      // early traffic, stallholders calling, pigeons, a bicycle bell
+      this.loopNoise('lowpass', 300, 0.6, 0.03, { rate: 0.2, depth: 0.015, target: 'gain' });
+      this.every(6, 12, () => this.tone({ type: 'sine', f: 2200, a: 0.002, d: 0.5, g: 0.008, dest: this.ambBus, pan: 0.4 }));
+      this.every(3, 6, () => this.tone({ type: 'sine', f: 420, f2: 360, a: 0.05, d: 0.4, g: 0.008, dest: this.ambBus, pan: -0.5 }));
+      this.every(3, 7, () => this.bird());
+    } else if (id === 'citypark') {
+      // birds and leaves in the trees, ducks on the pond, the city humming beyond
+      this.loopNoise('lowpass', 180, 0.6, 0.02, { rate: 0.1, depth: 0.008, target: 'gain' });
+      this.loopNoise('highpass', 3000, 0.4, 0.008, { rate: 0.3, depth: 0.006, target: 'gain' });
+      this.every(1.5, 4, () => this.bird());
+      this.every(8, 14, () => this.noiseHit({ type: 'bandpass', f: 700, q: 6, a: 0.01, d: 0.12, g: 0.03, dest: this.ambBus, pan: 0.5 }));
+    } else if (id === 'subway') {
+      // the echoing tiles, a busker's saxophone, a train roaring through every so often
+      this.loopNoise('bandpass', 400, 0.6, 0.025, { rate: 0.15, depth: 0.01, target: 'gain' });
+      const sax = [294, 349, 392, 440, 392, 349, 294, 0];
+      let i = 0;
+      this.every(0.5, 0.51, () => {
+        const f = sax[i++ % sax.length];
+        if (f) this.tone({ type: 'sawtooth', f, a: 0.04, d: 0.42, g: 0.003, dest: this.ambBus });
+      });
+      this.every(10, 16, () => this.noiseHit({ type: 'lowpass', f: 600, sweep: 200, q: 0.6, a: 0.8, d: 2.4, g: 0.05, dest: this.ambBus }));
+    } else if (id === 'buildsite') {
+      // hammers, a drill, the cement mixer turning, the crane's warning beep
+      this.loopNoise('lowpass', 140, 2, 0.02, { rate: 1.5, depth: 0.01, target: 'gain' });
+      this.every(0.6, 2, () => this.noiseHit({ type: 'bandpass', f: 1800, q: 3, a: 0.001, d: 0.06, g: 0.03, dest: this.ambBus, pan: Math.random() * 1.2 - 0.6 }));
+      this.every(8, 14, () => {
+        const t = this.ctx.currentTime;
+        for (let k = 0; k < 4; k++) this.tone({ t: t + k * 0.5, type: 'square', f: 1000, a: 0.005, d: 0.2, g: 0.004, dest: this.ambBus, pan: -0.4 });
+      });
+    } else if (id === 'highrise') {
+      // wind at the top of the world, the city a soft roar far below, a helicopter going over
+      this.loopNoise('bandpass', 600, 0.5, 0.035, { rate: 0.12, depth: 0.03, target: 'gain' });
+      this.loopNoise('lowpass', 200, 0.5, 0.015, { rate: 0.05, depth: 0.006, target: 'gain' });
+      this.every(18, 30, () => this.noiseHit({ type: 'lowpass', f: 300, q: 2, a: 1.5, d: 3, g: 0.02, dest: this.ambBus, pan: 0.5 }));
+    } else if (id === 'towertop') {
+      // high wind, far-off sirens and horns, music from the party on the deck
+      this.loopNoise('bandpass', 500, 0.5, 0.025, { rate: 0.1, depth: 0.02, target: 'gain' });
+      const tune = [523, 659, 784, 659, 587, 698, 880, 698];
+      let i = 0;
+      this.every(0.45, 0.46, () => this.tone({ type: 'triangle', f: tune[i++ % tune.length], a: 0.01, d: 0.35, g: 0.004, dest: this.ambBus }));
+      this.every(14, 24, () => this.tone({ type: 'sine', f: 700, f2: 950, a: 0.4, d: 1.4, g: 0.004, dest: this.ambBus, pan: -0.6 }));
     } else if (id === 'kites') {
       // a sea wind, kites humming and rattling on their strings, people laughing
       this.loopNoise('lowpass', 600, 0.6, 0.06, { rate: 0.12, depth: 0.04, target: 'gain' });

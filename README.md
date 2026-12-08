@@ -8,8 +8,9 @@ side to a turquoise lake, and chapter four runs down to the sea, ending at a bon
 to the same cabin on a summer evening, and chapter six follows a poster on the gate to the harvest
 fair, three valleys over. Chapter seven brings the first snow, and ends in the town square on
 midwinter night, and chapter eight follows a kite east to a festival by the sea. Chapter nine
-follows a caravan across the desert to a night market under the stars. The long way
-round is an endless road through all fifty-seven. It plays
+follows a caravan across the desert to a night market under the stars, and chapter ten goes into
+the rainforest, ending at the Great Tree with every lantern lit. The long way
+round is an endless road through all sixty-three. It plays
 on desktop (keyboard or gamepad) and on phones (touch). One or two players can play, in a gentle **Kids** mode or a
 faster **Teen / Adult** mode.
 
@@ -35,7 +36,7 @@ Then open <http://localhost:8080>. Any static server works too (`python3 -m http
 You need Node.js 22 or newer for `npm start` and `npm test`; there is nothing to `npm install`
 and no `.env` to configure.
 
-**Test:** `npm test` runs every suite, including the autopilot through all 57 stages on both
+**Test:** `npm test` runs every suite, including the autopilot through all 63 stages on both
 difficulties (about a minute).
 
 **Try any stage without playing through:** add `?unlock=all` to the address, for example
@@ -275,6 +276,32 @@ fire going and a place saved:
 
 ![More stars than sky](docs/screenshots/more-stars-than-sky.jpg)
 
+## Chapter ten: Into the Green
+
+In the morning a green parrot lands on the tent pole with a leaf in its beak, and flies off south.
+Six rainforest places lead from a walkway in the treetops at dawn to the Great Tree at night.
+
+| # | Stage | Time of day | What gets in your way |
+|---|-------|-------------|-----------------------|
+| 58 | Canopy Walkway | misty dawn | supply baskets, rattan thorns, curtains of lianas, lookout platforms, rolling papayas |
+| 59 | Thunder Falls | morning | mossy boulders, jagged rocks, a low rope bridge, a lookout hut, rolling logs |
+| 60 | Riverboat Landing | hot noon | banana crates, fish traps and nets, a swinging cargo hoist, stacked cargo, rolling barrels |
+| 61 | Flooded Forest | still afternoon | dugout canoes, spiny palms, a fallen trunk, fishing platforms, rolling Brazil-nut pods |
+| 62 | Firefly Creek | dusk | giant fallen leaves, heliconia, one enormous leaf bowed over the path, buttress roots, rolling cacao pods |
+| 63 | The Great Tree | night | log benches, glowing mushrooms, lantern vines, root stairs, rolling mangoes, then the Great Tree |
+
+| | |
+|---|---|
+| ![Canopy Walkway](docs/screenshots/canopy-walkway.jpg) | ![Thunder Falls](docs/screenshots/thunder-falls.jpg) |
+| ![Riverboat Landing](docs/screenshots/riverboat-landing.jpg) | ![Flooded Forest](docs/screenshots/flooded-forest.jpg) |
+| ![Firefly Creek](docs/screenshots/firefly-creek.jpg) | ![The Great Tree](docs/screenshots/the-great-tree.jpg) |
+
+Toucans cross between the giant trees, a rainbow hangs in the spray of the falls, a river steamer
+puffs past the landing, a pink river dolphin surfaces in the flooded forest and the fireflies come
+out along the creek. At the end, a whole village of lanterns is waiting in the Great Tree:
+
+![A village in a tree](docs/screenshots/a-village-in-a-tree.jpg)
+
 Each stage is hand-tuned data (palette, hazards, weather, music) fed to a seeded generator, so a
 stage is identical every time you play it and can be learned. Finish a stage to unlock the next.
 You earn up to three stars for coins collected and for running clean.
@@ -303,7 +330,7 @@ runner (or pair) first, then random cast members, one or two at a time to match 
 ## Endless: The Long Way Round
 
 Clearing stage 6 opens the endless postcard on the map, and a **Keep running** button on the
-ending screens. It is one unbroken road through all fifty-seven landscapes, in order, over and over:
+ending screens. It is one unbroken road through all sixty-three landscapes, in order, over and over:
 
 ![Crossing from the meadow into the pines](docs/screenshots/endless-crossing.jpg)
 
@@ -371,7 +398,7 @@ trails follow the exact path of a full jump, so they double as a hint for when t
 `tests/autopilot.test.js` drives an autopilot through **every stage on both difficulties** and
 requires it to finish with **zero hits and zero falls**. `tests/endless.test.js` does the same for
 more than one full lap of the endless road, and checks that it is deterministic, cycles through
-all fifty-seven landscapes, keeps every gap jumpable and keeps memory flat. `tests/level.test.js`
+all sixty-three landscapes, keeps every gap jumpable and keeps memory flat. `tests/level.test.js`
 also checks that every stage only names props that exist. The autopilot does not know the level:
 it simulates candidate button presses with the same physics the player gets. So the generator can
 never ship an impossible sequence. The same autopilot runs the title-screen attract mode.
@@ -396,6 +423,7 @@ src/stages-fair.js          chapter six, the harvest fair
 src/stages-winter.js        chapter seven, first snow
 src/stages-kites.js         chapter eight, where the kites fly
 src/stages-desert.js        chapter nine, the desert road
+src/stages-green.js         chapter ten, into the green
 src/level.js                seeded level generator + spatial queries   (pure, tested)
 src/runner.js               runner physics                              (pure, tested)
 src/bot.js                  simulation-based autopilot                  (tested)
@@ -413,6 +441,7 @@ src/backgrounds-fair.js     chapter six landscapes, mill wheel, train, big wheel
 src/backgrounds-winter.js   chapter seven landscapes, skaters, chairlift, the great tree
 src/backgrounds-kites.js    chapter eight landscapes, balloons, kites, prayer flags
 src/backgrounds-desert.js   chapter nine landscapes, caravans, a water wheel, dust devils, market lamps
+src/backgrounds-green.js    chapter ten landscapes, toucans, the falls, a steamer, a river dolphin, tree lanterns
 src/art.js                  ground, obstacles, movers, decor, coins, finish, cabin
 src/art-world.js            chapter two ground, props, movers, decor, pavilion
 src/art-skies.js            chapter three ground, props, movers, decor, observatory
@@ -423,6 +452,7 @@ src/art-fair.js             chapter six ground, props, movers, decor, the fair g
 src/art-winter.js           chapter seven ground, props, decor, the tree lighting
 src/art-kites.js            chapter eight ground, props, rollers, the dragon kite
 src/art-desert.js           chapter nine ground, props, rollers, the caravan's camp
+src/art-green.js            chapter ten ground, props, rollers, the Great Tree
 src/fx.js                   particles, weather, grade/vignette/grain
 src/renderer.js             camera + frame composition
 src/audio.js                synthesized sound and music

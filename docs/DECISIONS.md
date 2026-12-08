@@ -171,3 +171,8 @@ Consequences: SECURITY.md lists this as an accepted risk. Revisit if the game ev
 Context: the second launch check measured the controls hint and the Privacy/Terms line (13–14px, 55% opacity) at 2.58:1 over the Salt Flat and about 3:1 over other bright stages in the title demo, below WCAG AA's 4.5:1. On phones the sound button also covered the end of the Privacy/Terms line.
 Decision: a soft dark fade along the bottom of the title screen, those two lines at 82% opacity, and extra bottom padding on narrow screens so the small print clears the sound button.
 Consequences: measured worst case is now 7.38:1 across seven bright stages; the title screen's look is otherwise unchanged.
+
+## 2026-12-08: Chapter ten, Into the Green
+
+Decision: six rainforest stages after Star Market (58 to 63): Canopy Walkway, Thunder Falls, Riverboat Landing, Flooded Forest, Firefly Creek and The Great Tree, ending at a village of lanterns in the Great Tree. Jungle ruins, stilt villages, mangroves, cloud forest, bamboo and glow caves were left out because earlier chapters already have them. New module trio `stages-green.js`, `backgrounds-green.js`, `art-green.js`; Star Market's ending now opens chapter ten.
+Consequences: 63 stages. The chapter's decor reuses props from earlier chapters, so its palettes carry the `leaves` and `lamp` colours those props read. Background trees take a fixed seed rather than drawing from the stage's random stream, so the copy drawn across the tile seam matches the original. The kids gentleness weights for all six stages were found with a small search, since nudging one weight reshuffles the seeded layout.

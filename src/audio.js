@@ -556,6 +556,45 @@ export class AudioEngine {
       });
       this.every(2, 5, () => this.tone({ type: 'sine', f: 2600 + Math.random() * 400, a: 0.001, d: 0.4, g: 0.01, dest: this.ambBus }));
       this.every(0.4, 0.9, () => this.tone({ type: 'square', f: 4400, a: 0.001, d: 0.03, g: 0.004, dest: this.ambBus }));
+    } else if (id === 'canopy') {
+      // dawn high in the trees: mist dripping, howler monkeys far off, a toucan's croak
+      this.loopNoise('lowpass', 500, 0.5, 0.03, { rate: 0.06, depth: 140, target: 'freq' });
+      this.every(1.5, 3.5, () => this.noiseHit({ type: 'bandpass', f: 2800, q: 6, d: 0.04, g: 0.012, dest: this.ambBus, pan: Math.random() * 1.6 - 0.8 }));
+      this.every(8, 15, () => this.tone({ type: 'sawtooth', f: 140, f2: 110, a: 0.3, d: 1.6, g: 0.006, dest: this.ambBus }));
+      this.every(3, 7, () => this.bird());
+    } else if (id === 'falls') {
+      // the roar of the waterfall under everything, spray on the leaves
+      this.loopNoise('lowpass', 900, 0.4, 0.09, { rate: 0.1, depth: 0.02, target: 'gain' });
+      this.loopNoise('highpass', 3200, 0.3, 0.02, { rate: 0.4, depth: 0.01, target: 'gain' });
+      this.every(4, 8, () => this.bird());
+    } else if (id === 'riverboat') {
+      // the river slapping the piles, the steamer's whistle, crates being stacked
+      this.loopNoise('bandpass', 420, 1.2, 0.03, { rate: 0.5, depth: 0.015, target: 'gain' });
+      this.every(12, 22, () => this.tone({ type: 'sine', f: 330, a: 0.2, d: 1.8, g: 0.012, dest: this.ambBus }));
+      this.every(2.5, 5, () => this.noiseHit({ type: 'lowpass', f: 240, q: 1, d: 0.12, g: 0.03, dest: this.ambBus, pan: 0.4 }));
+      this.every(3, 6, () => this.bird());
+    } else if (id === 'igapo') {
+      // still black water: drips, a paddle dipping, frogs and a dolphin's puff
+      this.loopNoise('lowpass', 320, 0.5, 0.02, { rate: 0.05, depth: 80, target: 'freq' });
+      this.every(1.5, 3, () => this.tone({ type: 'sine', f: 900, f2: 500, a: 0.002, d: 0.12, g: 0.012, dest: this.ambBus }));
+      this.every(6, 12, () => this.noiseHit({ type: 'bandpass', f: 600, q: 2, a: 0.02, d: 0.35, g: 0.025, dest: this.ambBus, pan: -0.5 }));
+      this.every(0.6, 1.4, () => this.tone({ type: 'square', f: 380 + Math.random() * 60, a: 0.002, d: 0.06, g: 0.004, dest: this.ambBus }));
+    } else if (id === 'firefly') {
+      // dusk on the creek: frogs and cicadas tuning up, water running over stones
+      this.loopNoise('bandpass', 1800, 1.5, 0.015, { rate: 1.2, depth: 0.01, target: 'gain' });
+      this.loopNoise('highpass', 5200, 2, 0.012, { rate: 7, depth: 0.008, target: 'gain' });
+      this.every(0.5, 1.2, () => this.tone({ type: 'square', f: 320 + Math.random() * 80, a: 0.002, d: 0.05, g: 0.004, dest: this.ambBus }));
+    } else if (id === 'greattree') {
+      // night in the forest: crickets, an owl, a little music drifting down from the platforms
+      this.loopNoise('highpass', 4800, 2, 0.01, { rate: 6, depth: 0.006, target: 'gain' });
+      this.every(7, 13, () => {
+        const t = this.ctx.currentTime;
+        this.tone({ t, type: 'sine', f: 420, f2: 380, a: 0.05, d: 0.35, g: 0.012, dest: this.ambBus });
+        this.tone({ t: t + 0.5, type: 'sine', f: 400, f2: 360, a: 0.05, d: 0.5, g: 0.012, dest: this.ambBus });
+      });
+      const notes = [523, 659, 784, 659, 587, 523];
+      let i = 0;
+      this.every(0.6, 0.62, () => this.tone({ type: 'triangle', f: notes[i++ % notes.length], a: 0.01, d: 0.4, g: 0.006, dest: this.ambBus }));
     } else if (id === 'kites') {
       // a sea wind, kites humming and rattling on their strings, people laughing
       this.loopNoise('lowpass', 600, 0.6, 0.06, { rate: 0.12, depth: 0.04, target: 'gain' });

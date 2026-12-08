@@ -12,6 +12,10 @@ import { WINTER_STAGES } from './stages-winter.js';
 import { KITE_STAGES } from './stages-kites.js';
 import { DESERT_STAGES } from './stages-desert.js';
 import { GREEN_STAGES } from './stages-green.js';
+import { MED_STAGES } from './stages-med.js';
+import { TRAIN_STAGES } from './stages-train.js';
+import { CITY_STAGES } from './stages-city.js';
+import { POLAR_STAGES } from './stages-polar.js';
 
 const HOME_STAGES = [
   {
@@ -265,7 +269,7 @@ const HOME_STAGES = [
   },
 ];
 
-export const STAGES = [...HOME_STAGES, ...WORLD_STAGES, ...SKY_STAGES, ...ALPINE_STAGES, ...SEA_STAGES, ...RETURN_STAGES, ...FAIR_STAGES, ...WINTER_STAGES, ...KITE_STAGES, ...DESERT_STAGES, ...GREEN_STAGES];
+export const STAGES = [...HOME_STAGES, ...WORLD_STAGES, ...SKY_STAGES, ...ALPINE_STAGES, ...SEA_STAGES, ...RETURN_STAGES, ...FAIR_STAGES, ...WINTER_STAGES, ...KITE_STAGES, ...DESERT_STAGES, ...GREEN_STAGES, ...MED_STAGES, ...TRAIN_STAGES, ...CITY_STAGES, ...POLAR_STAGES];
 
 /** Chapters group stages on the map; the last stage of each has its own ending. */
 const PARTS = [
@@ -279,6 +283,10 @@ const PARTS = [
   { name: 'Where the Kites Fly', subtitle: 'Six places east, and a sky full of kites', stages: KITE_STAGES },
   { name: 'The Desert Road', subtitle: 'Six desert places, and a market under the stars', stages: DESERT_STAGES },
   { name: 'Into the Green', subtitle: 'Six rainforest places, and the Great Tree lit up at night', stages: GREEN_STAGES },
+  { name: 'The Blue Coast', subtitle: 'Six summer places by the sea, and the festa on the quay at midnight', stages: MED_STAGES },
+  { name: 'Night Train', subtitle: 'A ticket found under a plate, a sleeper berth, and six stops through the night', stages: TRAIN_STAGES },
+  { name: 'Big City', subtitle: 'A bus into town, and one long day from the flower market to the top of the tallest tower', stages: CITY_STAGES },
+  { name: 'Polar Expedition', subtitle: 'A ship with a red hull, the bottom of the world, and the sun that never sets', stages: POLAR_STAGES },
 ];
 
 /** Chapters as runs of stage indices; each one ends on its own ending screen. */

@@ -14,6 +14,7 @@ import { WINTER_THEMES, winterDyn } from './backgrounds-winter.js';
 import { KITE_THEMES, kiteDyn } from './backgrounds-kites.js';
 import { DESERT_THEMES, desertDyn } from './backgrounds-desert.js';
 import { GREEN_THEMES, greenDyn } from './backgrounds-green.js';
+import { MORE_THEMES, moreDyn } from './backgrounds-more.js';
 import { clamp, mix, alpha, TAU, fract } from './util.js';
 
 export const TW = 2048;
@@ -975,7 +976,7 @@ export function buildBackground(stage) {
   const rng = mulberry32(stage.seed * 31 + 5);
   const P = stage.palette;
   // looked up at call time so the import cycle with backgrounds-world.js is harmless
-  const theme = (THEMES[stage.terrain] || WORLD_THEMES[stage.terrain] || SKY_THEMES[stage.terrain] || SEA_THEMES[stage.terrain] || RETURN_THEMES[stage.terrain] || FAIR_THEMES[stage.terrain] || ALPINE_THEMES[stage.terrain] || WINTER_THEMES[stage.terrain] || KITE_THEMES[stage.terrain] || DESERT_THEMES[stage.terrain] || GREEN_THEMES[stage.terrain])(P, rng);
+  const theme = (THEMES[stage.terrain] || WORLD_THEMES[stage.terrain] || SKY_THEMES[stage.terrain] || SEA_THEMES[stage.terrain] || RETURN_THEMES[stage.terrain] || FAIR_THEMES[stage.terrain] || ALPINE_THEMES[stage.terrain] || WINTER_THEMES[stage.terrain] || KITE_THEMES[stage.terrain] || DESERT_THEMES[stage.terrain] || GREEN_THEMES[stage.terrain] || MORE_THEMES[stage.terrain])(P, rng);
   if (theme.fogAfter) {
     for (const k of Object.keys(theme.fogAfter)) theme.fogAfter[k].tile = fogTile(theme.fogAfter[k].color, stage.terrain === 'forest' ? 1.4 : 1);
   }
@@ -1115,7 +1116,7 @@ function drawSea(ctx, bg, view, cam, t, P) {
 }
 
 function drawDyn(ctx, d, x, y, t, P) {
-  if (fairDyn(ctx, d, x, y, t, P) || alpineDyn(ctx, d, x, y, t) || winterDyn(ctx, d, x, y, t, P) || kiteDyn(ctx, d, x, y, t) || desertDyn(ctx, d, x, y, t) || greenDyn(ctx, d, x, y, t)) return;
+  if (fairDyn(ctx, d, x, y, t, P) || alpineDyn(ctx, d, x, y, t) || winterDyn(ctx, d, x, y, t, P) || kiteDyn(ctx, d, x, y, t) || desertDyn(ctx, d, x, y, t) || greenDyn(ctx, d, x, y, t) || moreDyn(ctx, d, x, y, t, P)) return;
   if (d.type === 'windmill') {
     ctx.strokeStyle = d.color;
     ctx.lineWidth = 2.2;

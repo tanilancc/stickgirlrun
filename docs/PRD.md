@@ -15,7 +15,7 @@ or a laptop with nothing to install.
 shows no ads, has no accounts and no chat (see SECURITY.md). Keep it that way.
 
 ## Goals / success metric
-Every stage can be finished by a player who reacts in time: the autopilot clears all 63 stages on
+Every stage can be finished by a player who reacts in time: the autopilot clears all 87 stages on
 both difficulties with **zero hits and zero falls** (`npm test`, run on every push).
 
 ## Non-goals
@@ -41,6 +41,10 @@ both difficulties with **zero hits and zero falls** (`npm test`, run on every pu
 14. Chapter ten, Into the Green (6 stages). Status: done
 15. `?unlock=all` to try any stage without playing through. Status: done
 16. Privacy policy and terms of use pages, linked from the title screen. Status: done
+17. Chapter eleven, The Blue Coast (6 stages). Status: done
+18. Chapter twelve, Night Train (6 stages). Status: done
+19. Chapter thirteen, Big City (6 stages). Status: done
+20. Chapter fourteen, Polar Expedition (6 stages). Status: done
 
 ## Open questions
 - A lawyer's review of `privacy.html` and `terms.html` (governing law is settled: Virginia, USA).

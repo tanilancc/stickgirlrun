@@ -29,7 +29,7 @@ const isTouch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in win
 const ENDLESS = STAGES.length;
 const chapterOf = (i) => CHAPTERS.findIndex((c) => i >= c.from && i <= c.to);
 const endsChapter = (i) => CHAPTERS.some((c) => c.to === i);
-const NUM_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one', 'twenty-two', 'twenty-three', 'twenty-four', 'twenty-five', 'twenty-six', 'twenty-seven', 'twenty-eight', 'twenty-nine', 'thirty', 'thirty-one', 'thirty-two', 'thirty-three', 'thirty-four', 'thirty-five', 'thirty-six', 'thirty-seven', 'thirty-eight', 'thirty-nine', 'forty', 'forty-one', 'forty-two', 'forty-three', 'forty-four', 'forty-five', 'forty-six', 'forty-seven', 'forty-eight', 'forty-nine', 'fifty', 'fifty-one', 'fifty-two', 'fifty-three', 'fifty-four', 'fifty-five', 'fifty-six', 'fifty-seven', 'fifty-eight', 'fifty-nine', 'sixty', 'sixty-one', 'sixty-two', 'sixty-three'];
+const NUM_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one', 'twenty-two', 'twenty-three', 'twenty-four', 'twenty-five', 'twenty-six', 'twenty-seven', 'twenty-eight', 'twenty-nine', 'thirty', 'thirty-one', 'thirty-two', 'thirty-three', 'thirty-four', 'thirty-five', 'thirty-six', 'thirty-seven', 'thirty-eight', 'thirty-nine', 'forty', 'forty-one', 'forty-two', 'forty-three', 'forty-four', 'forty-five', 'forty-six', 'forty-seven', 'forty-eight', 'forty-nine', 'fifty', 'fifty-one', 'fifty-two', 'fifty-three', 'fifty-four', 'fifty-five', 'fifty-six', 'fifty-seven', 'fifty-eight', 'fifty-nine', 'sixty', 'sixty-one', 'sixty-two', 'sixty-three', 'sixty-four', 'sixty-five', 'sixty-six', 'sixty-seven', 'sixty-eight', 'sixty-nine', 'seventy', 'seventy-one', 'seventy-two', 'seventy-three', 'seventy-four', 'seventy-five', 'seventy-six', 'seventy-seven', 'seventy-eight', 'seventy-nine', 'eighty', 'eighty-one', 'eighty-two', 'eighty-three', 'eighty-four', 'eighty-five', 'eighty-six', 'eighty-seven'];
 
 const app = {
   screen: 'title',
@@ -657,6 +657,26 @@ const ENDINGS = [
   {
     title: 'The Great Tree.',
     text: (who) => `${who('climb', 'climbs')} the last of the root stairs into the Great Tree, where a whole village of lanterns is waiting, and the parrot from the desert is sitting on the rail. The walkways, the falls, the riverboat, the flooded forest, the fireflies, and now this. Sixty-three places, and a hammock strung up for the night.`,
+    note: 'In the morning the hammock swings, and a postcard falls out of the branches: a white village above a blue sea. Chapter eleven is open.',
+  },
+  {
+    title: 'Fireworks over the bay.',
+    text: (who) => `${who('reach', 'reaches')} the end of the quay just as the first rocket goes up, and the whole town turns to watch the sky over the bay. The olive grove, the lemon terraces, the white village, the port, the sea caves, and now this. Sixty-nine places, and a seat saved at the long table.`,
+    note: 'When the plates are cleared there is something tucked under one: a ticket for the night train, one berth, no return. Chapter twelve is open.',
+  },
+  {
+    title: 'The kettle at the last stop.',
+    text: (who) => `${who('step', 'steps')} down from the last carriage as the engine sighs to a stop, and the station master already has the kettle on. The prairie halt, the grand station, the trestle, the tunnels, the sleeping city, and now this. Seventy-five places, and a cup of tea waiting on the bench.`,
+    note: 'In the morning a bus stops outside the station, its sign lit up: CITY CENTRE. Chapter thirteen is open.',
+  },
+  {
+    title: 'All the lights of the city.',
+    text: (who) => `${who('come', 'comes')} out on to the deck at the very top of the tallest tower, and the whole city is lit up below, all the way to the dark. The flower market, the park, the subway, the building site, the rooftops, and now this. Eighty-one places, and a table laid on top of the world.`,
+    note: 'Down in the harbour, someone points out a ship with a red hull, loading up for the bottom of the world. There are two spare bunks. Chapter fourteen is open.',
+  },
+  {
+    title: 'The sun that never sets.',
+    text: (who) => `${who('come', 'comes')} over the last ridge at midnight with the sun still up, and base camp is there below, every flag flying and the cocoa on. The pack ice, the penguins, the station, the ice caves, the whales, and now this. Eighty-seven places, and the whole team out in the snow to cheer.`,
     note: `That is every stage. The long way round still goes on and on, through all ${NUM_WORDS[STAGES.length]} places.`,
   },
 ];

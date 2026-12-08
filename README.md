@@ -9,8 +9,11 @@ to the same cabin on a summer evening, and chapter six follows a poster on the g
 fair, three valleys over. Chapter seven brings the first snow, and ends in the town square on
 midwinter night, and chapter eight follows a kite east to a festival by the sea. Chapter nine
 follows a caravan across the desert to a night market under the stars, and chapter ten goes into
-the rainforest, ending at the Great Tree with every lantern lit. The long way
-round is an endless road through all sixty-three. It plays
+the rainforest, ending at the Great Tree with every lantern lit. Chapter eleven goes to the blue
+coast for a festa on the quay, chapter twelve takes the night train to the last stop, chapter
+thirteen spends a day in the big city, and chapter fourteen sails to the bottom of the world, to
+base camp under the midnight sun. The long way round is an endless road through all eighty-seven.
+It plays
 on desktop (keyboard or gamepad) and on phones (touch). One or two players can play, in a gentle **Kids** mode or a
 faster **Teen / Adult** mode.
 
@@ -36,7 +39,7 @@ Then open <http://localhost:8080>. Any static server works too (`python3 -m http
 You need Node.js 22 or newer for `npm start` and `npm test`; there is nothing to `npm install`
 and no `.env` to configure.
 
-**Test:** `npm test` runs every suite, including the autopilot through all 63 stages on both
+**Test:** `npm test` runs every suite, including the autopilot through all 87 stages on both
 difficulties (about a minute).
 
 **Try any stage without playing through:** add `?unlock=all` to the address, for example
@@ -302,6 +305,110 @@ out along the creek. At the end, a whole village of lanterns is waiting in the G
 
 ![A village in a tree](docs/screenshots/a-village-in-a-tree.jpg)
 
+## Chapter eleven: The Blue Coast
+
+In the morning the hammock swings, and a postcard falls out of the Great Tree's branches: a white
+village above a blue sea. Six summer places by the sea lead from an olive grove at dawn to the
+festa on the quay at midnight.
+
+| # | Stage | Time of day | What gets in your way |
+|---|-------|-------------|-----------------------|
+| 64 | Olive Grove | dawn | olive crates, prickly pears, harvest nets strung between the trees, dry-stone walls, rolling amphorae |
+| 65 | Lemon Terraces | morning | lemon crates, agaves, vine pergolas, terrace walls, rolling lemons |
+| 66 | The White Village | hot noon | flower pots, bougainvillea, washing lines across the lane, white houses, rolling pomegranates |
+| 67 | Fishing Port | afternoon | fish crates, buckets of sea urchins, drying nets, boats pulled up on the quay, rolling glass floats |
+| 68 | Sea Caves | sunset | limestone blocks, sea urchins, cave arches, sea stacks, rolling conches |
+| 69 | Festa on the Quay | night | long tables, sparklers, arches of lights, the bandstand, rolling tambourines, then the fireworks |
+
+| | |
+|---|---|
+| ![Olive Grove](docs/screenshots/olive-grove.jpg) | ![Lemon Terraces](docs/screenshots/lemon-terraces.jpg) |
+| ![The White Village](docs/screenshots/the-white-village.jpg) | ![Fishing Port](docs/screenshots/fishing-port.jpg) |
+| ![Sea Caves](docs/screenshots/sea-caves.jpg) | ![Festa on the Quay](docs/screenshots/festa-on-the-quay.jpg) |
+
+Sails cross the bay, a ferry heads for the islands, a cat sleeps on a wall and strings of bulbs
+sway over the quay. At the end of the quay, the first rocket goes up:
+
+![Fireworks over the bay](docs/screenshots/fireworks-over-the-bay.jpg)
+
+## Chapter twelve: Night Train
+
+When the plates are cleared there is a ticket tucked under one: one berth on the night train. Six
+places along the line lead from a prairie halt at dawn to the last stop at night.
+
+| # | Stage | Time of day | What gets in your way |
+|---|-------|-------------|-----------------------|
+| 70 | Prairie Halt | dawn | steamer trunks, barbed wire, the water tower's spout, a boxcar in the siding, rolling milk churns |
+| 71 | Grand Station | morning | stacks of suitcases, ticket gates, the departures board, the newspaper kiosk, rolling hatboxes |
+| 72 | Trestle Bridge | noon | tool chests, spilled railway spikes, a signal arm, stacks of sleepers, rolling railway wheels |
+| 73 | Mountain Tunnels | afternoon | coal sacks, rockfalls, an avalanche shed, a coal tender, rolling lumps of coal |
+| 74 | Sleeping City | late evening | parcels for the night mail, broken slates, tram wires, rooftop water tanks, rolling paint pots |
+| 75 | Last Stop | night | the porter's trolley, steam grates, the platform canopy, the signal box, rolling tea urns |
+
+| | |
+|---|---|
+| ![Prairie Halt](docs/screenshots/prairie-halt.jpg) | ![Grand Station](docs/screenshots/grand-station.jpg) |
+| ![Trestle Bridge](docs/screenshots/trestle-bridge.jpg) | ![Mountain Tunnels](docs/screenshots/mountain-tunnels.jpg) |
+| ![Sleeping City](docs/screenshots/sleeping-city.jpg) | ![Last Stop](docs/screenshots/last-stop.jpg) |
+
+The night train runs alongside all the way: past the grain elevators, waiting under the great
+station clock, out across the trestle and out of the mountain tunnels, while windows go dark one by
+one in the sleeping city. At the last stop the kettle is already on:
+
+![The kettle at the last stop](docs/screenshots/the-kettle-at-the-last-stop.jpg)
+
+## Chapter thirteen: Big City
+
+In the morning a bus stops outside the station, its sign lit up: CITY CENTRE. Six places in one
+big city lead from the flower market at dawn to the top of the tallest tower at night.
+
+| # | Stage | Time of day | What gets in your way |
+|---|-------|-------------|-----------------------|
+| 76 | Flower Market | early morning | buckets of flowers, a barrow of thorny roses, striped awnings, the florist's van, rolling cabbages |
+| 77 | City Park | morning | park benches, lawn sprinklers, the monkey bars, the fountain, rolling footballs |
+| 78 | Subway | noon, underground | bundles of newspapers, a sparking cable, hanging signs, an old subway car, rolling tokens |
+| 79 | Construction Site | afternoon | cement bags, capped rebar, a steel beam on the crane hook, the site office, rolling cable reels |
+| 80 | Skyscraper Rooftops | sunset | air-conditioning units, pigeon spikes, a window cleaner's cradle, lift houses, rolling basketballs |
+| 81 | Top of the Tower | night | coin-op binoculars, lightning rods, a neon sign, the foot of the spire, rolling globe lamps |
+
+| | |
+|---|---|
+| ![Flower Market](docs/screenshots/flower-market.jpg) | ![City Park](docs/screenshots/city-park.jpg) |
+| ![Subway](docs/screenshots/subway.jpg) | ![Construction Site](docs/screenshots/construction-site.jpg) |
+| ![Skyscraper Rooftops](docs/screenshots/skyscraper-rooftops.jpg) | ![Top of the Tower](docs/screenshots/top-of-the-tower.jpg) |
+
+Taxis go by under the townhouses, kites dance over the park, a train roars through the subway
+without stopping, tower cranes swing their loads and red lights blink on every rooftop. At the very
+top, the whole city is lit up below:
+
+![All the lights of the city](docs/screenshots/all-the-lights-of-the-city.jpg)
+
+## Chapter fourteen: Polar Expedition
+
+Down in the harbour there is a ship with a red hull, loading up for the bottom of the world, and two
+spare bunks. Six places on the ice lead from the pack ice to base camp under the midnight sun.
+
+| # | Stage | Time of day | What gets in your way |
+|---|-------|-------------|-----------------------|
+| 82 | Pack Ice | morning | pressure ridges, jagged floes, ice overhangs, grounded icebergs, rolling ice boulders |
+| 83 | Penguin Colony | late morning | pebble nests (with a penguin on each), icy rocks, survey flags, nesting rocks, tobogganing penguins |
+| 84 | Research Station | polar evening | supply crates, drill bits, a heating pipe, red field huts, rolling gas bottles |
+| 85 | Ice Caves | under the glacier | blocks of clear ice, ice crystals, curtains of hanging ice, ice columns, rolling ice marbles |
+| 86 | Whale Bay | afternoon | buoys and rope, barnacled rocks, a whale's tail, an upturned boat, rolling trawl floats |
+| 87 | Midnight Sun | midnight | camp boxes, tent pegs, expedition bunting, the mess tent, rolling snow globes |
+
+| | |
+|---|---|
+| ![Pack Ice](docs/screenshots/pack-ice.jpg) | ![Penguin Colony](docs/screenshots/penguin-colony.jpg) |
+| ![Research Station](docs/screenshots/research-station.jpg) | ![Ice Caves](docs/screenshots/ice-caves.jpg) |
+| ![Whale Bay](docs/screenshots/whale-bay.jpg) | ![Midnight Sun](docs/screenshots/midnight-sun.jpg) |
+
+Icebergs drift past the stuck ship, lines of penguins waddle down to the sea, weather balloons go up
+under the aurora, water drips in the blue caves and whales spout and dive all over the bay. Over the
+last ridge, the sun has not set:
+
+![The sun that never sets](docs/screenshots/the-sun-that-never-sets.jpg)
+
 Each stage is hand-tuned data (palette, hazards, weather, music) fed to a seeded generator, so a
 stage is identical every time you play it and can be learned. Finish a stage to unlock the next.
 You earn up to three stars for coins collected and for running clean.
@@ -330,7 +437,7 @@ runner (or pair) first, then random cast members, one or two at a time to match 
 ## Endless: The Long Way Round
 
 Clearing stage 6 opens the endless postcard on the map, and a **Keep running** button on the
-ending screens. It is one unbroken road through all sixty-three landscapes, in order, over and over:
+ending screens. It is one unbroken road through all eighty-seven landscapes, in order, over and over:
 
 ![Crossing from the meadow into the pines](docs/screenshots/endless-crossing.jpg)
 
@@ -398,7 +505,7 @@ trails follow the exact path of a full jump, so they double as a hint for when t
 `tests/autopilot.test.js` drives an autopilot through **every stage on both difficulties** and
 requires it to finish with **zero hits and zero falls**. `tests/endless.test.js` does the same for
 more than one full lap of the endless road, and checks that it is deterministic, cycles through
-all sixty-three landscapes, keeps every gap jumpable and keeps memory flat. `tests/level.test.js`
+all eighty-seven landscapes, keeps every gap jumpable and keeps memory flat. `tests/level.test.js`
 also checks that every stage only names props that exist. The autopilot does not know the level:
 it simulates candidate button presses with the same physics the player gets. So the generator can
 never ship an impossible sequence. The same autopilot runs the title-screen attract mode.
@@ -424,6 +531,10 @@ src/stages-winter.js        chapter seven, first snow
 src/stages-kites.js         chapter eight, where the kites fly
 src/stages-desert.js        chapter nine, the desert road
 src/stages-green.js         chapter ten, into the green
+src/stages-med.js           chapter eleven, the blue coast
+src/stages-train.js         chapter twelve, night train
+src/stages-city.js          chapter thirteen, big city
+src/stages-polar.js         chapter fourteen, polar expedition
 src/level.js                seeded level generator + spatial queries   (pure, tested)
 src/runner.js               runner physics                              (pure, tested)
 src/bot.js                  simulation-based autopilot                  (tested)
@@ -442,6 +553,11 @@ src/backgrounds-winter.js   chapter seven landscapes, skaters, chairlift, the gr
 src/backgrounds-kites.js    chapter eight landscapes, balloons, kites, prayer flags
 src/backgrounds-desert.js   chapter nine landscapes, caravans, a water wheel, dust devils, market lamps
 src/backgrounds-green.js    chapter ten landscapes, toucans, the falls, a steamer, a river dolphin, tree lanterns
+src/backgrounds-more.js     registry for chapters eleven on: their landscapes and moving parts
+src/backgrounds-med.js      chapter eleven landscapes, sails, the ferry, a cat, festa bulbs
+src/backgrounds-train.js    chapter twelve landscapes, the night train, steam, the station clock
+src/backgrounds-city.js     chapter thirteen landscapes, traffic, kites, the subway, cranes, searchlights
+src/backgrounds-polar.js    chapter fourteen landscapes, icebergs, penguins, balloons, whales, flags
 src/art.js                  ground, obstacles, movers, decor, coins, finish, cabin
 src/art-world.js            chapter two ground, props, movers, decor, pavilion
 src/art-skies.js            chapter three ground, props, movers, decor, observatory
@@ -453,6 +569,12 @@ src/art-winter.js           chapter seven ground, props, decor, the tree lightin
 src/art-kites.js            chapter eight ground, props, rollers, the dragon kite
 src/art-desert.js           chapter nine ground, props, rollers, the caravan's camp
 src/art-green.js            chapter ten ground, props, rollers, the Great Tree
+src/art-more.js             registry for chapters eleven on: ground, props, rollers, finales
+src/art-kit.js              shared drawing helpers for chapters eleven on
+src/art-med.js              chapter eleven ground, props, rollers, the festa
+src/art-train.js            chapter twelve ground, props, rollers, the last stop
+src/art-city.js             chapter thirteen ground, props, rollers, the sky deck
+src/art-polar.js            chapter fourteen ground, props, rollers, base camp
 src/fx.js                   particles, weather, grade/vignette/grain
 src/renderer.js             camera + frame composition
 src/audio.js                synthesized sound and music

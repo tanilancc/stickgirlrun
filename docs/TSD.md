@@ -31,6 +31,12 @@ flowchart LR
 - Each group of stages has its own art trio: `stages-X.js`, `backgrounds-X.js` (parallax layers
   painted once, plus moving parts drawn each frame) and `art-X.js` (ground, pits, props, rollers,
   swings, drops, decor, finale). `art.js` and `backgrounds.js` try each trio in turn.
+- From chapter eleven on, chapters register through `art-more.js` and `backgrounds-more.js`
+  instead of adding a hook to `art.js` and `backgrounds.js` each time. Each chapter's art module
+  exports `SEG`, `OB`, `DECOR`, `FINALES` and `pit`, `roller`, `foreground` drawers that return
+  false for anything not theirs; each background module exports `THEMES` and a `dyn` drawer. Shared
+  drawing helpers for these chapters live in `art-kit.js`. Prop, roller and moving-part names must
+  be unique across all chapters.
 - `game.js` (World) is renderer-agnostic and emits events; the same World runs headless in tests.
 - `CHAPTERS` in `stages.js` is built from each chapter's own stage list.
 
@@ -58,7 +64,7 @@ N/A: the "autopilot" (`bot.js`) is a deterministic search, not an LLM. It simula
 button presses with the player's own physics and picks a safe one.
 
 ## Testing
-`npm test` runs `node --test tests/*.test.js`, currently 163 tests:
+`npm test` runs `node --test tests/*.test.js`, currently 211 tests:
 - `autopilot.test.js`: every stage on both difficulties, finished with zero hits and zero falls.
 - `level.test.js`: determinism, every gap within jump reach, kids levels gentler (under 0.85 of the
   adult hazard rate), every stage names only props, terrains and chapters that exist.

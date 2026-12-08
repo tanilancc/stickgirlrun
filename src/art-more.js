@@ -1,0 +1,15 @@
+// Chapters 11 onwards register their world art here, so art.js needs one hook per kind of
+// drawing instead of one per chapter. Each chapter module exports SEG, OB, DECOR, FINALES and the
+// pit, roller and foreground drawers, which return false for anything that is not theirs.
+
+import * as med from './art-med.js';
+
+const CHAPTERS = [med];
+
+export const MORE_SEG = Object.assign({}, ...CHAPTERS.map((c) => c.SEG));
+export const MORE_OB = Object.assign({}, ...CHAPTERS.map((c) => c.OB));
+export const MORE_DECOR = Object.assign({}, ...CHAPTERS.map((c) => c.DECOR));
+export const MORE_FINALES = Object.assign({}, ...CHAPTERS.map((c) => c.FINALES));
+export const morePit = (...a) => CHAPTERS.some((c) => c.pit(...a));
+export const moreRoller = (...a) => CHAPTERS.some((c) => c.roller(...a));
+export const moreForeground = (...a) => CHAPTERS.some((c) => c.foreground(...a));

@@ -595,6 +595,47 @@ export class AudioEngine {
       const notes = [523, 659, 784, 659, 587, 523];
       let i = 0;
       this.every(0.6, 0.62, () => this.tone({ type: 'triangle', f: notes[i++ % notes.length], a: 0.01, d: 0.4, g: 0.006, dest: this.ambBus }));
+    } else if (id === 'olives') {
+      // dawn in the grove: cicadas starting up, a goat bell, a cockerel down in the village
+      this.loopNoise('highpass', 5400, 3, 0.01, { rate: 9, depth: 0.008, target: 'gain' });
+      this.every(3, 6, () => this.tone({ type: 'triangle', f: 1500 + Math.random() * 200, a: 0.002, d: 0.5, g: 0.01, dest: this.ambBus, pan: -0.4 }));
+      this.every(14, 24, () => this.tone({ type: 'sawtooth', f: 620, f2: 880, a: 0.05, d: 0.7, g: 0.005, dest: this.ambBus, pan: 0.6 }));
+      this.every(3, 6, () => this.bird());
+    } else if (id === 'lemons') {
+      // bees in the blossom, a breeze off the sea, the sea itself far below
+      this.loopNoise('lowpass', 500, 0.5, 0.03, { rate: 0.1, depth: 0.02, target: 'gain' });
+      this.loopNoise('bandpass', 240, 8, 0.008, { rate: 5, depth: 0.006, target: 'gain' });
+      this.every(2, 5, () => this.bird());
+    } else if (id === 'whitevillage') {
+      // noon heat: cicadas loud, a church bell, someone's radio through a window
+      this.loopNoise('highpass', 5000, 3, 0.018, { rate: 11, depth: 0.012, target: 'gain' });
+      this.every(12, 20, () => {
+        const t = this.ctx.currentTime;
+        for (let k = 0; k < 3; k++) this.tone({ t: t + k * 1.2, type: 'sine', f: 660, a: 0.005, d: 1.6, g: 0.012, dest: this.ambBus });
+      });
+    } else if (id === 'fishport') {
+      // water slapping the quay, gulls, a diesel engine puttering out of the harbour
+      this.loopNoise('bandpass', 380, 1.2, 0.03, { rate: 0.5, depth: 0.015, target: 'gain' });
+      this.loopNoise('lowpass', 90, 4, 0.012, { rate: 8, depth: 0.008, target: 'gain' });
+      this.every(2, 5, () => this.tone({ type: 'sine', f: 1400, f2: 900, a: 0.02, d: 0.35, g: 0.01, dest: this.ambBus, pan: Math.random() * 1.4 - 0.7 }));
+    } else if (id === 'grotto') {
+      // waves booming in the caves, the hiss as they run back out
+      this.loopNoise('lowpass', 300, 0.6, 0.05, { rate: 0.12, depth: 0.04, target: 'gain' });
+      this.every(4, 7, () => this.noiseHit({ type: 'lowpass', f: 140, q: 1, a: 0.1, d: 1.2, g: 0.05, dest: this.ambBus, pan: -0.3 }));
+      this.every(4, 7, () => this.noiseHit({ type: 'highpass', f: 3000, q: 0.5, a: 0.3, d: 1.4, g: 0.012, dest: this.ambBus, pan: 0.3 }));
+    } else if (id === 'festa') {
+      // the band on the quay: an oom-pah bass and a tune, voices, and fireworks booming over the bay
+      this.loopNoise('bandpass', 700, 0.8, 0.04, { rate: 0.2, depth: 200, target: 'freq' });
+      const bass = [110, 165, 110, 165, 123, 185, 123, 185];
+      const tune = [659, 587, 523, 587, 659, 659, 659, 0, 587, 587, 587, 0, 659, 784, 784, 0];
+      let i = 0;
+      this.every(0.3, 0.31, () => {
+        this.tone({ type: 'triangle', f: bass[i % bass.length], a: 0.005, d: 0.2, g: 0.01, dest: this.ambBus });
+        const f = tune[i % tune.length];
+        if (f) this.tone({ type: 'square', f, a: 0.01, d: 0.22, g: 0.004, dest: this.ambBus });
+        i++;
+      });
+      this.every(5, 10, () => this.noiseHit({ type: 'lowpass', f: 120, q: 1, a: 0.01, d: 1.4, g: 0.05, dest: this.ambBus, pan: Math.random() * 1.2 - 0.6 }));
     } else if (id === 'kites') {
       // a sea wind, kites humming and rattling on their strings, people laughing
       this.loopNoise('lowpass', 600, 0.6, 0.06, { rate: 0.12, depth: 0.04, target: 'gain' });

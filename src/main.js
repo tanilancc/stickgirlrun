@@ -672,6 +672,11 @@ const ENDINGS = [
   {
     title: 'All the lights of the city.',
     text: (who) => `${who('come', 'comes')} out on to the deck at the very top of the tallest tower, and the whole city is lit up below, all the way to the dark. The flower market, the park, the subway, the building site, the rooftops, and now this. Eighty-one places, and a table laid on top of the world.`,
+    note: 'Down in the harbour, someone points out a ship with a red hull, loading up for the bottom of the world. There are two spare bunks. Chapter fourteen is open.',
+  },
+  {
+    title: 'The sun that never sets.',
+    text: (who) => `${who('come', 'comes')} over the last ridge at midnight with the sun still up, and base camp is there below, every flag flying and the cocoa on. The pack ice, the penguins, the station, the ice caves, the whales, and now this. Eighty-seven places, and the whole team out in the snow to cheer.`,
     note: `That is every stage. The long way round still goes on and on, through all ${NUM_WORDS[STAGES.length]} places.`,
   },
 ];

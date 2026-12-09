@@ -192,3 +192,11 @@ Consequences: 87 stages. Adding a chapter now means writing its three modules an
 **Evidence.** Against the brightest background pixel under the caption on each of the 87 stages, worst case is now 8.8:1 for the caption text and 5.5:1 for the gold stage number. No stage fails.
 
 **Trade-off.** The caption reads as a card rather than text floating on the scene. It is on screen for 4.2 seconds per stage, so readability wins.
+
+## 2026-12-09: The map paints the cards you can see first
+
+**Context.** Launch check 5 found that the 88 map postcards are painted strictly top to bottom, one every frame or so. On an emulated iPhone 13 the last one appeared about 6.5 seconds after the map opened, so a player who had unlocked everything and jumped to the bottom saw empty dark cards with no sign anything was coming.
+
+**Decision.** An IntersectionObserver (400px margin) queues the cards on or near the screen, and the paint loop takes those first, then fills in the rest top to bottom as before. Until it is painted, each card shows a soft sky-and-ground gradient in its stage's own colours. The Endless postcard is a collage of every stage's postcard, so painting it early would block the menu while all 87 are drawn at once: it always goes last, and in the meantime it shows slanted stripes, one per stage in its sky colour.
+
+**Evidence.** Jumping straight to the bottom of the phone map, stage 87 is painted after 83ms (live site before the change: about 6,100ms). The longest main-thread task while painting is 133ms. 211 tests pass.

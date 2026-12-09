@@ -217,6 +217,24 @@ function makeThumb(i) {
   return c;
 }
 
+// A soft sky-and-ground fill in the stage's own colours, shown until its postcard is painted.
+function thumbPlaceholder(st) {
+  const sky = st.palette.sky;
+  const g = st.palette.ground;
+  const horizon = ((GROUND_Y / 540) * 100).toFixed(1);
+  return `linear-gradient(${sky.join(', ')} ${horizon}%, ${g.top} ${horizon}%, ${g.deep})`;
+}
+
+// Thin slanted stripes, one per stage in its middle sky colour, standing in for the Endless collage.
+function endlessPlaceholder() {
+  const n = STAGES.length;
+  const stops = STAGES.map((st, k) => {
+    const c = st.palette.sky[1] || st.palette.sky[0];
+    return `${c} ${((k * 100) / n).toFixed(2)}% ${(((k + 1) * 100) / n).toFixed(2)}%`;
+  });
+  return `linear-gradient(98deg, ${stops.join(', ')})`;
+}
+
 function makeEndlessThumb() {
   const c = document.createElement('canvas');
   c.width = 480;
@@ -285,7 +303,9 @@ function openMap() {
     });
     li.appendChild(b);
     route.appendChild(li);
-    canvases.push(b.querySelector('canvas'));
+    const cv = b.querySelector('canvas');
+    cv.style.background = thumbPlaceholder(st);
+    canvases.push(cv);
   });
   {
     const open = endlessOpen(store, diff);
@@ -306,16 +326,44 @@ function openMap() {
     });
     li.appendChild(b);
     route.appendChild(li);
-    canvases.push(b.querySelector('canvas'));
+    const cv = b.querySelector('canvas');
+    cv.style.background = endlessPlaceholder();
+    canvases.push(cv);
   }
   showScreen('map');
-  // paint the postcards one at a time so the menu stays responsive
+  // Paint the postcards one at a time so the menu stays responsive. Cards on (or near) the screen
+  // go first, so a player who jumps to the bottom of the map is not left looking at empty cards
+  // while the ones above are painted; the rest fill in behind, top to bottom.
+  const painted = new Set();
+  const urgent = new Set();
+  const io =
+    typeof IntersectionObserver === 'function'
+      ? new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) if (e.isIntersecting) urgent.add(canvases.indexOf(e.target));
+          },
+          { rootMargin: '400px 0px' },
+        )
+      : null;
+  if (io) canvases.forEach((c) => io.observe(c));
   let k = 0;
+  const pick = () => {
+    for (const u of urgent) {
+      urgent.delete(u);
+      // The Endless postcard is a collage of every stage's, so it always comes last, once they are cached.
+      if (u !== ENDLESS && !painted.has(u)) return u;
+    }
+    while (k < canvases.length && painted.has(k)) k++;
+    return k < canvases.length ? k : -1;
+  };
   const next = () => {
-    if (k >= canvases.length || app.screen !== 'map') return;
-    const src = makeThumb(k);
-    canvases[k].getContext('2d').drawImage(src, 0, 0);
-    k++;
+    const j = app.screen === 'map' ? pick() : -1;
+    if (j < 0) {
+      if (io) io.disconnect();
+      return;
+    }
+    painted.add(j);
+    canvases[j].getContext('2d').drawImage(makeThumb(j), 0, 0);
     setTimeout(next, 16);
   };
   setTimeout(next, 30);

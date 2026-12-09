@@ -30,6 +30,7 @@ const DUST = {
   redroad: '#d0784a', billabong: '#9a8060', termites: '#d88a50', cattlestation: '#b89a74', duststorm: '#c8784a', bigsky: '#5a5468',
   atoll: '#f4ead0', outrigger: '#e8d8b0', volcanolagoon: '#5a5a60', turtlebeach: '#e0c4a4', stiltmarket: '#8a6a4a', lastlight: '#6a7080',
   fairgates: '#c8b8a0', gallopers: '#b08a5a', bigtop: '#a8a070', coaster: '#a8887a', mirrormaze: '#8a6aa8', fireworknight: '#7a604c',
+  countrylane: '#b8a88e', villagerace: '#a8a8a4', sunflowers: '#e4d6b0', foresttrail: '#8a6a44', coastroad: '#8a7a74', drivein: '#6a5e54',
   pumpkin: '#b8a888', mill: '#a89060', moor: '#8a7a6a', viaduct: '#c8bca8', vineyard: '#d8b080', fair: '#a89a70',
 };
 /** Surfaces that throw up water instead of (or as well as) dust. */
@@ -237,6 +238,11 @@ export class Renderer {
       if (r.onGround && !r.down) this.groundY[i] = r.y;
       const a = this.anims[i];
       a.cheer = w.status === 'done';
+      a.ride = st.ride || null;
+      if (a.ride && r.onGround && !r.down && w.speed > 60 && Math.random() < dt * 9) {
+        // no footsteps on a ride: a little dust off the back tyre instead
+        this.particles.dust(this.runnerX(r) - 22, r.y, 1, DUST[st.terrain], 0.6);
+      }
       updateAnim(a, r, this.runnerX(r), r.y, w.speed, dt, (side) => {
         const fx = this.runnerX(r) + (side ? -4 : 6);
         if (Math.random() < 0.6) this.particles.dust(fx, r.y, 1, DUST[st.terrain], 0.5);

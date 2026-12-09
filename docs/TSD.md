@@ -64,7 +64,7 @@ N/A: the "autopilot" (`bot.js`) is a deterministic search, not an LLM. It simula
 button presses with the player's own physics and picks a safe one.
 
 ## Testing
-`npm test` runs `node --test tests/*.test.js`, currently 211 tests:
+`npm test` runs `node --test tests/*.test.js`, currently 259 tests:
 - `autopilot.test.js`: every stage on both difficulties, finished with zero hits and zero falls.
 - `level.test.js`: determinism, every gap within jump reach, kids levels gentler (under 0.85 of the
   adult hazard rate), every stage names only props, terrains and chapters that exist.

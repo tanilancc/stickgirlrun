@@ -6,8 +6,12 @@ import * as med from './art-med.js';
 import * as train from './art-train.js';
 import * as city from './art-city.js';
 import * as polar from './art-polar.js';
+import * as castle from './art-castle.js';
+import * as outback from './art-outback.js';
+import * as islands from './art-islands.js';
+import * as fairground from './art-fairground.js';
 
-const CHAPTERS = [med, train, city, polar];
+const CHAPTERS = [med, train, city, polar, castle, outback, islands, fairground];
 
 export const MORE_SEG = Object.assign({}, ...CHAPTERS.map((c) => c.SEG));
 export const MORE_OB = Object.assign({}, ...CHAPTERS.map((c) => c.OB));

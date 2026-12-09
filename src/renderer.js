@@ -26,6 +26,10 @@ const DUST = {
   prairie: '#c8b090', station: '#a8a8a8', trestle: '#a88a68', tunnels: '#e8eef4', nightcity: '#6a6a80', terminus: '#8a8070',
   flowermarket: '#b8aca4', citypark: '#a89070', subway: '#a8a8a0', buildsite: '#c0a070', highrise: '#94848a', towertop: '#6e6e84',
   packice: '#ffffff', penguins: '#f4f8fc', research: '#e0ecf4', icecave: '#d0ecf8', whalebay: '#8a9098', midnightsun: '#fff4f4',
+  castlegate: '#b8ac98', joust: '#a89070', enchantedwood: '#7a9a40', moat: '#948a80', greathall: '#c8a878', battlements: '#82788a',
+  redroad: '#d0784a', billabong: '#9a8060', termites: '#d88a50', cattlestation: '#b89a74', duststorm: '#c8784a', bigsky: '#5a5468',
+  atoll: '#f4ead0', outrigger: '#e8d8b0', volcanolagoon: '#5a5a60', turtlebeach: '#e0c4a4', stiltmarket: '#8a6a4a', lastlight: '#6a7080',
+  fairgates: '#c8b8a0', gallopers: '#b08a5a', bigtop: '#a8a070', coaster: '#a8887a', mirrormaze: '#8a6aa8', fireworknight: '#7a604c',
   pumpkin: '#b8a888', mill: '#a89060', moor: '#8a7a6a', viaduct: '#c8bca8', vineyard: '#d8b080', fair: '#a89a70',
 };
 /** Surfaces that throw up water instead of (or as well as) dust. */

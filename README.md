@@ -12,7 +12,10 @@ follows a caravan across the desert to a night market under the stars, and chapt
 the rainforest, ending at the Great Tree with every lantern lit. Chapter eleven goes to the blue
 coast for a festa on the quay, chapter twelve takes the night train to the last stop, chapter
 thirteen spends a day in the big city, and chapter fourteen sails to the bottom of the world, to
-base camp under the midnight sun. The long way round is an endless road through all eighty-seven.
+base camp under the midnight sun. Chapter fifteen climbs to a castle on a green hill, chapter sixteen
+crosses the red outback to a camp under the biggest sky, chapter seventeen hops from island to
+island to the last lighthouse, and chapter eighteen ends with fireworks over the pier at the
+biggest fun fair of the year. The long way round is an endless road through all one hundred and eleven.
 It plays
 on desktop (keyboard or gamepad) and on phones (touch). One or two players can play, in a gentle **Kids** mode or a
 faster **Teen / Adult** mode.
@@ -39,7 +42,7 @@ Then open <http://localhost:8080>. Any static server works too (`python3 -m http
 You need Node.js 22 or newer for `npm start` and `npm test`; there is nothing to `npm install`
 and no `.env` to configure.
 
-**Test:** `npm test` runs every suite, including the autopilot through all 87 stages on both
+**Test:** `npm test` runs every suite, including the autopilot through all 111 stages on both
 difficulties (about a minute).
 
 **Try any stage without playing through:** add `?unlock=all` to the address, for example
@@ -409,6 +412,112 @@ last ridge, the sun has not set:
 
 ![The sun that never sets](docs/screenshots/the-sun-that-never-sets.jpg)
 
+## Chapter fifteen: Castle Country
+
+On the way home the red ship puts in under a green hill with a castle on top, and a herald is
+pinning up a notice on the quay: a fair at the castle, all welcome. Six places lead from the gate up
+the hill to a banquet on the battlements.
+
+| # | Stage | Time of day | What gets in your way |
+|---|-------|-------------|-----------------------|
+| 88 | Castle Gate | morning | hay carts, thistles, the portcullis, the gatehouse wall, runaway cart wheels |
+| 89 | Jousting Fair | noon | straw stacks, lance racks, banner arches, striped tents, rolling shields |
+| 90 | Enchanted Wood | afternoon | toadstool rings, brambles, arching roots, hollow stumps, rolling acorns |
+| 91 | The Moat | sunset | mossy blocks, reeds, the chain bridge, tower bases, rolling buckets |
+| 92 | The Great Hall | evening, indoors | feast benches, rows of candles, chandeliers, the high table, rolling cheeses |
+| 93 | The Battlements | night | cannonballs, braziers, banner poles, turrets, a rolling crown |
+
+| | |
+|---|---|
+| ![Castle Gate](docs/screenshots/castle-gate.jpg) | ![Jousting Fair](docs/screenshots/jousting-fair.jpg) |
+| ![Enchanted Wood](docs/screenshots/enchanted-wood.jpg) | ![The Moat](docs/screenshots/the-moat.jpg) |
+| ![The Great Hall](docs/screenshots/the-great-hall.jpg) | ![The Battlements](docs/screenshots/the-battlements.jpg) |
+
+Pennants snap on every tower, knights trot along the lists, wisps drift through the wood, swans glide
+round the moat and the hearth roars in the hall. At the top of the tallest tower the table is laid:
+
+![The banquet on the battlements](docs/screenshots/the-banquet-on-the-battlements.jpg)
+
+## Chapter sixteen: The Outback
+
+At the feast a royal messenger, very dusty, hands over a postcard from the other side of the world:
+red earth, a windmill and the biggest sky you ever saw. Six places lead from a red dust road at dawn
+to a camp under the stars.
+
+| # | Stage | Time of day | What gets in your way |
+|---|-------|-------------|-----------------------|
+| 94 | Red Dust Road | dawn | swag rolls, spinifex, a road-sign gantry, water tanks, rolling spinifex balls |
+| 95 | The Billabong | morning | paperbark logs, pandanus, low gum branches, sandstone slabs, rolling paddy melons |
+| 96 | Termite Towers | noon | young termite mounds, spinifex rings, mulga boughs, cathedral mounds, rolling emu eggs |
+| 97 | Cattle Station | afternoon | troughs, star pickets and wire, the station gate, wool bales, rolling oil drums |
+| 98 | Dust Storm | sunset | saltbush, dead branches, a flapping tarp, a parked ute, tumbleweeds |
+| 99 | Big Sky Camp | night | swags, tent stakes, fairy lights, a camper trailer, a runaway billy |
+
+| | |
+|---|---|
+| ![Red Dust Road](docs/screenshots/red-dust-road.jpg) | ![The Billabong](docs/screenshots/the-billabong.jpg) |
+| ![Termite Towers](docs/screenshots/termite-towers.jpg) | ![Cattle Station](docs/screenshots/cattle-station.jpg) |
+| ![Dust Storm](docs/screenshots/dust-storm.jpg) | ![Big Sky Camp](docs/screenshots/big-sky-camp.jpg) |
+
+A road train rumbles past, kangaroos bound beside the road, pelicans float on the billabong, emus
+wander between the mounds, the windpump turns and a wall of red dust rolls in. Then the sky clears:
+
+![More stars than anyone knew](docs/screenshots/more-stars-than-anyone-knew.jpg)
+
+## Chapter seventeen: Island Hopping
+
+In the morning a little seaplane lands on the claypan to drop off the mail, and there is room for
+everyone if nobody minds sitting on the parcels. Six warm islands lead from a coral atoll at sunrise
+to a lighthouse lit for the very last time.
+
+| # | Stage | Time of day | What gets in your way |
+|---|-------|-------------|-----------------------|
+| 100 | Coral Atoll | sunrise | coral heads, sea urchins, low palm fronds, coral blocks, rolling coconuts |
+| 101 | Outrigger Race | morning | upturned canoes, paddles in the sand, a drying sail, the canoe shed, rolling floats |
+| 102 | Volcano Lagoon | afternoon | lava rocks, steaming vents, curtains of vines, basalt columns, rolling pumice |
+| 103 | Turtle Beach | sunset | nest mounds, crabs, drying nets, a grassy dune, a runaway bucket |
+| 104 | Night Market on Stilts | evening | fruit crates, fish-hooks, lantern awnings, stacked stalls, rolling mangoes |
+| 105 | The Last Lighthouse | night | cray pots, barnacled rocks, signal flags, the keeper's hut, rolling buoys |
+
+| | |
+|---|---|
+| ![Coral Atoll](docs/screenshots/coral-atoll.jpg) | ![Outrigger Race](docs/screenshots/outrigger-race.jpg) |
+| ![Volcano Lagoon](docs/screenshots/volcano-lagoon.jpg) | ![Turtle Beach](docs/screenshots/turtle-beach.jpg) |
+| ![Night Market on Stilts](docs/screenshots/night-market-on-stilts.jpg) | ![The Last Lighthouse](docs/screenshots/the-last-lighthouse.jpg) |
+
+Fish leap in the lagoon, canoes race with their paddles flashing, the volcano smokes and parrots
+flap across, turtles hatch and scramble for the sea, and lantern boats come in from every island.
+At the top of the headland the keeper lights the lamp:
+
+![The last light on the last island](docs/screenshots/the-last-light-on-the-last-island.jpg)
+
+## Chapter eighteen: Fairground
+
+On the boat home somebody has pinned up a flyer by the gangway: the biggest fun fair of the year,
+down by the pier, this weekend only. Six places lead from the gates in the morning to fireworks at
+night.
+
+| # | Stage | Time of day | What gets in your way |
+|---|-------|-------------|-----------------------|
+| 106 | The Fairground Gates | morning | popcorn carts, turnstiles, the entrance arch, ticket booths, rolling candy floss |
+| 107 | The Gallopers | noon | carousel horses, brass poles, the carousel canopy, the fair organ, a runaway brass ring |
+| 108 | Under the Big Top | afternoon | circus pedestals, juggling clubs, a trapeze rig, the clown car, rolling circus balls |
+| 109 | Coaster Hill | sunset | crates of bolts, spare rails, a dip in the track, the foot of the lift hill, rolling coaster wheels |
+| 110 | The Hall of Mirrors | evening | mirrors, glass prisms, neon arches, mirror walls, a rolling disco ball |
+| 111 | Fireworks Night | night | the hook-a-duck tank, rocket racks, strings of bulbs, a big-wheel gondola, rolling toffee apples |
+
+| | |
+|---|---|
+| ![The Fairground Gates](docs/screenshots/the-fairground-gates.jpg) | ![The Gallopers](docs/screenshots/the-gallopers.jpg) |
+| ![Under the Big Top](docs/screenshots/under-the-big-top.jpg) | ![Coaster Hill](docs/screenshots/coaster-hill.jpg) |
+| ![The Hall of Mirrors](docs/screenshots/the-hall-of-mirrors.jpg) | ![Fireworks Night](docs/screenshots/fireworks-night.jpg) |
+
+The big wheel turns, the gallopers rise and fall, chair swings fly out, an acrobat walks the high
+wire, coaster cars race over the track and the funhouse mirrors make you tall and thin. At the end
+of the pier the band strikes up:
+
+![Fireworks over the pier](docs/screenshots/fireworks-over-the-pier.jpg)
+
 Each stage is hand-tuned data (palette, hazards, weather, music) fed to a seeded generator, so a
 stage is identical every time you play it and can be learned. Finish a stage to unlock the next.
 You earn up to three stars for coins collected and for running clean.
@@ -437,7 +546,7 @@ runner (or pair) first, then random cast members, one or two at a time to match 
 ## Endless: The Long Way Round
 
 Clearing stage 6 opens the endless postcard on the map, and a **Keep running** button on the
-ending screens. It is one unbroken road through all eighty-seven landscapes, in order, over and over:
+ending screens. It is one unbroken road through all one hundred and eleven landscapes, in order, over and over:
 
 ![Crossing from the meadow into the pines](docs/screenshots/endless-crossing.jpg)
 
@@ -505,7 +614,7 @@ trails follow the exact path of a full jump, so they double as a hint for when t
 `tests/autopilot.test.js` drives an autopilot through **every stage on both difficulties** and
 requires it to finish with **zero hits and zero falls**. `tests/endless.test.js` does the same for
 more than one full lap of the endless road, and checks that it is deterministic, cycles through
-all eighty-seven landscapes, keeps every gap jumpable and keeps memory flat. `tests/level.test.js`
+all one hundred and eleven landscapes, keeps every gap jumpable and keeps memory flat. `tests/level.test.js`
 also checks that every stage only names props that exist. The autopilot does not know the level:
 it simulates candidate button presses with the same physics the player gets. So the generator can
 never ship an impossible sequence. The same autopilot runs the title-screen attract mode.
@@ -535,6 +644,10 @@ src/stages-med.js           chapter eleven, the blue coast
 src/stages-train.js         chapter twelve, night train
 src/stages-city.js          chapter thirteen, big city
 src/stages-polar.js         chapter fourteen, polar expedition
+src/stages-castle.js        chapter fifteen, castle country
+src/stages-outback.js       chapter sixteen, the outback
+src/stages-islands.js       chapter seventeen, island hopping
+src/stages-fairground.js    chapter eighteen, fairground
 src/level.js                seeded level generator + spatial queries   (pure, tested)
 src/runner.js               runner physics                              (pure, tested)
 src/bot.js                  simulation-based autopilot                  (tested)
@@ -558,6 +671,10 @@ src/backgrounds-med.js      chapter eleven landscapes, sails, the ferry, a cat, 
 src/backgrounds-train.js    chapter twelve landscapes, the night train, steam, the station clock
 src/backgrounds-city.js     chapter thirteen landscapes, traffic, kites, the subway, cranes, searchlights
 src/backgrounds-polar.js    chapter fourteen landscapes, icebergs, penguins, balloons, whales, flags
+src/backgrounds-castle.js   chapter fifteen landscapes, pennants, carts, knights, wisps, swans, fires
+src/backgrounds-outback.js  chapter sixteen landscapes, a road train, a windpump, kangaroos, emus, dust
+src/backgrounds-islands.js  chapter seventeen landscapes, canoes, fish, parrots, hatchlings, lantern boats
+src/backgrounds-fairground.js chapter eighteen landscapes, the big wheel, gallopers, coaster cars, neon
 src/art.js                  ground, obstacles, movers, decor, coins, finish, cabin
 src/art-world.js            chapter two ground, props, movers, decor, pavilion
 src/art-skies.js            chapter three ground, props, movers, decor, observatory
@@ -575,6 +692,10 @@ src/art-med.js              chapter eleven ground, props, rollers, the festa
 src/art-train.js            chapter twelve ground, props, rollers, the last stop
 src/art-city.js             chapter thirteen ground, props, rollers, the sky deck
 src/art-polar.js            chapter fourteen ground, props, rollers, base camp
+src/art-castle.js           chapter fifteen ground, props, rollers, the banquet
+src/art-outback.js          chapter sixteen ground, props, rollers, the camp
+src/art-islands.js          chapter seventeen ground, props, rollers, the lighthouse
+src/art-fairground.js       chapter eighteen ground, props, rollers, the pier
 src/fx.js                   particles, weather, grade/vignette/grain
 src/renderer.js             camera + frame composition
 src/audio.js                synthesized sound and music

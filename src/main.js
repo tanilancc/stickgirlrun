@@ -739,6 +739,11 @@ const ENDINGS = [
   {
     title: 'More stars than anyone knew.',
     text: (who) => `${who('come', 'comes')} down the last stretch of track in the dark and there is the camp: the fire going, the billy on, and the whole sky lit up from edge to edge. The road, the billabong, the mounds, the station, the storm, and now this. Ninety-nine places, and a shooting star to wish on.`,
+    note: 'In the morning a little seaplane lands on the claypan to drop off the mail, and the pilot says there is room for everyone if nobody minds sitting on the parcels. Chapter seventeen is open.',
+  },
+  {
+    title: 'The last light on the last island.',
+    text: (who) => `${who('come', 'comes')} up the headland path in the dark just as the keeper lights the lamp for the very last time, and every boat in the bay sounds its horn. The atoll, the race, the volcano, the turtles, the market, and now this. One hundred and five places, and the beam going round over all of them.`,
     note: `That is every stage. The long way round still goes on and on, through all ${NUM_WORDS[STAGES.length]} places.`,
   },
 ];

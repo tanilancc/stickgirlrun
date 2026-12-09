@@ -18,6 +18,7 @@ import { CITY_STAGES } from './stages-city.js';
 import { POLAR_STAGES } from './stages-polar.js';
 import { CASTLE_STAGES } from './stages-castle.js';
 import { OUTBACK_STAGES } from './stages-outback.js';
+import { ISLAND_STAGES } from './stages-islands.js';
 
 const HOME_STAGES = [
   {
@@ -271,7 +272,7 @@ const HOME_STAGES = [
   },
 ];
 
-export const STAGES = [...HOME_STAGES, ...WORLD_STAGES, ...SKY_STAGES, ...ALPINE_STAGES, ...SEA_STAGES, ...RETURN_STAGES, ...FAIR_STAGES, ...WINTER_STAGES, ...KITE_STAGES, ...DESERT_STAGES, ...GREEN_STAGES, ...MED_STAGES, ...TRAIN_STAGES, ...CITY_STAGES, ...POLAR_STAGES, ...CASTLE_STAGES, ...OUTBACK_STAGES];
+export const STAGES = [...HOME_STAGES, ...WORLD_STAGES, ...SKY_STAGES, ...ALPINE_STAGES, ...SEA_STAGES, ...RETURN_STAGES, ...FAIR_STAGES, ...WINTER_STAGES, ...KITE_STAGES, ...DESERT_STAGES, ...GREEN_STAGES, ...MED_STAGES, ...TRAIN_STAGES, ...CITY_STAGES, ...POLAR_STAGES, ...CASTLE_STAGES, ...OUTBACK_STAGES, ...ISLAND_STAGES];
 
 /** Chapters group stages on the map; the last stage of each has its own ending. */
 const PARTS = [
@@ -291,6 +292,7 @@ const PARTS = [
   { name: 'Polar Expedition', subtitle: 'A ship with a red hull, the bottom of the world, and the sun that never sets', stages: POLAR_STAGES },
   { name: 'Castle Country', subtitle: 'A castle on a green hill, a fair in its meadow, and a banquet on the battlements', stages: CASTLE_STAGES },
   { name: 'The Outback', subtitle: 'A red dust road, a billabong, a cattle station, a dust storm and a camp under the biggest sky', stages: OUTBACK_STAGES },
+  { name: 'Island Hopping', subtitle: 'A coral atoll, a canoe race, a volcano, turtles, a market on stilts and the last lighthouse', stages: ISLAND_STAGES },
 ];
 
 /** Chapters as runs of stage indices; each one ends on its own ending screen. */

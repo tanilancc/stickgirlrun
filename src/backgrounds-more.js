@@ -8,8 +8,9 @@ import * as city from './backgrounds-city.js';
 import * as polar from './backgrounds-polar.js';
 import * as castle from './backgrounds-castle.js';
 import * as outback from './backgrounds-outback.js';
+import * as islands from './backgrounds-islands.js';
 
-const CHAPTERS = [med, train, city, polar, castle, outback];
+const CHAPTERS = [med, train, city, polar, castle, outback, islands];
 
 export const MORE_THEMES = Object.assign({}, ...CHAPTERS.map((c) => c.THEMES));
 export const moreDyn = (...a) => CHAPTERS.some((c) => c.dyn(...a));

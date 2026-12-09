@@ -843,6 +843,45 @@ export class AudioEngine {
         const f = strum[i++ % strum.length];
         if (f) this.tone({ type: 'triangle', f, a: 0.004, d: 1.2, g: 0.004, dest: this.ambBus, pan: 0.4 });
       });
+    } else if (id === 'atoll') {
+      // gentle surf on the reef, palm fronds clattering, terns
+      this.loopNoise('lowpass', 700, 0.5, 0.04, { rate: 0.12, depth: 0.03, target: 'gain' });
+      this.every(2, 5, () => this.noiseHit({ type: 'highpass', f: 2400, q: 0.5, a: 0.02, d: 0.3, g: 0.008, dest: this.ambBus, pan: Math.random() * 1.6 - 0.8 }));
+      this.every(4, 8, () => this.bird());
+    } else if (id === 'outrigger') {
+      // log drums on the beach, the crowd cheering, paddles splashing
+      this.loopNoise('bandpass', 900, 0.5, 0.02, { rate: 0.3, depth: 0.014, target: 'gain' });
+      const beat = [1, 0, 1, 1, 0, 1, 0, 1];
+      let i = 0;
+      this.every(0.2, 0.21, () => {
+        if (beat[i++ % beat.length]) this.tone({ type: 'sine', f: i % 4 ? 110 : 82, f2: 60, a: 0.002, d: 0.18, g: 0.02, dest: this.ambBus });
+      });
+      this.every(0.5, 0.9, () => this.noiseHit({ type: 'bandpass', f: 1500, q: 1, a: 0.005, d: 0.12, g: 0.01, dest: this.ambBus, pan: 0.5 }));
+    } else if (id === 'volcanolagoon') {
+      // a deep rumble far down, steam hissing, parrots squawking
+      this.loopNoise('lowpass', 90, 0.8, 0.03, { rate: 0.05, depth: 0.015, target: 'gain' });
+      this.every(4, 9, () => this.noiseHit({ type: 'highpass', f: 3200, q: 0.5, a: 0.1, d: 1.2, g: 0.01, dest: this.ambBus, pan: Math.random() * 1.4 - 0.7 }));
+      this.every(3, 7, () => this.tone({ type: 'sawtooth', f: 1100, f2: 800, a: 0.01, d: 0.18, g: 0.004, dest: this.ambBus }));
+    } else if (id === 'turtlebeach') {
+      // slow waves washing up and back, a soft evening breeze
+      this.loopNoise('lowpass', 600, 0.5, 0.05, { rate: 0.1, depth: 0.04, target: 'gain' });
+      this.every(6, 10, () => this.noiseHit({ type: 'lowpass', f: 900, q: 0.5, a: 0.8, d: 2, g: 0.03, dest: this.ambBus, pan: -0.3 }));
+      this.every(7, 13, () => this.bird());
+    } else if (id === 'stiltmarket') {
+      // water slapping the stilts, a busy market, a little string band
+      this.loopNoise('lowpass', 340, 0.6, 0.025, { rate: 0.25, depth: 0.012, target: 'gain' });
+      this.loopNoise('bandpass', 1000, 0.5, 0.015, { rate: 0.4, depth: 0.01, target: 'gain' });
+      const tune = [440, 554, 659, 554, 494, 587, 554, 0];
+      let i = 0;
+      this.every(0.34, 0.35, () => {
+        const f = tune[i++ % tune.length];
+        if (f) this.tone({ type: 'triangle', f, a: 0.003, d: 0.3, g: 0.005, dest: this.ambBus, pan: 0.4 });
+      });
+    } else if (id === 'lastlight') {
+      // a big slow sea against the rocks, the wind on the headland, boat horns
+      this.loopNoise('lowpass', 420, 0.5, 0.045, { rate: 0.08, depth: 0.03, target: 'gain' });
+      this.loopNoise('bandpass', 600, 0.6, 0.015, { rate: 0.15, depth: 0.01, target: 'gain' });
+      this.every(9, 16, () => this.tone({ type: 'sawtooth', f: 147, a: 0.2, d: 1.6, g: 0.005, dest: this.ambBus }));
     } else if (id === 'kites') {
       // a sea wind, kites humming and rattling on their strings, people laughing
       this.loopNoise('lowpass', 600, 0.6, 0.06, { rate: 0.12, depth: 0.04, target: 'gain' });

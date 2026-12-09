@@ -749,6 +749,56 @@ export class AudioEngine {
         if (f) this.tone({ type: 'square', f, a: 0.05, d: 0.5, g: 0.003, dest: this.ambBus });
       });
       this.every(3, 6, () => this.noiseHit({ type: 'highpass', f: 1800, q: 0.6, a: 0.005, d: 0.1, g: 0.012, dest: this.ambBus, pan: 0.4 }));
+    } else if (id === 'castlegate') {
+      // a busy gate in the morning: cart wheels on cobbles, a cockerel, bells in the town below
+      this.loopNoise('lowpass', 500, 0.6, 0.025, { rate: 0.2, depth: 0.012, target: 'gain' });
+      this.every(0.25, 0.4, () => this.noiseHit({ type: 'bandpass', f: 700, q: 2, a: 0.002, d: 0.05, g: 0.008, dest: this.ambBus, pan: -0.4 }));
+      this.every(9, 16, () => this.tone({ type: 'sawtooth', f: 620, f2: 880, a: 0.05, d: 0.7, g: 0.004, dest: this.ambBus, pan: 0.6 }));
+      this.every(12, 20, () => {
+        const t = this.ctx.currentTime;
+        for (let k = 0; k < 3; k++) this.tone({ t: t + k * 0.6, type: 'sine', f: [523, 440, 392][k], a: 0.005, d: 1.6, g: 0.006, dest: this.ambBus, pan: -0.6 });
+      });
+    } else if (id === 'joust') {
+      // the crowd cheering, a herald's trumpet, hooves thudding along the lists
+      this.loopNoise('bandpass', 900, 0.5, 0.025, { rate: 0.3, depth: 0.018, target: 'gain' });
+      this.every(0.35, 0.36, () => this.noiseHit({ type: 'lowpass', f: 180, q: 1, a: 0.002, d: 0.12, g: 0.02, dest: this.ambBus, pan: Math.sin(this.ctx.currentTime * 0.3) * 0.7 }));
+      this.every(14, 24, () => {
+        const t = this.ctx.currentTime;
+        [392, 523, 659, 784].forEach((f, k) => this.tone({ t: t + k * 0.18, type: 'sawtooth', f, a: 0.01, d: k === 3 ? 0.8 : 0.16, g: 0.004, dest: this.ambBus }));
+      });
+    } else if (id === 'enchantedwood') {
+      // a hush, wind in very old trees, little bells where the wisps are
+      this.loopNoise('lowpass', 420, 0.5, 0.03, { rate: 0.06, depth: 160, target: 'freq' });
+      this.every(1.2, 3.4, () => this.tone({ type: 'sine', f: 1568 + Math.random() * 1200, a: 0.002, d: 0.8, g: 0.006, dest: this.ambBus, pan: Math.random() * 1.6 - 0.8 }));
+      this.every(6, 11, () => this.tone({ type: 'sine', f: 330, f2: 300, a: 0.04, d: 0.6, g: 0.006, dest: this.ambBus, pan: 0.5 }));
+    } else if (id === 'moat') {
+      // water lapping the walls, a swan hissing, the drawbridge chains clanking up
+      this.loopNoise('lowpass', 380, 0.6, 0.03, { rate: 0.18, depth: 0.02, target: 'gain' });
+      this.every(10, 18, () => this.noiseHit({ type: 'highpass', f: 2200, q: 0.6, a: 0.05, d: 0.5, g: 0.01, dest: this.ambBus, pan: 0.5 }));
+      this.every(16, 26, () => {
+        const t = this.ctx.currentTime;
+        for (let k = 0; k < 8; k++) this.noiseHit({ t: t + k * 0.22, type: 'bandpass', f: 2600, q: 4, a: 0.001, d: 0.08, g: 0.01, dest: this.ambBus, pan: -0.5 });
+      });
+    } else if (id === 'greathall') {
+      // the fire crackling, a busy hall, a lute playing somewhere
+      this.loopNoise('lowpass', 260, 0.6, 0.025, { rate: 0.4, depth: 0.015, target: 'gain' });
+      this.every(0.15, 0.6, () => this.noiseHit({ type: 'highpass', f: 2400, q: 0.5, a: 0.001, d: 0.03, g: 0.012, dest: this.ambBus, pan: -0.3 }));
+      const lute = [294, 370, 440, 587, 440, 370, 330, 0];
+      let i = 0;
+      this.every(0.42, 0.43, () => {
+        const f = lute[i++ % lute.length];
+        if (f) this.tone({ type: 'triangle', f, a: 0.003, d: 0.5, g: 0.005, dest: this.ambBus, pan: 0.4 });
+      });
+    } else if (id === 'battlements') {
+      // a night wind round the towers, braziers roaring, a tune from the banquet up top
+      this.loopNoise('bandpass', 520, 0.5, 0.025, { rate: 0.1, depth: 0.02, target: 'gain' });
+      this.loopNoise('lowpass', 160, 0.8, 0.012, { rate: 2, depth: 0.006, target: 'gain' });
+      const tune = [392, 494, 587, 523, 494, 440, 392, 0];
+      let i = 0;
+      this.every(0.5, 0.51, () => {
+        const f = tune[i++ % tune.length];
+        if (f) this.tone({ type: 'square', f, a: 0.02, d: 0.42, g: 0.003, dest: this.ambBus });
+      });
     } else if (id === 'kites') {
       // a sea wind, kites humming and rattling on their strings, people laughing
       this.loopNoise('lowpass', 600, 0.6, 0.06, { rate: 0.12, depth: 0.04, target: 'gain' });

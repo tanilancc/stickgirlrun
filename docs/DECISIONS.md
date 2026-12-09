@@ -182,3 +182,13 @@ Context: after chapter ten the owner asked for the next theme, was offered four 
 Decision: four chapters of six stages each, 64 to 87: The Blue Coast (ending at a festa on the quay), Night Train (ending at the last stop), Big City (ending on the sky deck of the tallest tower) and Polar Expedition (ending at base camp under the midnight sun). Each ending opens the next chapter. Rather than wiring a fifth, sixth, seventh and eighth chapter into `art.js` and `backgrounds.js` by hand, those files now call one registry each (`art-more.js`, `backgrounds-more.js`) that tries every chapter module from eleven on. Common drawing code moved into `art-kit.js`. All four chapters went into one pull request with one commit per chapter.
 Consequences: 87 stages. Adding a chapter now means writing its three modules and adding one import line to each registry. Names still have to be unique across chapters, checked with a search before use (`teapot`, `melon`, `cableDrum`, `iceSpikes` and `netFloat` were taken, so the new chapters use `teaUrn`, `cabbage`, `wireReel`, `iceDaggers` and `trawlFloat`). The kids gentleness weights for nine of the stages were found with the same small search as chapter ten. Polar mountains use a softer slope shading than earlier ranges, because snow from foot to summit made the usual contrast read as vertical stripes.
 
+
+## 2026-12-08: A dark panel behind the stage caption
+
+**Context.** Launch check 3 measured the stage caption (cream text with a soft shadow) over every stage. On bright skies it fell far below WCAG AA: Grand Station about 1.7:1 (worst pixel 1:1), Flower Market 2.1, Pack Ice 2.2, and about a dozen more under the 3:1 needed for large text. The 13px gold stage number needs 4.5:1.
+
+**Decision.** Give `#caption` a soft rounded panel, `rgba(14, 10, 8, 0.78)`, that fades in and out with it. 0.78 rather than a lighter 0.68, because at 0.68 the gold number over a white sky reaches only about 3.9:1.
+
+**Evidence.** Against the brightest background pixel under the caption on each of the 87 stages, worst case is now 8.8:1 for the caption text and 5.5:1 for the gold stage number. No stage fails.
+
+**Trade-off.** The caption reads as a card rather than text floating on the scene. It is on screen for 4.2 seconds per stage, so readability wins.

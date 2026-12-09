@@ -744,6 +744,11 @@ const ENDINGS = [
   {
     title: 'The last light on the last island.',
     text: (who) => `${who('come', 'comes')} up the headland path in the dark just as the keeper lights the lamp for the very last time, and every boat in the bay sounds its horn. The atoll, the race, the volcano, the turtles, the market, and now this. One hundred and five places, and the beam going round over all of them.`,
+    note: 'On the boat home somebody has pinned a flyer up by the gangway: the biggest fun fair of the year, down by the pier, this weekend only. Chapter eighteen is open.',
+  },
+  {
+    title: 'Fireworks over the pier.',
+    text: (who) => `${who('run', 'runs')} the last length of the pier as the band strikes up and the first rocket goes whistling up over the big wheel, and everyone from every place is there. The gates, the gallopers, the big top, the coaster, the mirrors, and now this. One hundred and eleven places, and the sky full of light.`,
     note: `That is every stage. The long way round still goes on and on, through all ${NUM_WORDS[STAGES.length]} places.`,
   },
 ];

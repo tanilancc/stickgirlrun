@@ -882,6 +882,55 @@ export class AudioEngine {
       this.loopNoise('lowpass', 420, 0.5, 0.045, { rate: 0.08, depth: 0.03, target: 'gain' });
       this.loopNoise('bandpass', 600, 0.6, 0.015, { rate: 0.15, depth: 0.01, target: 'gain' });
       this.every(9, 16, () => this.tone({ type: 'sawtooth', f: 147, a: 0.2, d: 1.6, g: 0.005, dest: this.ambBus }));
+    } else if (id === 'fairgates') {
+      // a crowd at the gates, a barker calling, the rides humming beyond
+      this.loopNoise('bandpass', 900, 0.5, 0.025, { rate: 0.3, depth: 0.014, target: 'gain' });
+      this.loopNoise('lowpass', 200, 0.6, 0.012, { rate: 0.5, depth: 0.006, target: 'gain' });
+      this.every(5, 10, () => this.tone({ type: 'triangle', f: 880, f2: 1320, a: 0.01, d: 0.25, g: 0.004, dest: this.ambBus, pan: 0.5 }));
+    } else if (id === 'gallopers') {
+      // the fair organ wheezing out a waltz, the steam engine chuffing
+      this.loopNoise('lowpass', 300, 0.6, 0.015, { rate: 1.5, depth: 0.01, target: 'gain' });
+      const waltz = [392, 494, 587, 587, 494, 440, 392, 330, 392];
+      let i = 0;
+      this.every(0.36, 0.37, () => {
+        const f = waltz[i++ % waltz.length];
+        this.tone({ type: 'square', f, a: 0.01, d: 0.3, g: 0.003, dest: this.ambBus });
+        if (i % 3 === 1) this.tone({ type: 'triangle', f: f / 2, a: 0.01, d: 0.3, g: 0.004, dest: this.ambBus });
+      });
+    } else if (id === 'bigtop') {
+      // a brass band warming up inside the tent, laughter, a slide whistle
+      this.loopNoise('bandpass', 700, 0.5, 0.018, { rate: 0.2, depth: 0.01, target: 'gain' });
+      this.every(3, 7, () => this.tone({ type: 'sine', f: 600, f2: 1400, a: 0.05, d: 0.6, g: 0.005, dest: this.ambBus, pan: -0.4 }));
+      this.every(6, 12, () => {
+        const t = this.ctx.currentTime;
+        [262, 330, 392, 523].forEach((f, k) => this.tone({ t: t + k * 0.15, type: 'sawtooth', f, a: 0.01, d: 0.2, g: 0.003, dest: this.ambBus }));
+      });
+    } else if (id === 'coaster') {
+      // the chain clanking up the lift hill, the cars roaring down, screams
+      this.loopNoise('lowpass', 400, 0.5, 0.02, { rate: 0.1, depth: 0.012, target: 'gain' });
+      this.every(0.12, 0.13, () => this.noiseHit({ type: 'bandpass', f: 1800, q: 4, a: 0.001, d: 0.03, g: 0.004, dest: this.ambBus, pan: -0.5 }));
+      this.every(8, 14, () => {
+        this.noiseHit({ type: 'lowpass', f: 300, q: 0.6, a: 0.4, d: 2, g: 0.05, dest: this.ambBus });
+        this.tone({ type: 'sine', f: 900, f2: 1300, a: 0.2, d: 1.2, g: 0.003, dest: this.ambBus, pan: 0.5 });
+      });
+    } else if (id === 'mirrormaze') {
+      // a wobbly funhouse tune, neon buzzing, footsteps echoing
+      this.loopNoise('bandpass', 120, 6, 0.008, { rate: 8, depth: 0.004, target: 'gain' });
+      const tune = [523, 494, 466, 440, 0, 392, 415, 440];
+      let i = 0;
+      this.every(0.4, 0.41, () => {
+        const f = tune[i++ % tune.length];
+        if (f) this.tone({ type: 'sine', f, f2: f * 0.97, a: 0.02, d: 0.35, g: 0.005, dest: this.ambBus });
+      });
+    } else if (id === 'fireworknight') {
+      // the sea under the pier, the crowd, rockets whooshing and booming far off
+      this.loopNoise('lowpass', 420, 0.5, 0.03, { rate: 0.1, depth: 0.02, target: 'gain' });
+      this.loopNoise('bandpass', 900, 0.5, 0.012, { rate: 0.3, depth: 0.008, target: 'gain' });
+      this.every(3, 7, () => {
+        const t = this.ctx.currentTime;
+        this.noiseHit({ t, type: 'highpass', f: 1600, q: 0.5, a: 0.4, d: 0.5, g: 0.008, dest: this.ambBus });
+        this.noiseHit({ t: t + 1, type: 'lowpass', f: 160, q: 0.8, a: 0.005, d: 1.2, g: 0.05, dest: this.ambBus, pan: Math.random() * 1.2 - 0.6 });
+      });
     } else if (id === 'kites') {
       // a sea wind, kites humming and rattling on their strings, people laughing
       this.loopNoise('lowpass', 600, 0.6, 0.06, { rate: 0.12, depth: 0.04, target: 'gain' });

@@ -734,6 +734,11 @@ const ENDINGS = [
   {
     title: 'The banquet on the battlements.',
     text: (who) => `${who('climb', 'climbs')} the last turn of the spiral stair and out on to the top of the tallest tower, where the table is laid, the lanterns are lit, and the whole castle stands up and cheers. The gate, the fair, the wood, the moat, the hall, and now this. Ninety-three places, and the first firework going up over the valley.`,
+    note: 'At the feast a royal messenger, very dusty, hands over a postcard from the other side of the world: red earth, a windmill, and the biggest sky you ever saw. Chapter sixteen is open.',
+  },
+  {
+    title: 'More stars than anyone knew.',
+    text: (who) => `${who('come', 'comes')} down the last stretch of track in the dark and there is the camp: the fire going, the billy on, and the whole sky lit up from edge to edge. The road, the billabong, the mounds, the station, the storm, and now this. Ninety-nine places, and a shooting star to wish on.`,
     note: `That is every stage. The long way round still goes on and on, through all ${NUM_WORDS[STAGES.length]} places.`,
   },
 ];

@@ -159,7 +159,7 @@ function domeObservatory(g, x, base, s, col, slit) {
 }
 
 /** A band of the Milky Way, painted once: glow, dense stars, and dark dust lanes. */
-function milkyTile(seed) {
+export function milkyTile(seed) {
   const s = 0.5;
   const c = document.createElement('canvas');
   c.width = TW * s;

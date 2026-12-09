@@ -799,6 +799,50 @@ export class AudioEngine {
         const f = tune[i++ % tune.length];
         if (f) this.tone({ type: 'square', f, a: 0.02, d: 0.42, g: 0.003, dest: this.ambBus });
       });
+    } else if (id === 'redroad') {
+      // a dawn wind over the plain, a road train rumbling past, crows calling
+      this.loopNoise('lowpass', 420, 0.5, 0.025, { rate: 0.08, depth: 0.015, target: 'gain' });
+      this.every(14, 24, () => this.tone({ type: 'sawtooth', f: 70, f2: 50, a: 1.5, d: 3, g: 0.008, dest: this.ambBus }));
+      this.every(5, 10, () => {
+        const t = this.ctx.currentTime;
+        for (let k = 0; k < 3; k++) this.tone({ t: t + k * 0.45, type: 'sawtooth', f: 420, f2: 300, a: 0.02, d: 0.35, g: 0.004, dest: this.ambBus, pan: 0.5 });
+      });
+    } else if (id === 'billabong') {
+      // still water, frogs, a kookaburra laughing in the gums
+      this.loopNoise('lowpass', 300, 0.6, 0.02, { rate: 0.15, depth: 0.01, target: 'gain' });
+      this.every(0.4, 1.4, () => this.tone({ type: 'square', f: 600 + Math.random() * 200, a: 0.002, d: 0.06, g: 0.003, dest: this.ambBus, pan: Math.random() * 1.6 - 0.8 }));
+      this.every(12, 22, () => {
+        const t = this.ctx.currentTime;
+        for (let k = 0; k < 10; k++) this.tone({ t: t + k * 0.12, type: 'triangle', f: 700 + (k % 3) * 220, a: 0.005, d: 0.1, g: 0.006, dest: this.ambBus, pan: -0.5 });
+      });
+    } else if (id === 'termites') {
+      // the noon heat: cicadas shrilling, a hot wind, flies
+      this.loopNoise('bandpass', 5200, 8, 0.012, { rate: 6, depth: 0.008, target: 'gain' });
+      this.loopNoise('lowpass', 500, 0.5, 0.02, { rate: 0.1, depth: 0.012, target: 'gain' });
+      this.every(3, 7, () => this.tone({ type: 'sawtooth', f: 220, f2: 240, a: 0.1, d: 0.8, g: 0.002, dest: this.ambBus, pan: Math.random() * 1.6 - 0.8 }));
+    } else if (id === 'cattlestation') {
+      // the windpump creaking, cattle lowing, galahs squawking
+      this.loopNoise('lowpass', 500, 0.5, 0.02, { rate: 0.12, depth: 0.012, target: 'gain' });
+      this.every(2.6, 2.7, () => this.tone({ type: 'sawtooth', f: 900, f2: 700, a: 0.08, d: 0.4, g: 0.002, dest: this.ambBus, pan: 0.4 }));
+      this.every(8, 15, () => this.tone({ type: 'sawtooth', f: 140, f2: 110, a: 0.3, d: 1.4, g: 0.006, dest: this.ambBus, pan: -0.4 }));
+      this.every(4, 9, () => this.noiseHit({ type: 'bandpass', f: 2600, q: 3, a: 0.01, d: 0.18, g: 0.012, dest: this.ambBus, pan: Math.random() * 1.6 - 0.8 }));
+    } else if (id === 'duststorm') {
+      // a roaring gale full of sand, gusts and flapping canvas
+      this.loopNoise('bandpass', 700, 0.4, 0.06, { rate: 0.2, depth: 0.04, target: 'gain' });
+      this.loopNoise('highpass', 3000, 0.4, 0.02, { rate: 0.5, depth: 0.015, target: 'gain' });
+      this.every(2, 5, () => this.noiseHit({ type: 'lowpass', f: 400, q: 0.6, a: 0.3, d: 1.2, g: 0.04, dest: this.ambBus, pan: Math.random() * 1.4 - 0.7 }));
+      this.every(0.6, 1.8, () => this.noiseHit({ type: 'bandpass', f: 1200, q: 2, a: 0.002, d: 0.05, g: 0.012, dest: this.ambBus, pan: 0.5 }));
+    } else if (id === 'bigsky') {
+      // a still night, crickets, the campfire popping, a guitar at the camp
+      this.loopNoise('lowpass', 220, 0.6, 0.012, { rate: 0.05, depth: 0.006, target: 'gain' });
+      this.every(0.3, 0.32, () => this.tone({ type: 'sine', f: 4200, a: 0.002, d: 0.04, g: 0.003, dest: this.ambBus, pan: -0.5 }));
+      this.every(0.2, 0.9, () => this.noiseHit({ type: 'highpass', f: 2600, q: 0.5, a: 0.001, d: 0.03, g: 0.01, dest: this.ambBus, pan: 0.3 }));
+      const strum = [196, 247, 294, 392, 0, 220, 262, 330, 0, 0];
+      let i = 0;
+      this.every(0.55, 0.56, () => {
+        const f = strum[i++ % strum.length];
+        if (f) this.tone({ type: 'triangle', f, a: 0.004, d: 1.2, g: 0.004, dest: this.ambBus, pan: 0.4 });
+      });
     } else if (id === 'kites') {
       // a sea wind, kites humming and rattling on their strings, people laughing
       this.loopNoise('lowpass', 600, 0.6, 0.06, { rate: 0.12, depth: 0.04, target: 'gain' });

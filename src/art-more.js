@@ -7,8 +7,9 @@ import * as train from './art-train.js';
 import * as city from './art-city.js';
 import * as polar from './art-polar.js';
 import * as castle from './art-castle.js';
+import * as outback from './art-outback.js';
 
-const CHAPTERS = [med, train, city, polar, castle];
+const CHAPTERS = [med, train, city, polar, castle, outback];
 
 export const MORE_SEG = Object.assign({}, ...CHAPTERS.map((c) => c.SEG));
 export const MORE_OB = Object.assign({}, ...CHAPTERS.map((c) => c.OB));

@@ -20,6 +20,7 @@ import { CASTLE_STAGES } from './stages-castle.js';
 import { OUTBACK_STAGES } from './stages-outback.js';
 import { ISLAND_STAGES } from './stages-islands.js';
 import { FAIRGROUND_STAGES } from './stages-fairground.js';
+import { WHEELS_STAGES } from './stages-wheels.js';
 
 const HOME_STAGES = [
   {
@@ -273,7 +274,7 @@ const HOME_STAGES = [
   },
 ];
 
-export const STAGES = [...HOME_STAGES, ...WORLD_STAGES, ...SKY_STAGES, ...ALPINE_STAGES, ...SEA_STAGES, ...RETURN_STAGES, ...FAIR_STAGES, ...WINTER_STAGES, ...KITE_STAGES, ...DESERT_STAGES, ...GREEN_STAGES, ...MED_STAGES, ...TRAIN_STAGES, ...CITY_STAGES, ...POLAR_STAGES, ...CASTLE_STAGES, ...OUTBACK_STAGES, ...ISLAND_STAGES, ...FAIRGROUND_STAGES];
+export const STAGES = [...HOME_STAGES, ...WORLD_STAGES, ...SKY_STAGES, ...ALPINE_STAGES, ...SEA_STAGES, ...RETURN_STAGES, ...FAIR_STAGES, ...WINTER_STAGES, ...KITE_STAGES, ...DESERT_STAGES, ...GREEN_STAGES, ...MED_STAGES, ...TRAIN_STAGES, ...CITY_STAGES, ...POLAR_STAGES, ...CASTLE_STAGES, ...OUTBACK_STAGES, ...ISLAND_STAGES, ...FAIRGROUND_STAGES, ...WHEELS_STAGES];
 
 /** Chapters group stages on the map; the last stage of each has its own ending. */
 const PARTS = [
@@ -295,6 +296,7 @@ const PARTS = [
   { name: 'The Outback', subtitle: 'A red dust road, a billabong, a cattle station, a dust storm and a camp under the biggest sky', stages: OUTBACK_STAGES },
   { name: 'Island Hopping', subtitle: 'A coral atoll, a canoe race, a volcano, turtles, a market on stilts and the last lighthouse', stages: ISLAND_STAGES },
   { name: 'Fairground', subtitle: 'The gates, the gallopers, the big top, the coaster, the hall of mirrors and fireworks over the pier', stages: FAIRGROUND_STAGES },
+  { name: 'Two Wheels', subtitle: 'A bicycle won in a raffle, a village race, the sunflower hills, a forest trail, a sidecar on the coast road and the drive-in at night', stages: WHEELS_STAGES },
 ];
 
 /** Chapters as runs of stage indices; each one ends on its own ending screen. */

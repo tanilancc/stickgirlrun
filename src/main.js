@@ -749,6 +749,11 @@ const ENDINGS = [
   {
     title: 'Fireworks over the pier.',
     text: (who) => `${who('run', 'runs')} the last length of the pier as the band strikes up and the first rocket goes whistling up over the big wheel, and everyone from every place is there. The gates, the gallopers, the big top, the coaster, the mirrors, and now this. One hundred and eleven places, and the sky full of light.`,
+    note: 'In your pocket there is still a raffle ticket from the fair, and when they read out the winning number it is yours: a bicycle with a basket on the front. Chapter nineteen is open.',
+  },
+  {
+    title: 'The front row at the drive-in.',
+    text: (who) => `${who('roll', 'rolls')} into the front row just as the film starts, the engine ticks quiet, and the dog climbs out of the sidecar onto a blanket like he owns it. The lane, the race, the sunflowers, the forest, the coast road, and now this. One hundred and seventeen places, and a big white screen under the stars.`,
     note: `That is every stage. The long way round still goes on and on, through all ${NUM_WORDS[STAGES.length]} places.`,
   },
 ];

@@ -14,8 +14,10 @@ coast for a festa on the quay, chapter twelve takes the night train to the last 
 thirteen spends a day in the big city, and chapter fourteen sails to the bottom of the world, to
 base camp under the midnight sun. Chapter fifteen climbs to a castle on a green hill, chapter sixteen
 crosses the red outback to a camp under the biggest sky, chapter seventeen hops from island to
-island to the last lighthouse, and chapter eighteen ends with fireworks over the pier at the
-biggest fun fair of the year. The long way round is an endless road through all one hundred and eleven.
+island to the last lighthouse, chapter eighteen ends with fireworks over the pier at the
+biggest fun fair of the year, and in chapter nineteen the runners ride: a bicycle through the
+country, then a motorbike with a sidecar (and a dog in it) to the drive-in. The long way round is an
+endless road through all one hundred and seventeen.
 It plays
 on desktop (keyboard or gamepad) and on phones (touch). One or two players can play, in a gentle **Kids** mode or a
 faster **Teen / Adult** mode.
@@ -42,7 +44,7 @@ Then open <http://localhost:8080>. Any static server works too (`python3 -m http
 You need Node.js 22 or newer for `npm start` and `npm test`; there is nothing to `npm install`
 and no `.env` to configure.
 
-**Test:** `npm test` runs every suite, including the autopilot through all 111 stages on both
+**Test:** `npm test` runs every suite, including the autopilot through all 117 stages on both
 difficulties (about a minute).
 
 **Try any stage without playing through:** add `?unlock=all` to the address, for example
@@ -518,6 +520,41 @@ of the pier the band strikes up:
 
 ![Fireworks over the pier](docs/screenshots/fireworks-over-the-pier.jpg)
 
+## Chapter nineteen: Two Wheels
+
+The raffle ticket from the fair wins a bicycle with a basket on the front. For four stages the
+runners ride it, from the lanes at first light to a trail through the pines. Then an old mechanic
+hands over a motorbike with a sidecar, and a dog who will not leave it, for the coast road at sunset
+and the drive-in at night.
+
+| # | Stage | Time of day | Riding | What gets in your way |
+|---|-------|-------------|--------|-----------------------|
+| 112 | The Country Lane | dawn | bicycle | milk churns, thistles, a low oak bough, a trailer of bales, rolling hay |
+| 113 | The Village Race | morning | bicycle | crowd barriers, traffic cones, the 1 km arch, a team car, a dropped bottle |
+| 114 | The Sunflower Hills | noon | bicycle | beehives, bean canes, a vine pergola, an old tractor, rolling sunflower heads |
+| 115 | The Forest Trail | afternoon | bicycle | stacked logs, roots, a fallen pine, the ranger's hut, a giant pine cone |
+| 116 | The Coast Road | sunset | motorbike and sidecar | jerry cans, gorse, a railway bridge, petrol pumps, a runaway tyre |
+| 117 | The Drive-In | night | motorbike and sidecar | snack crates, speaker posts, the height barrier, a big old car, a film reel |
+
+| | |
+|---|---|
+| ![The Country Lane](docs/screenshots/the-country-lane.jpg) | ![The Village Race](docs/screenshots/the-village-race.jpg) |
+| ![The Sunflower Hills](docs/screenshots/the-sunflower-hills.jpg) | ![The Forest Trail](docs/screenshots/the-forest-trail.jpg) |
+| ![The Coast Road](docs/screenshots/the-coast-road.jpg) | ![The Drive-In](docs/screenshots/the-drive-in.jpg) |
+
+Riding changes the pictures, not the controls. Jump is a bunny-hop (a backflip with the bike on a
+double jump), slide is a tuck flat along the frame that stays under anything overhead, the pedals
+turn with the road and the wheels roll at its speed. Every runner in the cast gets a machine in
+their own colours. In the sidecar the dog ducks too. At the finish the machine is parked:
+
+![Riding: pedalling, tucking under a pergola, parked at the finish, and the sidecar on the coast road](docs/screenshots/riding.jpg)
+
+Chimney smoke drifts over the hamlet, the crowd waves flags at the barriers, bees work the hives,
+deer graze by the ranger's hut, a sailing boat crosses the bay and the film plays on the big screen.
+In the front row there is room for one motorbike, one sidecar and one dog:
+
+![The front row at the drive-in](docs/screenshots/the-front-row-at-the-drive-in.jpg)
+
 Each stage is hand-tuned data (palette, hazards, weather, music) fed to a seeded generator, so a
 stage is identical every time you play it and can be learned. Finish a stage to unlock the next.
 You earn up to three stars for coins collected and for running clean.
@@ -546,7 +583,7 @@ runner (or pair) first, then random cast members, one or two at a time to match 
 ## Endless: The Long Way Round
 
 Clearing stage 6 opens the endless postcard on the map, and a **Keep running** button on the
-ending screens. It is one unbroken road through all one hundred and eleven landscapes, in order, over and over:
+ending screens. It is one unbroken road through all one hundred and seventeen landscapes, in order, over and over:
 
 ![Crossing from the meadow into the pines](docs/screenshots/endless-crossing.jpg)
 
@@ -589,6 +626,7 @@ of the screen is Mila and the right half is Arlo (top = jump, bottom = slide). T
   2-bone inverse kinematics for the legs, so planted feet never skate. Arms drive in opposition,
   the hips bob, the body leans with speed and squashes on landing. Jumps tuck, double jumps flip,
   slides are a proper baseball slide, and hits make the runner stumble. States cross-fade into each other.
+  On a bicycle the feet ride the pedals by the same IK, and the machine turns with the body.
 - **Secondary motion.** Mila's ponytail and Arlo's scarf are verlet chains. They are simulated in
   the runner's frame with a head-wind and a little shape memory, so they stream and bounce at any
   frame rate.
@@ -614,7 +652,7 @@ trails follow the exact path of a full jump, so they double as a hint for when t
 `tests/autopilot.test.js` drives an autopilot through **every stage on both difficulties** and
 requires it to finish with **zero hits and zero falls**. `tests/endless.test.js` does the same for
 more than one full lap of the endless road, and checks that it is deterministic, cycles through
-all one hundred and eleven landscapes, keeps every gap jumpable and keeps memory flat. `tests/level.test.js`
+all one hundred and seventeen landscapes, keeps every gap jumpable and keeps memory flat. `tests/level.test.js`
 also checks that every stage only names props that exist. The autopilot does not know the level:
 it simulates candidate button presses with the same physics the player gets. So the generator can
 never ship an impossible sequence. The same autopilot runs the title-screen attract mode.
@@ -648,13 +686,14 @@ src/stages-castle.js        chapter fifteen, castle country
 src/stages-outback.js       chapter sixteen, the outback
 src/stages-islands.js       chapter seventeen, island hopping
 src/stages-fairground.js    chapter eighteen, fairground
+src/stages-wheels.js        chapter nineteen, two wheels (stages name a machine with `ride`)
 src/level.js                seeded level generator + spatial queries   (pure, tested)
 src/runner.js               runner physics                              (pure, tested)
 src/bot.js                  simulation-based autopilot                  (tested)
 src/endless.js              endless road: streams + prunes the level, landscape legs
 src/game.js                 World: speed, scoring, hearts, rescue, finish
 src/cast.js                 who can run: Mila, Arlo and the portrait cast
-src/figure.js               skeleton, IK, poses, hair/scarf, cast faces and clothes, drawing
+src/figure.js               skeleton, IK, poses, hair/scarf, cast faces and clothes, the bicycle and sidecar, drawing
 src/backgrounds.js          procedural parallax layers, sky, sun, aurora
 src/backgrounds-world.js    chapter two landscapes, fireworks
 src/backgrounds-skies.js    chapter three landscapes, Milky Way, meteors
@@ -675,6 +714,7 @@ src/backgrounds-castle.js   chapter fifteen landscapes, pennants, carts, knights
 src/backgrounds-outback.js  chapter sixteen landscapes, a road train, a windpump, kangaroos, emus, dust
 src/backgrounds-islands.js  chapter seventeen landscapes, canoes, fish, parrots, hatchlings, lantern boats
 src/backgrounds-fairground.js chapter eighteen landscapes, the big wheel, gallopers, coaster cars, neon
+src/backgrounds-wheels.js   chapter nineteen landscapes, bunting and crowds, deer, a sailing boat, the drive-in screen
 src/art.js                  ground, obstacles, movers, decor, coins, finish, cabin
 src/art-world.js            chapter two ground, props, movers, decor, pavilion
 src/art-skies.js            chapter three ground, props, movers, decor, observatory
@@ -696,6 +736,7 @@ src/art-castle.js           chapter fifteen ground, props, rollers, the banquet
 src/art-outback.js          chapter sixteen ground, props, rollers, the camp
 src/art-islands.js          chapter seventeen ground, props, rollers, the lighthouse
 src/art-fairground.js       chapter eighteen ground, props, rollers, the pier
+src/art-wheels.js           chapter nineteen ground, props, rollers, the drive-in
 src/fx.js                   particles, weather, grade/vignette/grain
 src/renderer.js             camera + frame composition
 src/audio.js                synthesized sound and music

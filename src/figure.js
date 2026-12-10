@@ -199,6 +199,79 @@ function poseDown(o) {
   arm(o, 2.4, 0.2, J.elbowF, J.handF);
 }
 
+// ---------------------------------------------------------------- riding (chapter 19)
+// A bicycle and a motorbike with a sidecar, in the same local frame as the body (feet origin,
+// y up, facing +x). The physics never change: these are poses and a prop, so a ride feels the
+// same under the hands as a run. Everything stays under the 43px clearance of an overhead when
+// the rider tucks.
+
+export const RIGS = {
+  bike: { R: 13, rear: [-21, 13], front: [22, 13], bb: [0, 14], crank: 7, saddle: [-7, 41], bars: [18, 41], hip: [-6, 44], lean: 0.5, tuckHip: [-15, 32] },
+  moto: { R: 14, rear: [-24, 14], front: [26, 14], bb: [1, 15], crank: 0, saddle: [-10, 37], bars: [18, 40], hip: [-10, 40], lean: 0.32, tuckHip: [-16, 32] },
+};
+
+const rigOf = (ride) => (ride === 'bike' ? RIGS.bike : RIGS.moto);
+
+function pedals(rig, crank) {
+  if (!rig.crank) return [[rig.bb[0] + 2, rig.bb[1] + 1], [rig.bb[0] - 2, rig.bb[1] + 1]];
+  const [bx, by] = rig.bb;
+  return [
+    [bx + Math.cos(crank) * rig.crank, by + Math.sin(crank) * rig.crank],
+    [bx - Math.cos(crank) * rig.crank, by - Math.sin(crank) * rig.crank],
+  ];
+}
+
+function poseRide(o, rig, crank, t, stumble) {
+  const bob = rig.crank ? Math.abs(Math.sin(crank)) * 0.8 : Math.sin(t * 22) * 0.35;
+  setJ(o, J.hip, rig.hip[0], rig.hip[1] + bob);
+  const [pn, pf] = pedals(rig, crank);
+  leg(o, pn[0], pn[1], J.kneeN, J.footN, J.toeN, true);
+  leg(o, pf[0], pf[1], J.kneeF, J.footF, J.toeF, true);
+  torsoHead(o, rig.lean + stumble * 0.3, rig.lean * 0.3 - stumble * 0.2);
+  armTo(o, rig.bars[0], rig.bars[1], J.elbowN, J.handN);
+  armTo(o, rig.bars[0] - 2, rig.bars[1], J.elbowF, J.handF);
+  o[J.rot] = Math.sin(t * 29) * 0.07 * stumble;
+  o[J.pivY] = 14;
+}
+
+function poseRideAir(o, rig, vy) {
+  // up off the saddle, cranks level, the front lifting on the way up and dropping on the way down
+  setJ(o, J.hip, rig.hip[0] + 3, rig.hip[1] + (rig.crank ? 5 : 3));
+  const [pn, pf] = pedals(rig, 0);
+  leg(o, pn[0], pn[1], J.kneeN, J.footN, J.toeN, true);
+  leg(o, pf[0], pf[1], J.kneeF, J.footF, J.toeF, true);
+  torsoHead(o, rig.lean + 0.15, 0.2);
+  armTo(o, rig.bars[0], rig.bars[1], J.elbowN, J.handN);
+  armTo(o, rig.bars[0] - 2, rig.bars[1], J.elbowF, J.handF);
+  o[J.rot] = clamp(-vy / 2600, -0.16, 0.26);
+  o[J.pivY] = 14;
+}
+
+function poseRideTuck(o, rig, crank, t) {
+  // flat along the frame, chin down by the bars: under anything an overhead can be
+  setJ(o, J.hip, rig.tuckHip[0], rig.tuckHip[1] + Math.sin(t * 38) * 0.3);
+  const [pn, pf] = pedals(rig, rig.crank ? crank : 0);
+  leg(o, pn[0], pn[1], J.kneeN, J.footN, J.toeN, true);
+  leg(o, pf[0], pf[1], J.kneeF, J.footF, J.toeF, true);
+  torsoHead(o, 1.47, 1.78);
+  armTo(o, rig.bars[0], rig.bars[1] - 1, J.elbowN, J.handN);
+  armTo(o, rig.bars[0] - 2, rig.bars[1] - 1, J.elbowF, J.handF);
+  o[J.pivY] = 14;
+}
+
+function poseRideGlide(o, rig, t) {
+  // floating up out of a pit under the umbrella, the bike hanging from her feet
+  setJ(o, J.hip, rig.hip[0], rig.hip[1]);
+  const [pn, pf] = pedals(rig, 0);
+  leg(o, pn[0], pn[1], J.kneeN, J.footN, J.toeN, true);
+  leg(o, pf[0], pf[1], J.kneeF, J.footF, J.toeF, true);
+  torsoHead(o, 0.1, 0.05);
+  armTo(o, rig.hip[0] + 5, 80, J.elbowN, J.handN);
+  armTo(o, rig.bars[0] - 2, rig.bars[1], J.elbowF, J.handF);
+  o[J.rot] = Math.sin(t * 2.3) * 0.05;
+  o[J.pivY] = 14;
+}
+
 // ---------------------------------------------------------------- chains (ponytail, scarf)
 
 function makeChain(n, x, y) {
@@ -279,6 +352,11 @@ export function createAnim(kind) {
     scarf: null,
     umbrella: 0,
     prevQ: [0.5, 0],
+    // riding (set by the renderer from the stage): null, 'bike' or 'moto'
+    ride: null,
+    crank: 0,
+    wheel: 0,
+    park: 0,
   };
 }
 
@@ -304,9 +382,19 @@ export function updateAnim(a, r, X, Y, speed, dt, onStep) {
   const cat = category(r, speed);
   const { duty, S } = gait(speed);
   if (cat === 'run') a.phase = fract(a.phase + (dt * speed * duty) / (2 * S));
+  const ride = a.ride;
+  const rig = ride ? rigOf(ride) : null;
+  if (rig) {
+    // wheels roll at ground speed; pedals turn at a comfortable gear
+    if (cat !== 'stand' && cat !== 'down') {
+      a.wheel -= (dt * speed) / rig.R;
+      if (r.onGround && !r.sliding) a.crank -= (dt * speed) / (rig.R * 2.6);
+    }
+    a.park = clamp(a.park + (cat === 'stand' || cat === 'down' ? dt * 5 : -dt * 5), 0, 1);
+  }
   for (let side = 0; side < 2; side++) {
     const q = fract(a.phase + side * 0.5);
-    if (cat === 'run' && a.prevQ[side] > 0.75 && q < 0.25 && onStep) onStep(side);
+    if (!rig && cat === 'run' && a.prevQ[side] > 0.75 && q < 0.25 && onStep) onStep(side);
     a.prevQ[side] = q;
   }
   a.land = Math.max(0, a.land - dt * 4);
@@ -317,19 +405,27 @@ export function updateAnim(a, r, X, Y, speed, dt, onStep) {
   const stumble = clamp(r.stumble / 0.45, 0, 1);
   switch (cat) {
     case 'run':
-      poseRun(o, a.phase, speed, a.land, stumble, a.t);
+      if (rig) poseRide(o, rig, a.crank, a.t, stumble);
+      else poseRun(o, a.phase, speed, a.land, stumble, a.t);
       break;
     case 'air':
-      poseAir(o, r.vy);
+      if (rig) poseRideAir(o, rig, r.vy);
+      else poseAir(o, r.vy);
       break;
     case 'flip':
-      poseFlip(o, r.flipT / 0.42);
+      if (rig) {
+        poseRideAir(o, rig, 0);
+        o[J.rot] = TAU * easeInOut(clamp(r.flipT / 0.42, 0, 1));
+        o[J.pivY] = 30;
+      } else poseFlip(o, r.flipT / 0.42);
       break;
     case 'slide':
-      poseSlide(o, a.t);
+      if (rig) poseRideTuck(o, rig, a.crank, a.t);
+      else poseSlide(o, a.t);
       break;
     case 'glide':
-      poseGlide(o, a.t);
+      if (rig) poseRideGlide(o, rig, a.t);
+      else poseGlide(o, a.t);
       break;
     case 'stand':
       poseStand(o, a.t, a.cheer, a.land);
@@ -463,6 +559,7 @@ export function drawFigure(ctx, a, opts) {
   ctx.globalAlpha = opts.alpha ?? 1;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
+  drawRide(ctx, a, opts, ch);
 
   const pass = (extra, override) => {
     const ink = override || opts.ink;
@@ -563,9 +660,295 @@ export function drawFigure(ctx, a, opts) {
 
   if (opts.outline) pass(3.2, opts.outline);
   pass(0, null);
+  drawRide(ctx, a, opts, ch, true);
 
   drawUmbrella(ctx, a, opts, ch);
   ctx.restore();
+}
+
+/**
+ * The bicycle or motorbike under a rider (behind the body; the rider is drawn over it).
+ * Drawn in the body's own local frame, so a flip or a wobble carries the machine with her.
+ */
+function drawRide(ctx, a, opts, look, front = false) {
+  if (!a.ride || a.X === undefined) return;
+  if (front && a.ride === 'bike') return;
+  const rig = rigOf(a.ride);
+  const P = a.pose;
+  const shade = opts.shade || 0;
+  const C = (c) => (shade ? mix(c, '#06070c', shade) : c);
+  ctx.save();
+  if (a.park > 0.01) {
+    // stepped off at the finish: the machine stands where she left it (on its side if she fell)
+    const k = easeOut(a.park);
+    ctx.translate(a.X - 34 * k, a.Y);
+    if (a.cat === 'down') ctx.scale(1, 1 - 0.7 * k);
+    ctx.scale(1, -1);
+  } else {
+    const pv = P[J.pivY];
+    ctx.translate(a.X, a.Y - pv);
+    ctx.rotate(-P[J.rot]);
+    ctx.translate(0, pv);
+    ctx.scale(1, -1);
+  }
+  const ink = opts.ink;
+  if (a.ride === 'bike') drawBicycle(ctx, a, rig, ink, C(look.accent), C(look.accent2));
+  else if (front) drawSidecar(ctx, a, ink, C(look.accent2), C, shade);
+  else drawMoto(ctx, a, rig, ink, C(look.accent), shade);
+  ctx.restore();
+}
+
+function wheel(ctx, x, y, R, ang, ink, spokes, tyre) {
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = tyre;
+  ctx.beginPath();
+  ctx.arc(x, y, R, 0, TAU);
+  ctx.stroke();
+  ctx.lineWidth = 0.9;
+  ctx.beginPath();
+  for (let i = 0; i < spokes; i++) {
+    const t = ang + (i * Math.PI) / spokes;
+    ctx.moveTo(x - Math.cos(t) * (R - 1), y - Math.sin(t) * (R - 1));
+    ctx.lineTo(x + Math.cos(t) * (R - 1), y + Math.sin(t) * (R - 1));
+  }
+  ctx.stroke();
+  ctx.fillStyle = ink;
+  ctx.beginPath();
+  ctx.arc(x, y, 1.8, 0, TAU);
+  ctx.fill();
+}
+
+function drawBicycle(ctx, a, rig, ink, frame, trim) {
+  const [rx, ry] = rig.rear;
+  const [fx, fy] = rig.front;
+  const [bx, by] = rig.bb;
+  const seat = [-5, 34];
+  const head = [15, 34];
+  const headLo = [17, 28];
+  // far pedal and crank first, behind everything
+  const [pn, pf] = pedals(rig, a.crank);
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(bx, by);
+  ctx.lineTo(pf[0], pf[1]);
+  ctx.stroke();
+  wheel(ctx, rx, ry, rig.R, a.wheel, ink, 4, 2.6);
+  wheel(ctx, fx, fy, rig.R, a.wheel, ink, 4, 2.6);
+  // frame
+  ctx.strokeStyle = frame;
+  ctx.lineWidth = 2.8;
+  ctx.beginPath();
+  ctx.moveTo(rx, ry);
+  ctx.lineTo(bx, by);
+  ctx.lineTo(seat[0], seat[1]);
+  ctx.lineTo(rx, ry);
+  ctx.moveTo(bx, by);
+  ctx.lineTo(headLo[0], headLo[1]);
+  ctx.lineTo(head[0], head[1]);
+  ctx.lineTo(seat[0], seat[1]);
+  ctx.moveTo(headLo[0], headLo[1]);
+  ctx.lineTo(fx, fy);
+  ctx.stroke();
+  // seat post, saddle, stem and bars
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(seat[0], seat[1]);
+  ctx.lineTo(rig.saddle[0] + 1, rig.saddle[1] - 1);
+  ctx.moveTo(head[0], head[1]);
+  ctx.lineTo(head[0], rig.bars[1]);
+  ctx.lineTo(rig.bars[0] + 3, rig.bars[1]);
+  ctx.quadraticCurveTo(rig.bars[0] + 6, rig.bars[1] - 1, rig.bars[0] + 4, rig.bars[1] - 4);
+  ctx.stroke();
+  ctx.lineWidth = 3.6;
+  ctx.beginPath();
+  ctx.moveTo(rig.saddle[0] - 5, rig.saddle[1]);
+  ctx.lineTo(rig.saddle[0] + 4, rig.saddle[1]);
+  ctx.stroke();
+  // mudguard over the back wheel and a little basket on the front
+  ctx.strokeStyle = trim;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(rx, ry, rig.R + 2.5, Math.PI * 0.35, Math.PI * 0.95);
+  ctx.stroke();
+  ctx.fillStyle = trim;
+  ctx.beginPath();
+  ctx.moveTo(head[0] + 3, rig.bars[1] - 3);
+  ctx.lineTo(head[0] + 13, rig.bars[1] - 3);
+  ctx.lineTo(head[0] + 11, rig.bars[1] - 11);
+  ctx.lineTo(head[0] + 4, rig.bars[1] - 11);
+  ctx.closePath();
+  ctx.fill();
+  // chainring, near crank and pedal
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.arc(bx, by, 3.6, 0, TAU);
+  ctx.stroke();
+  ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  ctx.moveTo(bx, by);
+  ctx.lineTo(pn[0], pn[1]);
+  ctx.moveTo(pn[0] - 2.5, pn[1]);
+  ctx.lineTo(pn[0] + 2.5, pn[1]);
+  ctx.stroke();
+}
+
+/** The sidecar on the near side of the motorbike, in front of the rider's legs, and its passenger. */
+function drawSidecar(ctx, a, ink, side, C, shade) {
+  const tucked = a.cat === 'slide';
+  ctx.save();
+  ctx.translate(-2, -3);
+  wheel(ctx, -4, 11, 10, a.wheel * 1.3, ink, 3, 2.6);
+  ctx.fillStyle = side;
+  ctx.beginPath();
+  ctx.moveTo(-22, 26);
+  ctx.quadraticCurveTo(-24, 12, -10, 11);
+  ctx.lineTo(6, 11);
+  ctx.quadraticCurveTo(17, 12, 19, 24);
+  ctx.lineTo(-22, 26);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = mix(side, '#000000', 0.3);
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.moveTo(-20, 20);
+  ctx.lineTo(14, 20);
+  ctx.stroke();
+  // the passenger: a small brown dog in flying goggles, ears out in the wind
+  const dy = tucked ? -7 : 0;
+  const hx = -9;
+  const hy = 30 + dy + Math.sin(a.t * 9) * 0.6;
+  ctx.save();
+  ctx.translate(hx, hy);
+  ctx.scale(1.3, 1.3);
+  ctx.translate(-hx, -hy);
+  const fur = C('#b07a48');
+  ctx.fillStyle = fur;
+  ctx.beginPath();
+  ctx.ellipse(hx, hy, 6.5, 5.6, 0, 0, TAU);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(hx + 6.5, hy - 1.5, 4, 2.8, -0.15, 0, TAU);
+  ctx.fill();
+  ctx.fillStyle = ink;
+  ctx.beginPath();
+  ctx.arc(hx + 10.2, hy - 1, 1.3, 0, TAU);
+  ctx.fill();
+  const flap = Math.sin(a.t * 17) * 0.25;
+  ctx.fillStyle = C('#7a4a28');
+  ctx.beginPath();
+  ctx.ellipse(hx - 7, hy + 1, 5.5, 2.2, 0.35 + flap, 0, TAU);
+  ctx.fill();
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = 1.3;
+  ctx.fillStyle = shade > 0.3 ? '#a8d8f0' : '#d8f0ff';
+  ctx.beginPath();
+  ctx.arc(hx + 3, hy + 1.6, 2.4, 0, TAU);
+  ctx.fill();
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(hx + 0.6, hy + 1.6);
+  ctx.lineTo(hx - 5, hy + 2.4);
+  ctx.stroke();
+  ctx.restore();
+  // windscreen on the sidecar's nose
+  ctx.strokeStyle = 'rgba(220,240,255,0.7)';
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.moveTo(6, 26);
+  ctx.lineTo(10, 32);
+  ctx.stroke();
+  ctx.restore();
+
+}
+
+function drawMoto(ctx, a, rig, ink, body, shade) {
+  const [rx, ry] = rig.rear;
+  const [fx, fy] = rig.front;
+  // the motorbike
+  wheel(ctx, rx, ry, rig.R, a.wheel, ink, 5, 3.4);
+  wheel(ctx, fx, fy, rig.R, a.wheel, ink, 5, 3.4);
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = body;
+  ctx.lineWidth = 3.2;
+  ctx.beginPath();
+  ctx.arc(rx, ry, rig.R + 3, Math.PI * 0.15, Math.PI * 0.85);
+  ctx.moveTo(fx + Math.cos(Math.PI * 0.2) * (rig.R + 3), fy + Math.sin(Math.PI * 0.2) * (rig.R + 3));
+  ctx.arc(fx, fy, rig.R + 3, Math.PI * 0.2, Math.PI * 0.8);
+  ctx.stroke();
+  // frame, fork and exhaust
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = 2.6;
+  ctx.beginPath();
+  ctx.moveTo(rx, ry);
+  ctx.lineTo(-4, 16);
+  ctx.lineTo(16, 30);
+  ctx.moveTo(rx, ry);
+  ctx.lineTo(-10, 32);
+  ctx.lineTo(14, 32);
+  ctx.moveTo(16, 33);
+  ctx.lineTo(fx, fy);
+  ctx.stroke();
+  ctx.strokeStyle = '#b8bcc4';
+  ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  ctx.moveTo(4, 12);
+  ctx.lineTo(-12, 8);
+  ctx.lineTo(-30, 10);
+  ctx.stroke();
+  // engine
+  ctx.fillStyle = mix(ink, '#606670', 0.35);
+  ctx.beginPath();
+  ctx.roundRect(-6, 10, 16, 14, 3);
+  ctx.fill();
+  ctx.strokeStyle = '#9aa0a8';
+  ctx.lineWidth = 1;
+  for (let i = 0; i < 3; i++) {
+    ctx.beginPath();
+    ctx.moveTo(-4, 15 + i * 3.5);
+    ctx.lineTo(8, 15 + i * 3.5);
+    ctx.stroke();
+  }
+  // tank, seat, bars, lamp
+  ctx.fillStyle = body;
+  ctx.beginPath();
+  ctx.ellipse(6, 33, 9, 4.6, -0.08, 0, TAU);
+  ctx.fill();
+  ctx.fillStyle = mix(body, '#ffffff', 0.45);
+  ctx.beginPath();
+  ctx.ellipse(4, 35, 4, 1.4, -0.08, 0, TAU);
+  ctx.fill();
+  ctx.fillStyle = ink;
+  ctx.beginPath();
+  ctx.roundRect(-20, 33, 14, 4.5, 2);
+  ctx.fill();
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  ctx.moveTo(16, 32);
+  ctx.lineTo(17, rig.bars[1]);
+  ctx.lineTo(rig.bars[0] - 4, rig.bars[1] + 1);
+  ctx.stroke();
+  ctx.fillStyle = '#d8d8c8';
+  ctx.beginPath();
+  ctx.arc(21, 34, 3.4, 0, TAU);
+  ctx.fill();
+  if (shade > 0.25) {
+    const g = ctx.createLinearGradient(24, 34, 110, 30);
+    g.addColorStop(0, 'rgba(255,240,190,0.38)');
+    g.addColorStop(1, 'rgba(255,240,190,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.moveTo(23, 36);
+    ctx.lineTo(110, 46);
+    ctx.lineTo(110, 14);
+    ctx.lineTo(23, 32);
+    ctx.closePath();
+    ctx.fill();
+  }
 }
 
 /** The umbrella that floats a runner back up out of a pit. */
@@ -714,8 +1097,10 @@ function drawCast(ctx, a, look, opts) {
     ctx.scale(KID_SCALE, KID_SCALE);
     ctx.translate(-a.X, -a.Y);
   }
+  drawRide(ctx, a, opts, look);
   if (opts.outline) castPass(ctx, a, look, opts, 3.2, opts.outline);
   castPass(ctx, a, look, opts, 0, null);
+  drawRide(ctx, a, opts, look, true);
   drawUmbrella(ctx, a, opts, look);
   ctx.restore();
 }

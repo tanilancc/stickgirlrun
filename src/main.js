@@ -769,6 +769,11 @@ const ENDINGS = [
   {
     title: 'Sunset with the herd.',
     text: (who) => `${who('ride', 'rides')} the little long-neck up the last hill as the volcano glows orange, and the whole herd is there round a campfire, with a brand new baby just out of its egg. The ferns, the herd, the tar, the river, the nest, and now this. One hundred and thirty-five places, and the sky going pink over all of them.`,
+    note: 'In the morning the little long-neck walks you to the edge of the valley and points over the hill, where the trees look like lollipops and the air smells of peppermint. Chapter twenty-three is open.',
+  },
+  {
+    title: 'A candle on every tower.',
+    text: (who) => `${who('run', 'runs')} up the last iced hill to the cake castle just as they light the final candle, and there is a table as long as a street and the biggest slice saved for you. The lollipops, the chocolate, the gingerbread, the floss, the jelly, and now this. One hundred and forty-one places, and sprinkles coming down like snow.`,
     note: `That is every stage. The long way round still goes on and on, through all ${NUM_WORDS[STAGES.length]} places.`,
   },
 ];

@@ -24,6 +24,7 @@ import { WHEELS_STAGES } from './stages-wheels.js';
 import { OCEAN_STAGES } from './stages-ocean.js';
 import { MOON_STAGES } from './stages-moon.js';
 import { DINO_STAGES } from './stages-dino.js';
+import { CANDY_STAGES } from './stages-candy.js';
 
 const HOME_STAGES = [
   {
@@ -277,7 +278,7 @@ const HOME_STAGES = [
   },
 ];
 
-export const STAGES = [...HOME_STAGES, ...WORLD_STAGES, ...SKY_STAGES, ...ALPINE_STAGES, ...SEA_STAGES, ...RETURN_STAGES, ...FAIR_STAGES, ...WINTER_STAGES, ...KITE_STAGES, ...DESERT_STAGES, ...GREEN_STAGES, ...MED_STAGES, ...TRAIN_STAGES, ...CITY_STAGES, ...POLAR_STAGES, ...CASTLE_STAGES, ...OUTBACK_STAGES, ...ISLAND_STAGES, ...FAIRGROUND_STAGES, ...WHEELS_STAGES, ...OCEAN_STAGES, ...MOON_STAGES, ...DINO_STAGES];
+export const STAGES = [...HOME_STAGES, ...WORLD_STAGES, ...SKY_STAGES, ...ALPINE_STAGES, ...SEA_STAGES, ...RETURN_STAGES, ...FAIR_STAGES, ...WINTER_STAGES, ...KITE_STAGES, ...DESERT_STAGES, ...GREEN_STAGES, ...MED_STAGES, ...TRAIN_STAGES, ...CITY_STAGES, ...POLAR_STAGES, ...CASTLE_STAGES, ...OUTBACK_STAGES, ...ISLAND_STAGES, ...FAIRGROUND_STAGES, ...WHEELS_STAGES, ...OCEAN_STAGES, ...MOON_STAGES, ...DINO_STAGES, ...CANDY_STAGES];
 
 /** Chapters group stages on the map; the last stage of each has its own ending. */
 const PARTS = [
@@ -303,6 +304,7 @@ const PARTS = [
   { name: 'Ocean Deep', subtitle: 'A little yellow submarine, down past the harbour wall, through the kelp and over the reef, by an old wreck and the singing whales to a station on the sea floor', stages: OCEAN_STAGES },
   { name: 'To the Moon', subtitle: 'A little rocket off the launch pad at dawn, up through the clouds, past the space station and the asteroids to the moon, and a base with every window lit', stages: MOON_STAGES },
   { name: 'Dinosaur Valley', subtitle: 'A baby long-neck in a hidden valley of ferns, past the herd, the tar pits, a river crossing and a nest of eggs to the volcano at sunset', stages: DINO_STAGES },
+  { name: 'Candy Land', subtitle: 'A wood of lollipops, a chocolate river, a gingerbread village, cotton candy clouds, a glowing gummy cave and a cake castle with every candle lit', stages: CANDY_STAGES },
 ];
 
 /** Chapters as runs of stage indices; each one ends on its own ending screen. */

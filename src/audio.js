@@ -1018,6 +1018,24 @@ export class AudioEngine {
         this.loopNoise('lowpass', 90, 0.9, 0.05, { rate: 0.06, depth: 0.03, target: 'gain' });
         this.every(1.5, 4, () => this.noiseHit({ type: 'highpass', f: 3000, q: 1, d: 0.4, g: 0.006, dest: this.ambBus, pan: -0.5 }));
       }
+    } else if (['lollipopwood', 'chocolateriver', 'gingerbread', 'cottoncandy', 'gummycave', 'cakecastle'].includes(id)) {
+      // Candy Land: a soft breeze, little sugar chimes, and per place something else
+      this.loopNoise('lowpass', 700, 0.6, 0.035, { rate: 0.12, depth: 0.02, target: 'gain' });
+      const chime = [1047, 1175, 1319, 1568, 1760];
+      this.every(1.5, 4, () => this.tone({ type: 'sine', f: chime[Math.floor(Math.random() * chime.length)], a: 0.005, d: 0.8, g: 0.004, dest: this.ambBus, pan: Math.random() - 0.5 }));
+      if (id === 'lollipopwood') this.every(1.2, 4, () => this.bird());
+      if (id === 'chocolateriver') this.loopNoise('lowpass', 320, 0.8, 0.04, { rate: 0.3, depth: 0.015, target: 'gain' });
+      if (id === 'gingerbread') this.every(4, 8, () => this.tone({ type: 'triangle', f: 1568, a: 0.003, d: 0.6, g: 0.006, dest: this.ambBus, pan: -0.3 }));
+      if (id === 'cottoncandy') this.loopNoise('bandpass', 1200, 0.6, 0.02, { rate: 0.2, depth: 0.012, target: 'gain' });
+      if (id === 'gummycave') this.every(1, 3, () => {
+        const f = 300 + Math.random() * 300;
+        this.tone({ type: 'sine', f, f2: f * 1.5, a: 0.01, d: 0.15, g: 0.008, dest: this.ambBus, pan: Math.random() - 0.5 });
+      });
+      if (id === 'cakecastle') {
+        const tune = [523, 523, 587, 523, 698, 659];
+        let i = 0;
+        this.every(0.7, 0.71, () => this.tone({ type: 'triangle', f: tune[i++ % tune.length], a: 0.03, d: 0.5, g: 0.003, dest: this.ambBus, pan: 0.3 }));
+      }
     } else if (id === 'kites') {
       // a sea wind, kites humming and rattling on their strings, people laughing
       this.loopNoise('lowpass', 600, 0.6, 0.06, { rate: 0.12, depth: 0.04, target: 'gain' });

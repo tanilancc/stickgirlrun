@@ -15,7 +15,7 @@ or a laptop with nothing to install.
 shows no ads, has no accounts and no chat (see SECURITY.md). Keep it that way.
 
 ## Goals / success metric
-Every stage can be finished by a player who reacts in time: the autopilot clears all 117 stages on
+Every stage can be finished by a player who reacts in time: the autopilot clears all 123 stages on
 both difficulties with **zero hits and zero falls** (`npm test`, run on every push).
 
 ## Non-goals
@@ -50,6 +50,7 @@ both difficulties with **zero hits and zero falls** (`npm test`, run on every pu
 23. Chapter seventeen, Island Hopping (6 stages). Status: done
 24. Chapter eighteen, Fairground (6 stages). Status: done
 25. Chapter nineteen, Two Wheels (6 stages): the runners ride a bicycle, then a motorbike with a sidecar. Status: done
+26. Chapter twenty, Ocean Deep (6 stages): the runners ride a little yellow submarine from the harbour to a station on the sea floor. Status: done
 
 ## Open questions
 - A lawyer's review of `privacy.html` and `terms.html` (governing law is settled: Virginia, USA).

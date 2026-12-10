@@ -11,8 +11,9 @@ import * as outback from './art-outback.js';
 import * as islands from './art-islands.js';
 import * as fairground from './art-fairground.js';
 import * as wheels from './art-wheels.js';
+import * as ocean from './art-ocean.js';
 
-const CHAPTERS = [med, train, city, polar, castle, outback, islands, fairground, wheels];
+const CHAPTERS = [med, train, city, polar, castle, outback, islands, fairground, wheels, ocean];
 
 export const MORE_SEG = Object.assign({}, ...CHAPTERS.map((c) => c.SEG));
 export const MORE_OB = Object.assign({}, ...CHAPTERS.map((c) => c.OB));

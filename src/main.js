@@ -754,6 +754,11 @@ const ENDINGS = [
   {
     title: 'The front row at the drive-in.',
     text: (who) => `${who('roll', 'rolls')} into the front row just as the film starts, the engine ticks quiet, and the dog climbs out of the sidecar onto a blanket like he owns it. The lane, the race, the sunflowers, the forest, the coast road, and now this. One hundred and seventeen places, and a big white screen under the stars.`,
+    note: 'The film was about the sea, and in the morning there is a little yellow submarine waiting in the harbour with your name painted on the side. Chapter twenty is open.',
+  },
+  {
+    title: 'Every window lit on the sea floor.',
+    text: (who) => `${who('glide', 'glides')} the little submarine up into the moon pool of the deep station, where every round window is lit and everyone is waiting on the edge to wave. The harbour, the kelp, the reef, the wreck, the whales, and now this. One hundred and twenty-three places, and the lantern fish going round and round.`,
     note: `That is every stage. The long way round still goes on and on, through all ${NUM_WORDS[STAGES.length]} places.`,
   },
 ];

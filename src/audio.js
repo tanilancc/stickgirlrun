@@ -968,6 +968,24 @@ export class AudioEngine {
       const tune = [392, 440, 494, 523, 494, 440, 392, 330];
       let i = 0;
       this.every(0.6, 0.61, () => this.tone({ type: 'triangle', f: tune[i++ % tune.length], a: 0.04, d: 0.5, g: 0.003, dest: this.ambBus, pan: -0.3 }));
+    } else if (['harbourdive', 'kelpforest', 'coralreef', 'shipwreck', 'whalesong', 'deepstation'].includes(id)) {
+      // under the sea: a deep hush, the propeller, bubbles blipping up, and per place something else
+      const deep = id === 'whalesong' || id === 'deepstation';
+      this.loopNoise('lowpass', deep ? 180 : 260, 0.7, deep ? 0.07 : 0.06, { rate: 0.08, depth: 0.03, target: 'gain' });
+      this.every(0.09, 0.1, () => this.noiseHit({ type: 'lowpass', f: 120, q: 1.4, a: 0.002, d: 0.06, g: 0.008, dest: this.ambBus }));
+      this.every(0.4, 1.4, () => {
+        const f = 500 + Math.random() * 700;
+        this.tone({ type: 'sine', f, f2: f * 1.8, a: 0.004, d: 0.07, g: 0.006, dest: this.ambBus, pan: Math.random() - 0.5 });
+      });
+      if (id === 'harbourdive') this.every(6, 12, () => this.tone({ type: 'sine', f: 70, f2: 64, a: 0.4, d: 1.6, g: 0.01, dest: this.ambBus }));
+      if (id === 'kelpforest') this.every(2, 5, () => this.noiseHit({ type: 'bandpass', f: 340, q: 4, a: 0.3, d: 0.9, g: 0.012, dest: this.ambBus, pan: Math.random() - 0.5 }));
+      if (id === 'coralreef') this.every(0.3, 0.9, () => this.noiseHit({ type: 'highpass', f: 5000, q: 1, d: 0.02, g: 0.006, dest: this.ambBus, pan: Math.random() * 1.6 - 0.8 }));
+      if (id === 'shipwreck') this.every(5, 10, () => this.tone({ type: 'triangle', f: 110, f2: 98, a: 0.3, d: 1.2, g: 0.006, dest: this.ambBus, pan: -0.4 }));
+      if (id === 'whalesong') this.every(4, 9, () => {
+        const f = 180 + Math.random() * 160;
+        this.tone({ type: 'sine', f, f2: f * (Math.random() < 0.5 ? 1.6 : 0.6), a: 0.6, d: 2.4, g: 0.02, dest: this.ambBus, pan: Math.random() - 0.5 });
+      });
+      if (id === 'deepstation') this.every(3.5, 3.6, () => this.tone({ type: 'sine', f: 1320, a: 0.005, d: 1.4, g: 0.008, dest: this.ambBus, pan: 0.3 }));
     } else if (id === 'kites') {
       // a sea wind, kites humming and rattling on their strings, people laughing
       this.loopNoise('lowpass', 600, 0.6, 0.06, { rate: 0.12, depth: 0.04, target: 'gain' });

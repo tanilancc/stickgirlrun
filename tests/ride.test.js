@@ -16,15 +16,15 @@ function settle(a, r, speed, n = 60) {
 
 test('every stage that rides names a machine the figure can draw', () => {
   const rides = STAGES.filter((s) => s.ride);
-  assert.equal(rides.length, 6);
-  for (const s of rides) assert.ok(['bike', 'moto'].includes(s.ride), s.id);
+  assert.equal(rides.length, 12);
+  for (const s of rides) assert.ok(['bike', 'moto', 'sub'].includes(s.ride), s.id);
   assert.deepEqual(
     rides.map((s) => s.ride),
-    ['bike', 'bike', 'bike', 'bike', 'moto', 'moto'],
+    ['bike', 'bike', 'bike', 'bike', 'moto', 'moto', 'sub', 'sub', 'sub', 'sub', 'sub', 'sub'],
   );
 });
 
-for (const ride of ['bike', 'moto']) {
+for (const ride of ['bike', 'moto', 'sub']) {
   test(`${ride}: a tucked rider fits under an overhead`, () => {
     const a = createAnim('girl');
     a.ride = ride;
@@ -44,6 +44,15 @@ for (const ride of ['bike', 'moto']) {
     assert.equal(steps, 0);
   });
 }
+
+test('sub: nobody climbs out of a submarine at the finish', () => {
+  const a = createAnim('girl');
+  a.ride = 'sub';
+  settle(a, runner(), 0);
+  assert.equal(a.park, 0);
+  settle(a, runner({ down: true }), 0);
+  assert.equal(a.park, 0);
+});
 
 test('on foot the runner still plants her feet', () => {
   const a = createAnim('girl');

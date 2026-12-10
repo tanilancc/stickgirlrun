@@ -759,6 +759,11 @@ const ENDINGS = [
   {
     title: 'Every window lit on the sea floor.',
     text: (who) => `${who('glide', 'glides')} the little submarine up into the moon pool of the deep station, where every round window is lit and everyone is waiting on the edge to wave. The harbour, the kelp, the reef, the wreck, the whales, and now this. One hundred and twenty-three places, and the lantern fish going round and round.`,
+    note: 'On the wall of the station there is a poster of the moon, and in the morning a little rocket is waiting on a launch pad with your name on the side. Chapter twenty-one is open.',
+  },
+  {
+    title: 'Earthrise over the moon base.',
+    text: (who) => `${who('bring', 'brings')} the little rocket down on the landing pad, the door of the big dome slides open, and everyone in their space suits comes out to wave. The pad, the clouds, the station, the rocks, the dusty plain, and now this. One hundred and twenty-nine places, and the whole blue Earth rising over the rim.`,
     note: `That is every stage. The long way round still goes on and on, through all ${NUM_WORDS[STAGES.length]} places.`,
   },
 ];

@@ -32,6 +32,7 @@ const DUST = {
   fairgates: '#c8b8a0', gallopers: '#b08a5a', bigtop: '#a8a070', coaster: '#a8887a', mirrormaze: '#8a6aa8', fireworknight: '#7a604c',
   countrylane: '#b8a88e', villagerace: '#a8a8a4', sunflowers: '#e4d6b0', foresttrail: '#8a6a44', coastroad: '#8a7a74', drivein: '#6a5e54',
   harbourdive: '#d8c8a0', kelpforest: '#b8b090', coralreef: '#f0e4c4', shipwreck: '#c8b494', whalesong: '#7a8498', deepstation: '#4a5062',
+  launchpad: '#d8d4d0', cloudtops: '#ffffff', spacestation: '#a8b0c0', asteroids: '#8a7e78', moonplain: '#c8c8cc', moonbase: '#a8a8b0',
   pumpkin: '#b8a888', mill: '#a89060', moor: '#8a7a6a', viaduct: '#c8bca8', vineyard: '#d8b080', fair: '#a89a70',
 };
 /** Surfaces that throw up water instead of (or as well as) dust. */
@@ -240,9 +241,9 @@ export class Renderer {
       const a = this.anims[i];
       a.cheer = w.status === 'done';
       a.ride = st.ride || null;
-      if (a.ride === 'sub') {
-        // the submarine leaves a trail of bubbles off its propeller, on the bottom or not
-        if (!r.down && w.speed > 60 && Math.random() < dt * 14) this.particles.dust(this.runnerX(r) - 48, r.y - 16, 1, '#e8f8ff', 0.5);
+      if (a.ride === 'sub' || a.ride === 'rocket') {
+        // the submarine leaves a trail of bubbles off its propeller, the rocket a trail of smoke
+        if (!r.down && w.speed > 60 && Math.random() < dt * 14) this.particles.dust(this.runnerX(r) - (a.ride === 'rocket' ? 70 : 48), r.y - 16, 1, a.ride === 'rocket' ? '#d8d0c8' : '#e8f8ff', 0.5);
       } else if (a.ride && r.onGround && !r.down && w.speed > 60 && Math.random() < dt * 9) {
         // no footsteps on a ride: a little dust off the back tyre instead
         this.particles.dust(this.runnerX(r) - 22, r.y, 1, DUST[st.terrain], 0.6);

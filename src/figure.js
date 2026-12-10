@@ -209,7 +209,12 @@ export const RIGS = {
   bike: { R: 13, rear: [-21, 13], front: [22, 13], bb: [0, 14], crank: 7, saddle: [-7, 41], bars: [18, 41], hip: [-6, 44], lean: 0.5, tuckHip: [-15, 32] },
   moto: { R: 14, rear: [-24, 14], front: [26, 14], bb: [1, 15], crank: 0, saddle: [-10, 37], bars: [18, 40], hip: [-10, 40], lean: 0.32, tuckHip: [-16, 32] },
   // a little yellow submarine: she sits under a glass dome, legs hidden in the hull
-  sub: { R: 9, bb: [4, 6], crank: 0, bars: [14, 30], hip: [-2, 16], lean: 0.06, tuckHip: [-12, 5], tuckLean: 0.85, tuckHead: 1.0, cabin: true },
+  sub: { R: 9, bb: [4, 6], crank: 0, bars: [14, 30], hip: [-2, 16], lean: 0.06, tuckHip: [-12, 5], tuckLean: 0.85, tuckHead: 1.0, cabin: true, stay: true },
+  // a little rocket with the same cabin as the submarine: a nose cone, fins and a flame behind
+  rocket: { R: 9, bb: [4, 6], crank: 0, bars: [14, 30], hip: [-2, 16], lean: 0.06, tuckHip: [-12, 5], tuckLean: 0.85, tuckHead: 1.0, cabin: true, stay: true },
+  // a baby long-neck dinosaur: she sits on its back with her hands on the base of its neck. The
+  // `R` here sets how fast its legs stride; the neck comes down when she tucks.
+  dino: { R: 11, bb: [3, 20], crank: 0, bars: [17, 39], hip: [-5, 35], lean: 0.18, tuckHip: [-15, 31], stay: true },
 };
 
 const rigOf = (ride) => RIGS[ride] || RIGS.moto;
@@ -381,6 +386,7 @@ export function updateAnim(a, r, X, Y, speed, dt, onStep) {
   a.t += dt;
   a.X = X;
   a.Y = Y;
+  a.speed = speed;
   const cat = category(r, speed);
   const { duty, S } = gait(speed);
   if (cat === 'run') a.phase = fract(a.phase + (dt * speed * duty) / (2 * S));
@@ -393,7 +399,7 @@ export function updateAnim(a, r, X, Y, speed, dt, onStep) {
       if (r.onGround && !r.sliding) a.crank -= (dt * speed) / (rig.R * 2.6);
     }
     // a bike or motorbike is parked at the finish; nobody gets out of a submarine
-    a.park = rig.cabin ? 0 : clamp(a.park + (cat === 'stand' || cat === 'down' ? dt * 5 : -dt * 5), 0, 1);
+    a.park = rig.stay ? 0 : clamp(a.park + (cat === 'stand' || cat === 'down' ? dt * 5 : -dt * 5), 0, 1);
     a.tuck = clamp((a.tuck || 0) + (cat === 'slide' ? dt * 8 : -dt * 5), 0, 1);
   }
   for (let side = 0; side < 2; side++) {
@@ -433,7 +439,7 @@ export function updateAnim(a, r, X, Y, speed, dt, onStep) {
       else poseGlide(o, a.t);
       break;
     case 'stand':
-      if (rig && rig.cabin) {
+      if (rig && rig.stay) {
         // still in her seat at the finish, waving both arms under the dome
         poseRide(o, rig, 0, a.t, 0);
         if (a.cheer) {
@@ -443,7 +449,7 @@ export function updateAnim(a, r, X, Y, speed, dt, onStep) {
       } else poseStand(o, a.t, a.cheer, a.land);
       break;
     default:
-      if (rig && rig.cabin) {
+      if (rig && rig.stay) {
         poseRide(o, rig, 0, a.t, 0);
         o[J.rot] = -0.3;
       } else poseDown(o);
@@ -688,8 +694,12 @@ export function drawFigure(ctx, a, opts) {
 function drawRide(ctx, a, opts, look, front = false) {
   if (!a.ride || a.X === undefined) return;
   if (front && a.ride === 'bike') return;
-  if (a.ride === 'sub') {
+  if (a.ride === 'sub' || a.ride === 'rocket') {
     drawSub(ctx, a, opts, look, front);
+    return;
+  }
+  if (a.ride === 'dino') {
+    drawDino(ctx, a, opts, look, front);
     return;
   }
   const rig = rigOf(a.ride);
@@ -736,7 +746,83 @@ function drawSub(ctx, a, opts, look, front) {
   const domeR = lerp(33, 22, tk);
   const domeY = lerp(30, 20, tk);
   const domeX = lerp(2, 12, tk); // she leans to the console when she ducks, and the low hatch with her
-  if (!front) {
+  const rocket = a.ride === 'rocket';
+  if (!front && rocket) {
+    // the flame out of the back, flickering, longer the faster she goes
+    const fl = 0.75 + 0.25 * Math.sin(a.t * 41) + 0.1 * Math.sin(a.t * 67);
+    const len = (22 + Math.min(1, (a.speed || 600) / 700) * 26) * fl;
+    for (const [w, col] of [[11, 'rgba(255,120,40,0.75)'], [7, 'rgba(255,210,90,0.9)'], [3.5, 'rgba(255,255,230,0.95)']]) {
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.moveTo(-40, 16 + w);
+      ctx.quadraticCurveTo(-40 - len * 0.5, 16 + w * 0.8, -40 - len * (w / 11 + 0.3), 16);
+      ctx.quadraticCurveTo(-40 - len * 0.5, 16 - w * 0.8, -40, 16 - w);
+      ctx.fill();
+    }
+    ctx.fillStyle = C('#5a5e66');
+    ctx.fillRect(-43, 10, 8, 12);
+    ctx.fillStyle = alpha('#0a1a3a', 0.25);
+    ctx.beginPath();
+    ctx.arc(domeX, domeY, domeR, 0, Math.PI);
+    ctx.fill();
+  } else if (front && rocket) {
+    // white hull, a red nose cone and fins, a stripe in her colour, a porthole and her number
+    ctx.fillStyle = vgHull(ctx, C('#f4f4f8'), C);
+    ctx.beginPath();
+    ctx.moveTo(-38, 5);
+    ctx.lineTo(18, 3);
+    ctx.quadraticCurveTo(40, 6, 50, 16);
+    ctx.quadraticCurveTo(40, 26, 18, 29);
+    ctx.lineTo(-38, 27);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = C('#e23a3a');
+    ctx.beginPath();
+    ctx.moveTo(30, 5.5);
+    ctx.quadraticCurveTo(42, 8, 50, 16);
+    ctx.quadraticCurveTo(42, 24, 30, 26.5);
+    ctx.quadraticCurveTo(33, 16, 30, 5.5);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(-24, 27);
+    ctx.lineTo(-40, 40);
+    ctx.lineTo(-40, 25);
+    ctx.moveTo(-24, 5);
+    ctx.lineTo(-42, -6);
+    ctx.lineTo(-40, 7);
+    ctx.fill();
+    ctx.fillStyle = C(look.accent);
+    ctx.fillRect(-36, 14, 64, 4);
+    ctx.fillStyle = C('#5a6070');
+    ctx.beginPath();
+    ctx.arc(-16, 10, 4.4, 0, TAU);
+    ctx.fill();
+    ctx.fillStyle = shade > 0.25 ? '#ffe8a0' : C('#a8d8f0');
+    ctx.beginPath();
+    ctx.arc(-16, 10, 3, 0, TAU);
+    ctx.fill();
+    ctx.fillStyle = C('#1e2230');
+    ctx.fillRect(-4, 7, 2, 5);
+    ctx.fillRect(1, 7, 2, 5);
+    ctx.fillRect(1, 7, 4, 2);
+    ctx.fillRect(3, 7, 2, 5);
+    ctx.fillStyle = 'rgba(190,230,255,0.16)';
+    ctx.beginPath();
+    ctx.arc(domeX, domeY, domeR, 0, Math.PI);
+    ctx.fill();
+    ctx.strokeStyle = C('#b8bcc8');
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.arc(domeX, domeY, domeR, 0, Math.PI);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(domeX, domeY, domeR - 5, Math.PI * 0.55, Math.PI * 0.8);
+    ctx.stroke();
+    ctx.fillStyle = C('#8a8e9a');
+    ctx.fillRect(domeX - domeR - 2, domeY - 3, domeR * 2 + 4, 3.4);
+  } else if (!front) {
     // propeller turning behind
     ctx.fillStyle = C('#5a5e66');
     ctx.fillRect(-44, 13, 10, 5);
@@ -820,6 +906,111 @@ function drawSub(ctx, a, opts, look, front) {
     // a ring of bolts where the dome meets the hull
     ctx.fillStyle = C('#8a6a18');
     ctx.fillRect(domeX - domeR - 2, domeY - 3, domeR * 2 + 4, 3.4);
+  }
+  ctx.restore();
+}
+
+/**
+ * The baby long-neck. Back layer: the far legs, tail, body, neck and head, and a blanket in her
+ * colours. Front layer: the near legs, over her dangling feet. The legs stride with `a.wheel`, tuck
+ * up in the air, and the neck swings down to the ground in front when she tucks.
+ */
+function drawDino(ctx, a, opts, look, front) {
+  const P = a.pose;
+  const shade = opts.shade || 0;
+  const C = (c) => (shade ? mix(c, '#06070c', shade) : c);
+  const pv = P[J.pivY];
+  ctx.save();
+  ctx.translate(a.X, a.Y - pv);
+  ctx.rotate(-P[J.rot]);
+  ctx.translate(0, pv);
+  ctx.scale(1, -1);
+  const skin = C('#78b858');
+  const dark = C('#4e8a3a');
+  const belly = C('#c8e0a0');
+  const tk = easeOut(a.tuck || 0);
+  const airborne = a.cat === 'air' || a.cat === 'flip' || a.cat === 'glide';
+  const still = a.cat === 'stand' || a.cat === 'down';
+  const leg = (x, ph, col) => {
+    // a stumpy elephant leg: up and forward on the swing, planted on the stance
+    const s = still ? 0 : Math.sin(a.wheel * 0.9 + ph);
+    const lift = airborne ? 7 : Math.max(0, -Math.cos(a.wheel * 0.9 + ph)) * 4;
+    const fx = x + (airborne ? 4 : s * 7);
+    ctx.strokeStyle = col;
+    ctx.lineWidth = 8;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(x, 18);
+    ctx.lineTo(fx, 4 + lift);
+    ctx.stroke();
+    ctx.lineCap = 'butt';
+    ctx.fillStyle = col;
+    ctx.fillRect(fx - 5, lift, 10, 5);
+  };
+  if (!front) {
+    leg(-15, Math.PI, dark);
+    leg(15, 0, dark);
+    // tail, swishing
+    const sw = Math.sin(a.t * 3) * 4;
+    ctx.fillStyle = skin;
+    ctx.beginPath();
+    ctx.moveTo(-24, 30);
+    ctx.quadraticCurveTo(-50, 24 + sw, -66, 12 + sw);
+    ctx.quadraticCurveTo(-48, 14 + sw * 0.5, -24, 16);
+    ctx.fill();
+    // neck and head: up and proud, or down low in front when she tucks
+    const hx = lerp(44, 60, tk);
+    const hy = lerp(66, 22, tk) + (still ? Math.sin(a.t * 2) * 2 : Math.sin(a.wheel * 1.8) * 1.2);
+    ctx.strokeStyle = skin;
+    ctx.lineWidth = 11;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(18, 26);
+    ctx.quadraticCurveTo(lerp(38, 46, tk), lerp(36, 28, tk), hx, hy);
+    ctx.stroke();
+    ctx.lineCap = 'butt';
+    ctx.fillStyle = skin;
+    ctx.beginPath();
+    ctx.ellipse(hx + 5, hy + 1, 10, 7, -0.15, 0, TAU);
+    ctx.fill();
+    ctx.fillStyle = C('#1a1a1a');
+    ctx.beginPath();
+    ctx.arc(hx + 7, hy + 3.5, 1.7, 0, TAU);
+    ctx.fill();
+    ctx.strokeStyle = C('#2a4a20');
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.arc(hx + 9, hy - 1, 3.5, Math.PI * 1.1, Math.PI * 1.7, true);
+    ctx.stroke();
+    // body
+    ctx.fillStyle = skin;
+    ctx.beginPath();
+    ctx.ellipse(0, 24, 29, 13, 0, 0, TAU);
+    ctx.fill();
+    ctx.fillStyle = belly;
+    ctx.beginPath();
+    ctx.ellipse(2, 16, 22, 5, 0, 0, TAU);
+    ctx.fill();
+    // spots along the back, and a blanket in her colours where she sits
+    ctx.fillStyle = dark;
+    for (const [sx, sy] of [[-18, 30], [-10, 33], [12, 33], [20, 29]]) {
+      ctx.beginPath();
+      ctx.arc(sx, sy, 2.6, 0, TAU);
+      ctx.fill();
+    }
+    ctx.fillStyle = C(look.accent);
+    ctx.beginPath();
+    ctx.moveTo(-14, 37);
+    ctx.quadraticCurveTo(-4, 39, 6, 37);
+    ctx.lineTo(8, 24);
+    ctx.lineTo(-16, 24);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = C(look.accent2 || '#ffffff');
+    ctx.fillRect(-16, 24, 24, 2.4);
+  } else {
+    leg(-11, 0, skin);
+    leg(19, Math.PI, skin);
   }
   ctx.restore();
 }
@@ -1105,6 +1296,30 @@ function drawUmbrella(ctx, a, opts, ch) {
     ctx.fill();
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(bx - 13 * k, by - 2 * k, 26 * k, 4 * k);
+    return;
+  }
+  if (a.ride === 'rocket') {
+    // a little striped parachute pops out of the tail and lowers the rocket out of a gap
+    const k = easeOut(a.umbrella);
+    const cx = a.X - 10;
+    const cy = a.Y - 70 - 46 * k;
+    const r = 34 * k;
+    ctx.strokeStyle = opts.ink;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (const f of [-1, -0.4, 0.4, 1]) {
+      ctx.moveTo(cx + f * r, cy);
+      ctx.lineTo(a.X - 30 + f * 6, a.Y - 18);
+    }
+    ctx.stroke();
+    for (let q = 0; q < 6; q++) {
+      ctx.fillStyle = q % 2 ? '#ffffff' : '#e23a3a';
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, r, Math.PI + (q * Math.PI) / 6, Math.PI + ((q + 1) * Math.PI) / 6);
+      ctx.closePath();
+      ctx.fill();
+    }
     return;
   }
   {

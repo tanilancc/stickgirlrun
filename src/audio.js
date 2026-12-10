@@ -986,6 +986,22 @@ export class AudioEngine {
         this.tone({ type: 'sine', f, f2: f * (Math.random() < 0.5 ? 1.6 : 0.6), a: 0.6, d: 2.4, g: 0.02, dest: this.ambBus, pan: Math.random() - 0.5 });
       });
       if (id === 'deepstation') this.every(3.5, 3.6, () => this.tone({ type: 'sine', f: 1320, a: 0.005, d: 1.4, g: 0.008, dest: this.ambBus, pan: 0.3 }));
+    } else if (['launchpad', 'cloudtops', 'spacestation', 'asteroids', 'moonplain', 'moonbase'].includes(id)) {
+      // the rocket's low rumble under everything, then per place the pad, the wind, or the hush of space
+      const space = id !== 'launchpad' && id !== 'cloudtops';
+      this.loopNoise('lowpass', space ? 110 : 200, 0.8, space ? 0.04 : 0.06, { rate: 0.1, depth: 0.02, target: 'gain' });
+      if (id === 'launchpad') {
+        this.loopNoise('highpass', 3000, 0.7, 0.012, { rate: 0.3, depth: 0.008, target: 'gain' });
+        this.every(5, 9, () => this.tone({ type: 'square', f: 880, a: 0.005, d: 0.12, g: 0.004, dest: this.ambBus, pan: -0.4 }));
+      }
+      if (id === 'cloudtops') this.loopNoise('bandpass', 700, 0.8, 0.03, { rate: 0.15, depth: 0.02, target: 'gain' });
+      if (id === 'spacestation') this.every(2.5, 4, () => this.tone({ type: 'sine', f: 1760, f2: 1660, a: 0.01, d: 0.3, g: 0.004, dest: this.ambBus, pan: 0.4 }));
+      if (id === 'asteroids') this.every(2, 5, () => this.noiseHit({ type: 'lowpass', f: 300, q: 1.5, a: 0.01, d: 0.4, g: 0.012, dest: this.ambBus, pan: Math.random() * 1.6 - 0.8 }));
+      if (id === 'moonplain') this.every(4, 8, () => {
+        const f = 660 + Math.random() * 440;
+        this.tone({ type: 'sine', f, a: 0.3, d: 2, g: 0.004, dest: this.ambBus, pan: Math.random() - 0.5 });
+      });
+      if (id === 'moonbase') this.every(1.2, 1.25, () => this.tone({ type: 'triangle', f: 990, a: 0.004, d: 0.2, g: 0.004, dest: this.ambBus, pan: 0.3 }));
     } else if (id === 'kites') {
       // a sea wind, kites humming and rattling on their strings, people laughing
       this.loopNoise('lowpass', 600, 0.6, 0.06, { rate: 0.12, depth: 0.04, target: 'gain' });

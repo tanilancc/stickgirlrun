@@ -13,8 +13,9 @@ import * as fairground from './backgrounds-fairground.js';
 import * as wheels from './backgrounds-wheels.js';
 import * as ocean from './backgrounds-ocean.js';
 import * as moon from './backgrounds-moon.js';
+import * as dino from './backgrounds-dino.js';
 
-const CHAPTERS = [med, train, city, polar, castle, outback, islands, fairground, wheels, ocean, moon];
+const CHAPTERS = [med, train, city, polar, castle, outback, islands, fairground, wheels, ocean, moon, dino];
 
 export const MORE_THEMES = Object.assign({}, ...CHAPTERS.map((c) => c.THEMES));
 export const moreDyn = (...a) => CHAPTERS.some((c) => c.dyn(...a));

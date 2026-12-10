@@ -764,6 +764,11 @@ const ENDINGS = [
   {
     title: 'Earthrise over the moon base.',
     text: (who) => `${who('bring', 'brings')} the little rocket down on the landing pad, the door of the big dome slides open, and everyone in their space suits comes out to wave. The pad, the clouds, the station, the rocks, the dusty plain, and now this. One hundred and twenty-nine places, and the whole blue Earth rising over the rim.`,
+    note: 'On the way home the rocket comes down in the wrong valley, a hidden one full of ferns, and something with a very long neck pokes its head out to say hello. Chapter twenty-two is open.',
+  },
+  {
+    title: 'Sunset with the herd.',
+    text: (who) => `${who('ride', 'rides')} the little long-neck up the last hill as the volcano glows orange, and the whole herd is there round a campfire, with a brand new baby just out of its egg. The ferns, the herd, the tar, the river, the nest, and now this. One hundred and thirty-five places, and the sky going pink over all of them.`,
     note: `That is every stage. The long way round still goes on and on, through all ${NUM_WORDS[STAGES.length]} places.`,
   },
 ];

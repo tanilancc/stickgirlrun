@@ -16,11 +16,11 @@ function settle(a, r, speed, n = 60) {
 
 test('every stage that rides names a machine the figure can draw', () => {
   const rides = STAGES.filter((s) => s.ride);
-  assert.equal(rides.length, 18);
+  assert.equal(rides.length, 24);
   for (const s of rides) assert.ok(['bike', 'moto', 'sub', 'rocket', 'dino'].includes(s.ride), s.id);
   assert.deepEqual(
     rides.map((s) => s.ride),
-    ['bike', 'bike', 'bike', 'bike', 'moto', 'moto', 'sub', 'sub', 'sub', 'sub', 'sub', 'sub', 'rocket', 'rocket', 'rocket', 'rocket', 'rocket', 'rocket'],
+    ['bike', 'bike', 'bike', 'bike', 'moto', 'moto', 'sub', 'sub', 'sub', 'sub', 'sub', 'sub', 'rocket', 'rocket', 'rocket', 'rocket', 'rocket', 'rocket', 'dino', 'dino', 'dino', 'dino', 'dino', 'dino'],
   );
 });
 

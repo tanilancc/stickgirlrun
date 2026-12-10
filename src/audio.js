@@ -1002,6 +1002,22 @@ export class AudioEngine {
         this.tone({ type: 'sine', f, a: 0.3, d: 2, g: 0.004, dest: this.ambBus, pan: Math.random() - 0.5 });
       });
       if (id === 'moonbase') this.every(1.2, 1.25, () => this.tone({ type: 'triangle', f: 990, a: 0.004, d: 0.2, g: 0.004, dest: this.ambBus, pan: 0.3 }));
+    } else if (['fernvalley', 'herdplain', 'tarpits', 'rivercrossing', 'eggnest', 'volcanosunset'].includes(id)) {
+      // the valley: warm air, insects, the herd calling from far off, and per place something else
+      this.loopNoise('lowpass', 500, 0.6, 0.04, { rate: 0.1, depth: 0.02, target: 'gain' });
+      this.every(5, 11, () => {
+        const f = 90 + Math.random() * 60;
+        this.tone({ type: 'sawtooth', f, f2: f * 0.7, a: 0.4, d: 1.8, g: 0.006, dest: this.ambBus, pan: Math.random() - 0.5 });
+      });
+      if (id === 'fernvalley') this.every(0.8, 2.5, () => this.bird());
+      if (id === 'herdplain') this.every(0.2, 0.5, () => this.noiseHit({ type: 'highpass', f: 6000, q: 1, d: 0.03, g: 0.004, dest: this.ambBus, pan: Math.random() * 1.6 - 0.8 }));
+      if (id === 'tarpits') this.every(1, 3, () => this.tone({ type: 'sine', f: 120, f2: 260, a: 0.01, d: 0.12, g: 0.012, dest: this.ambBus, pan: Math.random() - 0.5 }));
+      if (id === 'rivercrossing') this.loopNoise('bandpass', 900, 0.7, 0.03, { rate: 0.5, depth: 0.015, target: 'gain' });
+      if (id === 'eggnest') this.every(3, 6, () => this.noiseHit({ type: 'bandpass', f: 2400, q: 6, d: 0.05, g: 0.01, dest: this.ambBus, pan: 0.2 }));
+      if (id === 'volcanosunset') {
+        this.loopNoise('lowpass', 90, 0.9, 0.05, { rate: 0.06, depth: 0.03, target: 'gain' });
+        this.every(1.5, 4, () => this.noiseHit({ type: 'highpass', f: 3000, q: 1, d: 0.4, g: 0.006, dest: this.ambBus, pan: -0.5 }));
+      }
     } else if (id === 'kites') {
       // a sea wind, kites humming and rattling on their strings, people laughing
       this.loopNoise('lowpass', 600, 0.6, 0.06, { rate: 0.12, depth: 0.04, target: 'gain' });

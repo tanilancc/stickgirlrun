@@ -13,8 +13,9 @@ import * as fairground from './art-fairground.js';
 import * as wheels from './art-wheels.js';
 import * as ocean from './art-ocean.js';
 import * as moon from './art-moon.js';
+import * as dino from './art-dino.js';
 
-const CHAPTERS = [med, train, city, polar, castle, outback, islands, fairground, wheels, ocean, moon];
+const CHAPTERS = [med, train, city, polar, castle, outback, islands, fairground, wheels, ocean, moon, dino];
 
 export const MORE_SEG = Object.assign({}, ...CHAPTERS.map((c) => c.SEG));
 export const MORE_OB = Object.assign({}, ...CHAPTERS.map((c) => c.OB));

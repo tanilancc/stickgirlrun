@@ -21,7 +21,8 @@ little yellow submarine dives from the harbour to a station glowing on the sea f
 round is an endless road through all one hundred and twenty-three.
 It plays
 on desktop (keyboard or gamepad) and on phones (touch). One or two players can play, in a gentle **Kids** mode or a
-faster **Teen / Adult** mode.
+faster **Teen / Adult** mode. Kids can crash three times (a hit or a fall into a pit) and the fourth
+crash restarts the stage; Teen / Adult get one crash of grace and the second restarts it.
 
 ![Title screen](docs/screenshots/title.jpg)
 
@@ -629,8 +630,8 @@ ending screens. It is one unbroken road through all one hundred and twenty-three
   hand-lettered signpost. The sky, weather, music and ambience cross-fade as you go.
 - Speed keeps climbing landscape after landscape, then holds at a cap a person can still react
   to: 690 for Teen / Adult and 500 for Kids.
-- An endless run needs an end: Kids get 5 hearts (7 in duo), with one heart pickup per landscape
-  on top of a tall obstacle; Teen / Adult is one hit, as everywhere else.
+- An endless run ends the same way as a stage: the fourth crash for Kids, the second for
+  Teen / Adult.
 - Your score is the distance in metres. Your best is saved per difficulty and planted as a
   **BEST** flag on the road, so you can see yourself beat it.
 - The road is generated a few seconds ahead of the runners and forgotten behind them, so memory

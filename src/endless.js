@@ -120,8 +120,9 @@ export class EndlessTrack {
     placePattern(b, this.rng, stage, this.diff, speed, tier, this.recent, heartOk);
     if (L.pickups.length > hearts) {
       this.heartLegs.add(leg);
-      // one-hit modes have no heart to win back; the slot is still used so the road is unchanged
-      if (this.diff.hearts <= 1) L.pickups.length = hearts;
+      // the crash allowance is fixed, so there is no heart to win back; the slot is still used so
+      // the road is unchanged
+      L.pickups.length = hearts;
     }
   }
 

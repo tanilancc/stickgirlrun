@@ -7,8 +7,8 @@ frustrating game over. This one should feel hand-made, never cheat the player, a
 or a laptop with nothing to install.
 
 ## Target users
-- **Kids** of around 5 to 12, in a gentle mode (slower, wider gaps, no game over).
-- **Teens and adults** in a faster, one-hit mode: the first hit or fall ends the run and the stage starts again, with moving hazards and stars to chase.
+- **Kids** of around 5 to 12, in a gentle mode (slower, wider gaps): three crashes are forgiven and the fourth restarts the stage.
+- **Teens and adults** in a faster mode with one crash of grace: the second hit or fall ends the run and the stage starts again, with moving hazards and stars to chase.
 - **Two players** side by side on one device (duo).
 
 **Under-13 flag:** children are a core audience. The game therefore collects nothing, sends nothing,

@@ -45,8 +45,9 @@ export const DIFFICULTY = Object.freeze({
     rampMul: 0.55,
     lengthMul: 0.82,
     density: 0.62,
-    hearts: Infinity,
-    duoHearts: Infinity,
+    // three crashes are forgiven; the fourth (a hit or a fall) ends the run and the stage restarts
+    hearts: 4,
+    duoHearts: 4,
     variableJump: false,
     coyote: 0.16,
     hazardInset: 7,
@@ -61,9 +62,9 @@ export const DIFFICULTY = Object.freeze({
     rampMul: 1,
     lengthMul: 1,
     density: 1,
-    // one hit or one fall ends the run; "Try again" restarts the stage from the beginning
-    hearts: 1,
-    duoHearts: 1,
+    // one crash is forgiven; the second (a hit or a fall) ends the run and the stage restarts
+    hearts: 2,
+    duoHearts: 2,
     variableJump: true,
     coyote: 0.1,
     hazardInset: 3,

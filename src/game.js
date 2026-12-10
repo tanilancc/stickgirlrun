@@ -49,10 +49,8 @@ export class World {
     this.falls = 0;
     this.combo = 0;
     this.comboT = 0;
-    // An endless run needs an end, so even kids get a (generous) number of hearts there;
-    // Teen / Adult is one-hit everywhere, the endless road included.
-    const endlessHearts = this.diff.id === 'kids' ? (mode === 'duo' ? 7 : 5) : this.diff.hearts;
-    this.maxHearts = invincible ? Infinity : endless ? endlessHearts : mode === 'duo' ? this.diff.duoHearts : this.diff.hearts;
+    // The same crash allowance everywhere, the endless road included: Kids 4 hearts, Teen / Adult 2.
+    this.maxHearts = invincible ? Infinity : mode === 'duo' ? this.diff.duoHearts : this.diff.hearts;
     this.hearts = this.maxHearts;
     this.listeners = [];
     this._ev = [];
@@ -247,7 +245,8 @@ export class World {
     const [a, b] = this.diff.starCoins;
     let s = 1;
     if (frac >= a) s = 2;
-    if (frac >= b && (this.hearts === Infinity || this.hits === 0)) s = 3;
+    // kids earn the third star on coins alone; Teen / Adult also need a run without a crash
+    if (frac >= b && (this.diff.id === 'kids' || this.hits === 0)) s = 3;
     return s;
   }
 

@@ -72,7 +72,7 @@ button presses with the player's own physics and picks a safe one.
 - `runner.test.js`: jump heights, slide clearance, landing on and bumping into obstacles.
 - `ride.test.js`: the stages that ride name a machine the figure can draw (bicycle, motorbike or submarine), a tucked rider on any machine stays under an overhead's clearance, riding plants no footsteps, every pose stays finite, and nobody is parked out of a submarine at the finish.
 - `cast.test.js`: the roster, save migration (including stages inserted mid-game), and `?unlock=all`.
-- `rules.test.js`: Teen / Adult ends the run on the first hit or fall (solo, duo and endless), Kids never does, and one-hit levels have no heart pickups.
+- `rules.test.js`: Kids get through three crashes and the fourth ends the run, Teen / Adult get one and the second ends it (hits and pit falls alike, solo, duo and endless), the third star rules, and no level has heart pickups.
 - `csp.test.js`: every page has a CSP, the game uses no inline scripts or styles, and the static pages' (privacy, terms, 404) style hashes match; the game loads nothing from other sites and every self-hosted font file exists; no page disables pinch-zoom; the social preview image exists and is deployed; the sitemap lists only real, deployed pages; no shipped page uses the old github.io address.
 
 Art is checked by eye: headless Chromium renders a gallery of every prop and each stage in play.

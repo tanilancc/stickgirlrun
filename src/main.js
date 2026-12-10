@@ -595,7 +595,7 @@ function showResults() {
   const [a, b] = w.diff.starCoins;
   $('res-note').textContent =
     s.stars < 3
-      ? `Stars: ${Math.round(a * 100)}% of the coins for two, ${Math.round(b * 100)}%${w.maxHearts === Infinity ? '' : ' without losing a heart'} for three.`
+      ? `Stars: ${Math.round(a * 100)}% of the coins for two, ${Math.round(b * 100)}%${w.diff.id === 'kids' ? '' : ' without losing a heart'} for three.`
       : '';
   const btns = $('res-buttons');
   btns.innerHTML = '<button type="button" class="btn primary" data-act="next">Next stage</button><button type="button" class="btn" data-act="again">Run it again</button><button type="button" class="btn" data-act="map">Stage map</button>';

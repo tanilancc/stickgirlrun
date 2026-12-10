@@ -208,9 +208,11 @@ function poseDown(o) {
 export const RIGS = {
   bike: { R: 13, rear: [-21, 13], front: [22, 13], bb: [0, 14], crank: 7, saddle: [-7, 41], bars: [18, 41], hip: [-6, 44], lean: 0.5, tuckHip: [-15, 32] },
   moto: { R: 14, rear: [-24, 14], front: [26, 14], bb: [1, 15], crank: 0, saddle: [-10, 37], bars: [18, 40], hip: [-10, 40], lean: 0.32, tuckHip: [-16, 32] },
+  // a little yellow submarine: she sits under a glass dome, legs hidden in the hull
+  sub: { R: 9, bb: [4, 6], crank: 0, bars: [14, 30], hip: [-2, 16], lean: 0.06, tuckHip: [-12, 5], tuckLean: 0.85, tuckHead: 1.0, cabin: true },
 };
 
-const rigOf = (ride) => (ride === 'bike' ? RIGS.bike : RIGS.moto);
+const rigOf = (ride) => RIGS[ride] || RIGS.moto;
 
 function pedals(rig, crank) {
   if (!rig.crank) return [[rig.bb[0] + 2, rig.bb[1] + 1], [rig.bb[0] - 2, rig.bb[1] + 1]];
@@ -253,7 +255,7 @@ function poseRideTuck(o, rig, crank, t) {
   const [pn, pf] = pedals(rig, rig.crank ? crank : 0);
   leg(o, pn[0], pn[1], J.kneeN, J.footN, J.toeN, true);
   leg(o, pf[0], pf[1], J.kneeF, J.footF, J.toeF, true);
-  torsoHead(o, 1.47, 1.78);
+  torsoHead(o, rig.tuckLean ?? 1.47, rig.tuckHead ?? 1.78);
   armTo(o, rig.bars[0], rig.bars[1] - 1, J.elbowN, J.handN);
   armTo(o, rig.bars[0] - 2, rig.bars[1] - 1, J.elbowF, J.handF);
   o[J.pivY] = 14;
@@ -390,7 +392,9 @@ export function updateAnim(a, r, X, Y, speed, dt, onStep) {
       a.wheel -= (dt * speed) / rig.R;
       if (r.onGround && !r.sliding) a.crank -= (dt * speed) / (rig.R * 2.6);
     }
-    a.park = clamp(a.park + (cat === 'stand' || cat === 'down' ? dt * 5 : -dt * 5), 0, 1);
+    // a bike or motorbike is parked at the finish; nobody gets out of a submarine
+    a.park = rig.cabin ? 0 : clamp(a.park + (cat === 'stand' || cat === 'down' ? dt * 5 : -dt * 5), 0, 1);
+    a.tuck = clamp((a.tuck || 0) + (cat === 'slide' ? dt * 8 : -dt * 5), 0, 1);
   }
   for (let side = 0; side < 2; side++) {
     const q = fract(a.phase + side * 0.5);
@@ -424,14 +428,25 @@ export function updateAnim(a, r, X, Y, speed, dt, onStep) {
       else poseSlide(o, a.t);
       break;
     case 'glide':
-      if (rig) poseRideGlide(o, rig, a.t);
+      if (rig && rig.cabin) poseRide(o, rig, 0, a.t, 0);
+      else if (rig) poseRideGlide(o, rig, a.t);
       else poseGlide(o, a.t);
       break;
     case 'stand':
-      poseStand(o, a.t, a.cheer, a.land);
+      if (rig && rig.cabin) {
+        // still in her seat at the finish, waving both arms under the dome
+        poseRide(o, rig, 0, a.t, 0);
+        if (a.cheer) {
+          arm(o, 2.75 + Math.sin(a.t * 9) * 0.2, 0.3, J.elbowN, J.handN);
+          arm(o, 2.55 + Math.sin(a.t * 9 + 1) * 0.2, 0.3, J.elbowF, J.handF);
+        }
+      } else poseStand(o, a.t, a.cheer, a.land);
       break;
     default:
-      poseDown(o);
+      if (rig && rig.cabin) {
+        poseRide(o, rig, 0, a.t, 0);
+        o[J.rot] = -0.3;
+      } else poseDown(o);
   }
   if (cat !== a.cat) {
     if (a.cat) {
@@ -673,6 +688,10 @@ export function drawFigure(ctx, a, opts) {
 function drawRide(ctx, a, opts, look, front = false) {
   if (!a.ride || a.X === undefined) return;
   if (front && a.ride === 'bike') return;
+  if (a.ride === 'sub') {
+    drawSub(ctx, a, opts, look, front);
+    return;
+  }
   const rig = rigOf(a.ride);
   const P = a.pose;
   const shade = opts.shade || 0;
@@ -696,6 +715,120 @@ function drawRide(ctx, a, opts, look, front = false) {
   else if (front) drawSidecar(ctx, a, ink, C(look.accent2), C, shade);
   else drawMoto(ctx, a, rig, ink, C(look.accent), shade);
   ctx.restore();
+}
+
+/**
+ * The submarine. Back layer: the propeller and the inside of the dome. Front layer (over the
+ * rider): the hull that hides her legs, portholes, the lamp, and the glass dome, which settles
+ * down low like a hatch when she tucks.
+ */
+function drawSub(ctx, a, opts, look, front) {
+  const P = a.pose;
+  const shade = opts.shade || 0;
+  const C = (c) => (shade ? mix(c, '#06070c', shade) : c);
+  const pv = P[J.pivY];
+  ctx.save();
+  ctx.translate(a.X, a.Y - pv);
+  ctx.rotate(-P[J.rot]);
+  ctx.translate(0, pv);
+  ctx.scale(1, -1);
+  const tk = easeOut(a.tuck || 0);
+  const domeR = lerp(33, 22, tk);
+  const domeY = lerp(30, 20, tk);
+  const domeX = lerp(2, 12, tk); // she leans to the console when she ducks, and the low hatch with her
+  if (!front) {
+    // propeller turning behind
+    ctx.fillStyle = C('#5a5e66');
+    ctx.fillRect(-44, 13, 10, 5);
+    const pa = a.wheel * 2.2;
+    ctx.fillStyle = C('#c8a030');
+    for (const k of [0, Math.PI]) {
+      const h = Math.sin(pa + k) * 10;
+      ctx.beginPath();
+      ctx.ellipse(-46, 15.5 + h / 2, 2.4, Math.abs(h / 2) + 1, 0, 0, TAU);
+      ctx.fill();
+    }
+    // the inside of the dome, a little darker than the water
+    ctx.fillStyle = alpha('#0a2a3a', 0.25);
+    ctx.beginPath();
+    ctx.arc(domeX, domeY, domeR, 0, Math.PI);
+    ctx.fill();
+  } else {
+    const hull = C('#f2c330');
+    // hull
+    ctx.fillStyle = vgHull(ctx, hull, C);
+    ctx.beginPath();
+    ctx.ellipse(0, 16, 37, 15, 0, 0, TAU);
+    ctx.fill();
+    // tail fins and a stripe in the runner's colour
+    ctx.beginPath();
+    ctx.moveTo(-30, 22);
+    ctx.lineTo(-42, 32);
+    ctx.lineTo(-36, 16);
+    ctx.moveTo(-30, 10);
+    ctx.lineTo(-42, 0);
+    ctx.lineTo(-36, 14);
+    ctx.fill();
+    ctx.fillStyle = C(look.accent);
+    ctx.beginPath();
+    ctx.ellipse(0, 16, 37, 3, 0, 0, TAU);
+    ctx.fill();
+    // portholes
+    for (const px of [-18, -6]) {
+      ctx.fillStyle = C('#8a6a18');
+      ctx.beginPath();
+      ctx.arc(px, 9, 4, 0, TAU);
+      ctx.fill();
+      ctx.fillStyle = shade > 0.25 ? '#ffe8a0' : C('#a8d8f0');
+      ctx.beginPath();
+      ctx.arc(px, 9, 2.6, 0, TAU);
+      ctx.fill();
+    }
+    // the lamp on the nose, and its beam in the dark
+    ctx.fillStyle = '#fff4c8';
+    ctx.beginPath();
+    ctx.arc(35, 17, 3.4, 0, TAU);
+    ctx.fill();
+    if (shade > 0.15) {
+      const g = ctx.createLinearGradient(36, 17, 150, 10);
+      g.addColorStop(0, `rgba(255,240,200,${0.18 + shade * 0.4})`);
+      g.addColorStop(1, 'rgba(255,240,200,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.moveTo(36, 19);
+      ctx.lineTo(150, 40);
+      ctx.lineTo(150, -8);
+      ctx.lineTo(36, 15);
+      ctx.closePath();
+      ctx.fill();
+    }
+    // the glass dome
+    ctx.fillStyle = 'rgba(190,230,255,0.16)';
+    ctx.beginPath();
+    ctx.arc(domeX, domeY, domeR, 0, Math.PI);
+    ctx.fill();
+    ctx.strokeStyle = C('#c8a030');
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.arc(domeX, domeY, domeR, 0, Math.PI);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(domeX, domeY, domeR - 5, Math.PI * 0.55, Math.PI * 0.8);
+    ctx.stroke();
+    // a ring of bolts where the dome meets the hull
+    ctx.fillStyle = C('#8a6a18');
+    ctx.fillRect(domeX - domeR - 2, domeY - 3, domeR * 2 + 4, 3.4);
+  }
+  ctx.restore();
+}
+
+function vgHull(ctx, hull, C) {
+  const g = ctx.createLinearGradient(0, 31, 0, 1);
+  g.addColorStop(0, mix(hull, '#ffffff', 0.25));
+  g.addColorStop(1, C(mix(hull, '#7a5a10', 0.55)));
+  return g;
 }
 
 function wheel(ctx, x, y, R, ang, ink, spokes, tyre) {
@@ -955,6 +1088,25 @@ function drawMoto(ctx, a, rig, ink, body, shade) {
 function drawUmbrella(ctx, a, opts, ch) {
   const W = a.W;
   if (a.umbrella <= 0.02) return;
+  if (a.ride === 'sub') {
+    // under the sea an orange buoy on a line floats the submarine up instead
+    const k = easeOut(a.umbrella);
+    const bx = a.X - 4;
+    const by = a.Y - 60 - 50 * k;
+    ctx.strokeStyle = opts.ink;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(a.X - 4, a.Y - 30);
+    ctx.lineTo(bx, by + 10 * k);
+    ctx.stroke();
+    ctx.fillStyle = '#ff7a2a';
+    ctx.beginPath();
+    ctx.ellipse(bx, by, 13 * k, 11 * k, 0, 0, TAU);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(bx - 13 * k, by - 2 * k, 26 * k, 4 * k);
+    return;
+  }
   {
     const k = easeOut(a.umbrella);
     const gx = W[J.handN];

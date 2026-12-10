@@ -189,7 +189,7 @@ export class Weather {
     this.birdT = 3 + Math.random() * 4;
     this.tumble = null;
     this.tumbleT = 6;
-    const counts = { pollen: 30, leaves: 24, sand: 70, dusk: 14, rain: 260, snow: 190, drizzle: 150, butterflies: 9, lanterns: 26, petals: 34, ash: 110, mist: 9, glowworms: 60, fireflies: 34, thistledown: 38 };
+    const counts = { pollen: 30, leaves: 24, sand: 70, dusk: 14, rain: 260, snow: 190, drizzle: 150, butterflies: 9, lanterns: 26, petals: 34, ash: 110, mist: 9, glowworms: 60, fireflies: 34, thistledown: 38, bubbles: 46, marinesnow: 120 };
     const n = counts[this.kind] || 0;
     for (let i = 0; i < n; i++) this.items.push(this.spawn(true));
   }
@@ -274,6 +274,14 @@ export class Weather {
       } else if (k === 'lanterns') {
         o.y -= o.v * (0.5 + o.z) * dt;
         o.x += Math.sin(t * 0.3 + o.ph) * 5 * dt;
+      } else if (k === 'bubbles') {
+        // underwater: bubbles wobbling up toward the light
+        o.y -= (30 + 60 * o.z) * dt;
+        o.x += Math.sin(t * 2.2 + o.ph) * 16 * dt;
+      } else if (k === 'marinesnow') {
+        // the deep: specks drifting slowly down through the dark
+        o.y += (8 + 14 * o.z) * dt;
+        o.x += Math.sin(t * 0.4 + o.ph) * 5 * dt;
       } else if (k === 'snow') {
         const gust = 60 + Math.sin(t * 0.35) * 50 + Math.sin(t * 1.3 + o.ph) * 20;
         o.y += (36 + 60 * o.z) * dt;
@@ -289,6 +297,10 @@ export class Weather {
       if (o.x > view.w + wrap) o.x -= view.w + wrap * 2;
       if (o.y < view.top - 40) {
         if (k === 'lanterns') Object.assign(o, this.spawn(false, view));
+        else if (k === 'bubbles') {
+          o.y = view.bottom + 10;
+          o.x = Math.random() * view.w;
+        }
         else if (k === 'ash' && o.ember) o.y = view.bottom + 10;
         else o.y = view.bottom;
       }
@@ -443,6 +455,22 @@ export class Weather {
           ctx.fillStyle = alpha('#c8c0bc', 0.25 + o.z * 0.35);
           ctx.fillRect(o.x, o.y, 1 + o.z * 1.8, 1 + o.z * 1.2);
         }
+      }
+    } else if (k === 'bubbles') {
+      ctx.lineWidth = 1;
+      for (const o of this.items) {
+        const r = 1.4 + o.z * 3.4;
+        ctx.strokeStyle = alpha('#e8f8ff', 0.25 + o.z * 0.4);
+        ctx.beginPath();
+        ctx.arc(o.x, o.y, r, 0, TAU);
+        ctx.stroke();
+        ctx.fillStyle = alpha('#ffffff', 0.35 + o.z * 0.3);
+        ctx.fillRect(o.x - r * 0.45, o.y - r * 0.55, r * 0.4, r * 0.4);
+      }
+    } else if (k === 'marinesnow') {
+      for (const o of this.items) {
+        ctx.fillStyle = alpha('#d8e8f0', 0.15 + o.z * 0.35);
+        ctx.fillRect(o.x, o.y, 0.8 + o.z * 1.4, 0.8 + o.z * 1.4);
       }
     } else if (k === 'glowworms' || k === 'fireflies') {
       ctx.save();

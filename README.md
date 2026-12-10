@@ -16,8 +16,9 @@ base camp under the midnight sun. Chapter fifteen climbs to a castle on a green 
 crosses the red outback to a camp under the biggest sky, chapter seventeen hops from island to
 island to the last lighthouse, chapter eighteen ends with fireworks over the pier at the
 biggest fun fair of the year, and in chapter nineteen the runners ride: a bicycle through the
-country, then a motorbike with a sidecar (and a dog in it) to the drive-in. The long way round is an
-endless road through all one hundred and seventeen.
+country, then a motorbike with a sidecar (and a dog in it) to the drive-in. In chapter twenty a
+little yellow submarine dives from the harbour to a station glowing on the sea floor. The long way
+round is an endless road through all one hundred and twenty-three.
 It plays
 on desktop (keyboard or gamepad) and on phones (touch). One or two players can play, in a gentle **Kids** mode or a
 faster **Teen / Adult** mode.
@@ -44,7 +45,7 @@ Then open <http://localhost:8080>. Any static server works too (`python3 -m http
 You need Node.js 22 or newer for `npm start` and `npm test`; there is nothing to `npm install`
 and no `.env` to configure.
 
-**Test:** `npm test` runs every suite, including the autopilot through all 117 stages on both
+**Test:** `npm test` runs every suite, including the autopilot through all 123 stages on both
 difficulties (about a minute).
 
 **Try any stage without playing through:** add `?unlock=all` to the address, for example
@@ -555,6 +556,43 @@ In the front row there is room for one motorbike, one sidecar and one dog:
 
 ![The front row at the drive-in](docs/screenshots/the-front-row-at-the-drive-in.jpg)
 
+## Chapter twenty: Ocean Deep
+
+The film at the drive-in was about the sea, and in the morning there is a little yellow submarine
+in the harbour with the runner's name painted on the side. Six stages take it down, from the
+harbour wall in the morning to a station on the sea floor where the sun never reaches.
+
+| # | Stage | Time of day | What gets in your way |
+|---|-------|-------------|-----------------------|
+| 118 | The Harbour Dive | morning | lobster pots, sea urchins, a moored boat's keel, harbour blocks, a loose buoy |
+| 119 | The Kelp Forest | noon | boulders, moon jellies, a raft of kelp, a kelp rock, a rolling urchin |
+| 120 | The Coral Reef | afternoon | brain coral, fire coral, a coral arch, a table coral, a pufferfish |
+| 121 | The Shipwreck | sunset light | a sea chest, an anchor, a fallen mast, the bow of the wreck, a cannonball |
+| 122 | Whale Song | evening | giant clams, anemones, a rock ledge, basalt columns, a sand dollar |
+| 123 | The Deep Station | night | a cable reel, warm vents, an air pipe, a station pod, a glowing comb jelly |
+
+| | |
+|---|---|
+| ![The Harbour Dive](docs/screenshots/the-harbour-dive.jpg) | ![The Kelp Forest](docs/screenshots/the-kelp-forest.jpg) |
+| ![The Coral Reef](docs/screenshots/the-coral-reef.jpg) | ![The Shipwreck](docs/screenshots/the-shipwreck.jpg) |
+| ![Whale Song](docs/screenshots/whale-song.jpg) | ![The Deep Station](docs/screenshots/the-deep-station.jpg) |
+
+The submarine is ridden like the bicycle, with the same controls. She sits under a glass dome with
+her legs inside the hull; to slide she leans down to the console and the dome settles low like a
+hatch, so she still fits under anything overhead. Over a trench an orange buoy on a line floats her
+up instead of the umbrella. The propeller turns with the speed, bubbles trail behind, and in the
+dark stages the lamp on the nose throws a beam ahead. Nobody climbs out at the finish; she waves
+from her seat:
+
+![The submarine: cruising, ducking under a coral arch, and waving at the station](docs/screenshots/submarine.jpg)
+
+Bubbles drift up in the bright stages and marine snow falls in the deep ones. Boats rock on the
+surface far overhead, kelp sways, a turtle rows over the reef, fish swim in and out of the wreck, a
+humpback and her calf swim over, and at the bottom lantern fish and jellies carry their own light.
+Every window of the station is lit:
+
+![Every window lit on the sea floor](docs/screenshots/every-window-lit-on-the-sea-floor.jpg)
+
 Each stage is hand-tuned data (palette, hazards, weather, music) fed to a seeded generator, so a
 stage is identical every time you play it and can be learned. Finish a stage to unlock the next.
 You earn up to three stars for coins collected and for running clean.
@@ -583,7 +621,7 @@ runner (or pair) first, then random cast members, one or two at a time to match 
 ## Endless: The Long Way Round
 
 Clearing stage 6 opens the endless postcard on the map, and a **Keep running** button on the
-ending screens. It is one unbroken road through all one hundred and seventeen landscapes, in order, over and over:
+ending screens. It is one unbroken road through all one hundred and twenty-three landscapes, in order, over and over:
 
 ![Crossing from the meadow into the pines](docs/screenshots/endless-crossing.jpg)
 
@@ -652,7 +690,7 @@ trails follow the exact path of a full jump, so they double as a hint for when t
 `tests/autopilot.test.js` drives an autopilot through **every stage on both difficulties** and
 requires it to finish with **zero hits and zero falls**. `tests/endless.test.js` does the same for
 more than one full lap of the endless road, and checks that it is deterministic, cycles through
-all one hundred and seventeen landscapes, keeps every gap jumpable and keeps memory flat. `tests/level.test.js`
+all one hundred and twenty-three landscapes, keeps every gap jumpable and keeps memory flat. `tests/level.test.js`
 also checks that every stage only names props that exist. The autopilot does not know the level:
 it simulates candidate button presses with the same physics the player gets. So the generator can
 never ship an impossible sequence. The same autopilot runs the title-screen attract mode.
@@ -687,6 +725,7 @@ src/stages-outback.js       chapter sixteen, the outback
 src/stages-islands.js       chapter seventeen, island hopping
 src/stages-fairground.js    chapter eighteen, fairground
 src/stages-wheels.js        chapter nineteen, two wheels (stages name a machine with `ride`)
+src/stages-ocean.js         chapter twenty, ocean deep (`ride: 'sub'`)
 src/level.js                seeded level generator + spatial queries   (pure, tested)
 src/runner.js               runner physics                              (pure, tested)
 src/bot.js                  simulation-based autopilot                  (tested)
@@ -715,6 +754,7 @@ src/backgrounds-outback.js  chapter sixteen landscapes, a road train, a windpump
 src/backgrounds-islands.js  chapter seventeen landscapes, canoes, fish, parrots, hatchlings, lantern boats
 src/backgrounds-fairground.js chapter eighteen landscapes, the big wheel, gallopers, coaster cars, neon
 src/backgrounds-wheels.js   chapter nineteen landscapes, bunting and crowds, deer, a sailing boat, the drive-in screen
+src/backgrounds-ocean.js    chapter twenty seascapes, boats overhead, kelp, fish, a turtle, whales, jellies, lantern fish
 src/art.js                  ground, obstacles, movers, decor, coins, finish, cabin
 src/art-world.js            chapter two ground, props, movers, decor, pavilion
 src/art-skies.js            chapter three ground, props, movers, decor, observatory
@@ -737,6 +777,7 @@ src/art-outback.js          chapter sixteen ground, props, rollers, the camp
 src/art-islands.js          chapter seventeen ground, props, rollers, the lighthouse
 src/art-fairground.js       chapter eighteen ground, props, rollers, the pier
 src/art-wheels.js           chapter nineteen ground, props, rollers, the drive-in
+src/art-ocean.js            chapter twenty sea floor, props, rollers, the deep station
 src/fx.js                   particles, weather, grade/vignette/grain
 src/renderer.js             camera + frame composition
 src/audio.js                synthesized sound and music

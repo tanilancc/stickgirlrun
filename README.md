@@ -17,8 +17,11 @@ crosses the red outback to a camp under the biggest sky, chapter seventeen hops 
 island to the last lighthouse, chapter eighteen ends with fireworks over the pier at the
 biggest fun fair of the year, and in chapter nineteen the runners ride: a bicycle through the
 country, then a motorbike with a sidecar (and a dog in it) to the drive-in. In chapter twenty a
-little yellow submarine dives from the harbour to a station glowing on the sea floor. The long way
-round is an endless road through all one hundred and twenty-three.
+little yellow submarine dives from the harbour to a station glowing on the sea floor. Chapter
+twenty-one rides a rocket to a moon base, chapter twenty-two rides a baby long-neck dinosaur through
+a hidden valley, chapter twenty-three runs through Candy Land to a cake castle, and in chapter
+twenty-four the runners are shrunk to the size of a toy in a giant bedroom. The long way round is an
+endless road through all one hundred and forty-seven.
 It plays
 on desktop (keyboard or gamepad) and on phones (touch). One or two players can play, in a gentle **Kids** mode or a
 faster **Teen / Adult** mode. Kids can crash three times (a hit or a fall into a pit) and the fourth
@@ -46,7 +49,7 @@ Then open <http://localhost:8080>. Any static server works too (`python3 -m http
 You need Node.js 22 or newer for `npm start` and `npm test`; there is nothing to `npm install`
 and no `.env` to configure.
 
-**Test:** `npm test` runs every suite, including the autopilot through all 123 stages on both
+**Test:** `npm test` runs every suite, including the autopilot through all 147 stages on both
 difficulties (about a minute).
 
 **Try any stage without playing through:** add `?unlock=all` to the address, for example
@@ -594,6 +597,121 @@ Every window of the station is lit:
 
 ![Every window lit on the sea floor](docs/screenshots/every-window-lit-on-the-sea-floor.jpg)
 
+## Chapter twenty-one: To the Moon
+
+On the wall of the deep station there was a poster of the moon, and the next morning a little rocket
+is waiting on a launch pad. Six stages take it from the pad at dawn up above the clouds, past the
+space station and the asteroid belt to the grey Sea of Tranquility and a moon base at night.
+
+| # | Stage | Time of day | What gets in your way |
+|---|-------|-------------|-----------------------|
+| 124 | The Launch Pad | dawn | fuel drums, safety cones, the gantry's swing arm, the crawler, a runaway fuel tank |
+| 125 | Above the Clouds | morning | firm little clouds, ice crystals, a weather balloon, a low contrail, a cloud tower, a hailstone |
+| 126 | The Space Station | orbit | tool chests, antennas, a solar wing, an airlock pod, a lost helmet |
+| 127 | The Asteroid Belt | deep space | space rocks, glowing crystals, a floating rock, a boulder stack, a little asteroid |
+| 128 | The Sea of Tranquility | earthrise | moon rocks, an old lander, a crater lip, a moon boulder, a dust ball |
+| 129 | The Moon Base | night | supply crates, antennas, a walk tube, a parked moon truck, a lost helmet |
+
+| | |
+|---|---|
+| ![The Launch Pad](docs/screenshots/the-launch-pad.jpg) | ![Above the Clouds](docs/screenshots/above-the-clouds.jpg) |
+| ![The Space Station](docs/screenshots/the-space-station.jpg) | ![The Asteroid Belt](docs/screenshots/the-asteroid-belt.jpg) |
+| ![The Sea of Tranquility](docs/screenshots/the-sea-of-tranquility.jpg) | ![The Moon Base](docs/screenshots/the-moon-base.jpg) |
+
+The rocket rides like the submarine: she sits under a glass dome in a white hull with a red nose and
+fins, ducks down to the controls to slide, and a red and white parachute floats her over a gap. The
+flame grows with the speed and a smoke trail drifts behind. Steam rolls off the pad, a jumbo jet and
+a hot air balloon go by over the clouds, astronauts wave on their tethers, rocks tumble under a
+ringed planet with shooting stars overhead, and the whole blue Earth rises over the moon:
+
+![The rocket: cruising, ducking under a floating rock, and landed at the moon base](docs/screenshots/rocket.jpg)
+
+![Earthrise over the moon base](docs/screenshots/earthrise-over-the-moon-base.jpg)
+
+## Chapter twenty-two: Dinosaur Valley
+
+The rocket comes down in the wrong valley, a hidden one nobody has found, and a baby long-neck
+dinosaur pokes its head out of the ferns to make friends. Six stages ride it from the morning mist
+to the volcano at sunset.
+
+| # | Stage | Time of day | What gets in your way |
+|---|-------|-------------|-----------------------|
+| 130 | The Hidden Valley | morning | cycads, thorn bushes, hanging vines, a mossy log, a big pine cone |
+| 131 | The Long-Neck Herd | midday | grass tussocks, a pile of bones, a grown-up's neck dipping down to say hello, a sleeping three-horn, a seed pod |
+| 132 | The Tar Pits | afternoon | tar bubbles, an old thigh bone, a ribcage arch, a tar boulder, a ball of tar |
+| 133 | The River Crossing | late afternoon | river stones, reeds, a fallen trunk, a giant turtle, a river pebble |
+| 134 | The Nest | evening | speckled eggs, a twig pile, a nest branch, a nest mound, a rolling egg |
+| 135 | The Volcano at Sunset | sunset | cinders, a steaming vent, an obsidian overhang, an ash cone, a glowing rock |
+
+| | |
+|---|---|
+| ![The Hidden Valley](docs/screenshots/the-hidden-valley.jpg) | ![The Long-Neck Herd](docs/screenshots/the-long-neck-herd.jpg) |
+| ![The Tar Pits](docs/screenshots/the-tar-pits.jpg) | ![The River Crossing](docs/screenshots/the-river-crossing.jpg) |
+| ![The Nest](docs/screenshots/the-nest.jpg) | ![The Volcano at Sunset](docs/screenshots/the-volcano-at-sunset.jpg) |
+
+She sits on a blanket on the little dinosaur's back. Its legs stride with the speed, its tail swishes,
+and to slide it lowers its head and she lies flat along its neck. Nobody climbs off at the finish.
+Pterosaurs glide overhead, the herd's necks swing as they graze, tar bubbles blurp, turtles sun on
+the rocks, a mum watches over the nests, and at the end the whole herd sits round a campfire with a
+baby just out of its egg:
+
+![The dinosaur: trotting, ducking under a long neck, and at the herd's camp](docs/screenshots/dinosaur.jpg)
+
+![Sunset with the herd](docs/screenshots/sunset-with-the-herd.jpg)
+
+## Chapter twenty-three: Candy Land
+
+Over the hill from the valley the trees are lollipops and the stones are gumdrops. Off the dinosaur
+and on foot again, six stages run from the lollipop wood in the morning to a cake castle at night.
+
+| # | Stage | Time of day | What gets in your way |
+|---|-------|-------------|-----------------------|
+| 136 | The Lollipop Wood | morning | gumdrops, candy canes, licorice ropes, a giant cupcake, a jawbreaker |
+| 137 | The Chocolate River | midday | chocolate bars, chocolate drops, a wafer bridge, a block of fudge, a truffle |
+| 138 | Gingerbread Village | afternoon | iced cookies, a peppermint fence, a shop awning, a gingerbread house, a peppermint |
+| 139 | The Cotton Candy Clouds | late afternoon | marshmallows, rock candy, a candy rainbow, a floss tower, a gumball |
+| 140 | The Gummy Cave | evening | gummy bears, jelly crystals, a gummy worm, a jelly block, a jelly bean |
+| 141 | The Cake Castle | night | macarons, birthday candles, a frosting bridge, a whole cake, a glacé cherry |
+
+| | |
+|---|---|
+| ![The Lollipop Wood](docs/screenshots/the-lollipop-wood.jpg) | ![The Chocolate River](docs/screenshots/the-chocolate-river.jpg) |
+| ![Gingerbread Village](docs/screenshots/gingerbread-village.jpg) | ![The Cotton Candy Clouds](docs/screenshots/the-cotton-candy-clouds.jpg) |
+| ![The Gummy Cave](docs/screenshots/the-gummy-cave.jpg) | ![The Cake Castle](docs/screenshots/the-cake-castle.jpg) |
+
+Lollipops spin on their sticks, chocolate pours down a waterfall, the gingerbread chimneys puff
+sugar smoke, a hard-candy rainbow arches over the floss, jellies glow in the cave, and every tower
+of the cake castle has a candle lit:
+
+![A candle on every tower](docs/screenshots/a-candle-on-every-tower.jpg)
+
+## Chapter twenty-four: Toy Town
+
+One bite of the very last cake and everything goes whoosh: the runners are the size of a toy on a
+bookshelf in a big sunny bedroom. Six stages find the way down and across the room to a party by
+the night-light.
+
+| # | Stage | Time of day | What gets in your way |
+|---|-------|-------------|-----------------------|
+| 142 | The Bookshelf | morning | toy blocks, pencils, a fallen book, a stack of books, a marble |
+| 143 | The Train Set | midday | a goods wagon, jacks, a track bridge, a wind-up engine, a wooden wheel |
+| 144 | Block City | afternoon | building bricks, drawing pins, a plank across two towers, a tower of blocks, a bouncy ball |
+| 145 | The Dollhouse | late afternoon | a tea set, a hairbrush, a curtain, a doll's bed, a ball of yarn |
+| 146 | Under the Bed | evening | a lost slipper, a comb, a bed slat, a shoebox, a ball of fluff |
+| 147 | The Night-Light Party | night | a toy drum, crayons, a paper chain, the toy box, a glow ball |
+
+| | |
+|---|---|
+| ![The Bookshelf](docs/screenshots/the-bookshelf.jpg) | ![The Train Set](docs/screenshots/the-train-set.jpg) |
+| ![Block City](docs/screenshots/block-city.jpg) | ![The Dollhouse](docs/screenshots/the-dollhouse.jpg) |
+| ![Under the Bed](docs/screenshots/under-the-bed.jpg) | ![The Night-Light Party](docs/screenshots/the-night-light-party.jpg) |
+
+A wind-up train chuffs round the rug, toy cars drive through block city, the dollhouse clock ticks,
+a pair of eyes blinks under the bed (only the cat), and at the end the toys dance by the night-light
+while the teddy bear keeps a seat at the table:
+
+![The toys stay up late](docs/screenshots/the-toys-stay-up-late.jpg)
+
 Each stage is hand-tuned data (palette, hazards, weather, music) fed to a seeded generator, so a
 stage is identical every time you play it and can be learned. Finish a stage to unlock the next.
 You earn up to three stars for coins collected and for running clean.
@@ -622,7 +740,7 @@ runner (or pair) first, then random cast members, one or two at a time to match 
 ## Endless: The Long Way Round
 
 Clearing stage 6 opens the endless postcard on the map, and a **Keep running** button on the
-ending screens. It is one unbroken road through all one hundred and twenty-three landscapes, in order, over and over:
+ending screens. It is one unbroken road through all one hundred and forty-seven landscapes, in order, over and over:
 
 ![Crossing from the meadow into the pines](docs/screenshots/endless-crossing.jpg)
 
@@ -691,7 +809,7 @@ trails follow the exact path of a full jump, so they double as a hint for when t
 `tests/autopilot.test.js` drives an autopilot through **every stage on both difficulties** and
 requires it to finish with **zero hits and zero falls**. `tests/endless.test.js` does the same for
 more than one full lap of the endless road, and checks that it is deterministic, cycles through
-all one hundred and twenty-three landscapes, keeps every gap jumpable and keeps memory flat. `tests/level.test.js`
+all one hundred and forty-seven landscapes, keeps every gap jumpable and keeps memory flat. `tests/level.test.js`
 also checks that every stage only names props that exist. The autopilot does not know the level:
 it simulates candidate button presses with the same physics the player gets. So the generator can
 never ship an impossible sequence. The same autopilot runs the title-screen attract mode.
@@ -727,6 +845,10 @@ src/stages-islands.js       chapter seventeen, island hopping
 src/stages-fairground.js    chapter eighteen, fairground
 src/stages-wheels.js        chapter nineteen, two wheels (stages name a machine with `ride`)
 src/stages-ocean.js         chapter twenty, ocean deep (`ride: 'sub'`)
+src/stages-moon.js          chapter twenty-one, to the moon (`ride: 'rocket'`)
+src/stages-dino.js          chapter twenty-two, dinosaur valley (`ride: 'dino'`)
+src/stages-candy.js         chapter twenty-three, candy land
+src/stages-toys.js          chapter twenty-four, toy town
 src/level.js                seeded level generator + spatial queries   (pure, tested)
 src/runner.js               runner physics                              (pure, tested)
 src/bot.js                  simulation-based autopilot                  (tested)
@@ -756,6 +878,10 @@ src/backgrounds-islands.js  chapter seventeen landscapes, canoes, fish, parrots,
 src/backgrounds-fairground.js chapter eighteen landscapes, the big wheel, gallopers, coaster cars, neon
 src/backgrounds-wheels.js   chapter nineteen landscapes, bunting and crowds, deer, a sailing boat, the drive-in screen
 src/backgrounds-ocean.js    chapter twenty seascapes, boats overhead, kelp, fish, a turtle, whales, jellies, lantern fish
+src/backgrounds-moon.js     chapter twenty-one launch site, clouds, the Earth from orbit, asteroids, the moon and its base
+src/backgrounds-dino.js     chapter twenty-two tree ferns, the herd, tar pits, the river, the nests, the volcano
+src/backgrounds-candy.js    chapter twenty-three lollipops, chocolate, gingerbread houses, floss, jelly, the cake castle
+src/backgrounds-toys.js     chapter twenty-four the giant bedroom: shelves, the train set, blocks, the dollhouse, under the bed
 src/art.js                  ground, obstacles, movers, decor, coins, finish, cabin
 src/art-world.js            chapter two ground, props, movers, decor, pavilion
 src/art-skies.js            chapter three ground, props, movers, decor, observatory
@@ -779,6 +905,10 @@ src/art-islands.js          chapter seventeen ground, props, rollers, the lighth
 src/art-fairground.js       chapter eighteen ground, props, rollers, the pier
 src/art-wheels.js           chapter nineteen ground, props, rollers, the drive-in
 src/art-ocean.js            chapter twenty sea floor, props, rollers, the deep station
+src/art-moon.js             chapter twenty-one ground, props, rollers, the moon base
+src/art-dino.js             chapter twenty-two ground, props, rollers, the herd's camp
+src/art-candy.js            chapter twenty-three ground, props, rollers, the party at the cake castle
+src/art-toys.js             chapter twenty-four ground, props, rollers, the night-light party
 src/fx.js                   particles, weather, grade/vignette/grain
 src/renderer.js             camera + frame composition
 src/audio.js                synthesized sound and music

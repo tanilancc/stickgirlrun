@@ -774,6 +774,11 @@ const ENDINGS = [
   {
     title: 'A candle on every tower.',
     text: (who) => `${who('run', 'runs')} up the last iced hill to the cake castle just as they light the final candle, and there is a table as long as a street and the biggest slice saved for you. The lollipops, the chocolate, the gingerbread, the floss, the jelly, and now this. One hundred and forty-one places, and sprinkles coming down like snow.`,
+    note: 'You take one bite of the very last cake, everything goes whoosh, and when you look round you are the size of a toy on a bookshelf in a big sunny bedroom. Chapter twenty-four is open.',
+  },
+  {
+    title: 'The toys stay up late.',
+    text: (who) => `${who('come', 'comes')} out from under the bed into the glow of the night-light, where the drum is going and the teddy bear has saved a seat at the table. The shelf, the train, the blocks, the dollhouse, the dark under the bed, and now this. One hundred and forty-seven places, and the stickers on the ceiling shining like stars.`,
     note: `That is every stage. The long way round still goes on and on, through all ${NUM_WORDS[STAGES.length]} places.`,
   },
 ];

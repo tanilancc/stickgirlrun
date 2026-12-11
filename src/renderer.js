@@ -35,6 +35,7 @@ const DUST = {
   launchpad: '#d8d4d0', cloudtops: '#ffffff', spacestation: '#a8b0c0', asteroids: '#8a7e78', moonplain: '#c8c8cc', moonbase: '#a8a8b0',
   fernvalley: '#8a7a58', herdplain: '#a08a60', tarpits: '#6a5a40', rivercrossing: '#a8a090', eggnest: '#e0c898', volcanosunset: '#5a4a4a',
   lollipopwood: '#f0d0a0', chocolateriver: '#8a5a34', gingerbread: '#d8a070', cottoncandy: '#ffd0e8', gummycave: '#a85ab8', cakecastle: '#fff0e4',
+  toyshelf: '#dca870', trainset: '#dc6a6a', blockcity: '#78b878', dollhouse: '#cc9068', underbed: '#a8a0b0', nightlight: '#a07e5a',
   pumpkin: '#b8a888', mill: '#a89060', moor: '#8a7a6a', viaduct: '#c8bca8', vineyard: '#d8b080', fair: '#a89a70',
 };
 /** Surfaces that throw up water instead of (or as well as) dust. */

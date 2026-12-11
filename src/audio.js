@@ -1036,6 +1036,21 @@ export class AudioEngine {
         let i = 0;
         this.every(0.7, 0.71, () => this.tone({ type: 'triangle', f: tune[i++ % tune.length], a: 0.03, d: 0.5, g: 0.003, dest: this.ambBus, pan: 0.3 }));
       }
+    } else if (['toyshelf', 'trainset', 'blockcity', 'dollhouse', 'underbed', 'nightlight'].includes(id)) {
+      // the giant bedroom: a quiet room hum, a clock ticking somewhere, and per place the toys
+      const dark = id === 'underbed' || id === 'nightlight';
+      this.loopNoise('lowpass', dark ? 220 : 400, 0.6, dark ? 0.03 : 0.025, { rate: 0.08, depth: 0.01, target: 'gain' });
+      this.every(1, 1.01, () => this.noiseHit({ type: 'highpass', f: 4000, q: 2, d: 0.015, g: 0.005, dest: this.ambBus, pan: -0.5 }));
+      if (id === 'toyshelf') this.every(1.5, 5, () => this.bird());
+      if (id === 'trainset') this.every(0.25, 0.26, () => this.noiseHit({ type: 'bandpass', f: 1400, q: 5, d: 0.03, g: 0.006, dest: this.ambBus, pan: 0.3 }));
+      if (id === 'blockcity') this.every(3, 7, () => this.tone({ type: 'square', f: 660, f2: 550, a: 0.005, d: 0.2, g: 0.004, dest: this.ambBus, pan: Math.random() - 0.5 }));
+      if (id === 'dollhouse') {
+        const tune = [784, 659, 523, 659, 784, 1047];
+        let i = 0;
+        this.every(0.5, 0.51, () => this.tone({ type: 'sine', f: tune[i++ % tune.length], a: 0.005, d: 0.4, g: 0.003, dest: this.ambBus, pan: 0.4 }));
+      }
+      if (id === 'underbed') this.every(6, 12, () => this.tone({ type: 'sine', f: 140, f2: 180, a: 0.3, d: 0.8, g: 0.006, dest: this.ambBus }));
+      if (id === 'nightlight') this.every(0.5, 0.51, () => this.noiseHit({ type: 'lowpass', f: 160, q: 2, a: 0.002, d: 0.12, g: 0.02, dest: this.ambBus, pan: 0.3 }));
     } else if (id === 'kites') {
       // a sea wind, kites humming and rattling on their strings, people laughing
       this.loopNoise('lowpass', 600, 0.6, 0.06, { rate: 0.12, depth: 0.04, target: 'gain' });

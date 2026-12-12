@@ -779,6 +779,11 @@ const ENDINGS = [
   {
     title: 'The toys stay up late.',
     text: (who) => `${who('come', 'comes')} out from under the bed into the glow of the night-light, where the drum is going and the teddy bear has saved a seat at the table. The shelf, the train, the blocks, the dollhouse, the dark under the bed, and now this. One hundred and forty-seven places, and the stickers on the ceiling shining like stars.`,
+    note: 'In the morning you wake up full size again, and out of the window there is a hill with a crooked old house on top and pumpkins all the way down. Chapter twenty-five is open.',
+  },
+  {
+    title: 'Lanterns on the hill.',
+    text: (who) => `${who('reach', 'reaches')} the top of the hill at midnight, where every pumpkin is lit, the soup is hot and a ghost in a bedsheet is waving everyone in to dance. The patch, the lane, the old house, the attic, the lost socks, and now this. One hundred and fifty-three places, and not one of them was really scary.`,
     note: `That is every stage. The long way round still goes on and on, through all ${NUM_WORDS[STAGES.length]} places.`,
   },
 ];

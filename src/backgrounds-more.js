@@ -16,8 +16,9 @@ import * as moon from './backgrounds-moon.js';
 import * as dino from './backgrounds-dino.js';
 import * as candy from './backgrounds-candy.js';
 import * as toys from './backgrounds-toys.js';
+import * as haunted from './backgrounds-haunted.js';
 
-const CHAPTERS = [med, train, city, polar, castle, outback, islands, fairground, wheels, ocean, moon, dino, candy, toys];
+const CHAPTERS = [med, train, city, polar, castle, outback, islands, fairground, wheels, ocean, moon, dino, candy, toys, haunted];
 
 export const MORE_THEMES = Object.assign({}, ...CHAPTERS.map((c) => c.THEMES));
 export const moreDyn = (...a) => CHAPTERS.some((c) => c.dyn(...a));

@@ -16,8 +16,9 @@ import * as moon from './art-moon.js';
 import * as dino from './art-dino.js';
 import * as candy from './art-candy.js';
 import * as toys from './art-toys.js';
+import * as haunted from './art-haunted.js';
 
-const CHAPTERS = [med, train, city, polar, castle, outback, islands, fairground, wheels, ocean, moon, dino, candy, toys];
+const CHAPTERS = [med, train, city, polar, castle, outback, islands, fairground, wheels, ocean, moon, dino, candy, toys, haunted];
 
 export const MORE_SEG = Object.assign({}, ...CHAPTERS.map((c) => c.SEG));
 export const MORE_OB = Object.assign({}, ...CHAPTERS.map((c) => c.OB));

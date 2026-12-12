@@ -1036,6 +1036,26 @@ export class AudioEngine {
         let i = 0;
         this.every(0.7, 0.71, () => this.tone({ type: 'triangle', f: tune[i++ % tune.length], a: 0.03, d: 0.5, g: 0.003, dest: this.ambBus, pan: 0.3 }));
       }
+    } else if (['pumpkinpatch', 'crookedlane', 'oldhouse', 'attic', 'sockyard', 'lanternparty'].includes(id)) {
+      // Haunted Hill: an autumn wind, crickets out of doors, an owl, creaks and a far-off party
+      const inside = id === 'oldhouse' || id === 'attic';
+      this.loopNoise('lowpass', inside ? 260 : 520, 0.7, inside ? 0.03 : 0.05, { rate: 0.1, depth: 0.03, target: 'gain' });
+      if (!inside) this.loopNoise('bandpass', 4200, 10, 0.02, { rate: 6, depth: 0.015, target: 'gain' });
+      if (id === 'pumpkinpatch') this.every(4, 9, () => this.tone({ type: 'square', f: 520, f2: 380, a: 0.01, d: 0.25, g: 0.006, dest: this.ambBus, pan: 0.4 }));
+      if (id === 'crookedlane' || inside) this.every(5, 11, () => this.tone({ type: 'sawtooth', f: 180, f2: 140, a: 0.2, d: 0.5, g: 0.004, dest: this.ambBus, pan: Math.random() - 0.5 }));
+      if (id === 'oldhouse') {
+        const tune = [440, 523, 494, 392, 440];
+        let i = 0;
+        this.every(0.9, 0.91, () => this.tone({ type: 'triangle', f: tune[i++ % tune.length], a: 0.02, d: 0.7, g: 0.003, dest: this.ambBus, pan: -0.4 }));
+      }
+      if (id === 'sockyard' || id === 'pumpkinpatch') {
+        this.every(9, 16, () => {
+          const t = this.ctx.currentTime;
+          this.tone({ t, f: 400, f2: 370, a: 0.05, d: 0.4, g: 0.018, dest: this.ambBus });
+          this.tone({ t: t + 0.55, f: 390, f2: 360, a: 0.05, d: 0.6, g: 0.018, dest: this.ambBus });
+        });
+      }
+      if (id === 'lanternparty') this.every(0.5, 0.51, () => this.noiseHit({ type: 'lowpass', f: 180, q: 2, a: 0.002, d: 0.12, g: 0.016, dest: this.ambBus, pan: -0.3 }));
     } else if (['toyshelf', 'trainset', 'blockcity', 'dollhouse', 'underbed', 'nightlight'].includes(id)) {
       // the giant bedroom: a quiet room hum, a clock ticking somewhere, and per place the toys
       const dark = id === 'underbed' || id === 'nightlight';

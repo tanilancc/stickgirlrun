@@ -759,6 +759,26 @@ const ENDINGS = [
   {
     title: 'Every window lit on the sea floor.',
     text: (who) => `${who('glide', 'glides')} the little submarine up into the moon pool of the deep station, where every round window is lit and everyone is waiting on the edge to wave. The harbour, the kelp, the reef, the wreck, the whales, and now this. One hundred and twenty-three places, and the lantern fish going round and round.`,
+    note: 'On the wall of the station there is a poster of the moon, and in the morning a little rocket is waiting on a launch pad with your name on the side. Chapter twenty-one is open.',
+  },
+  {
+    title: 'Earthrise over the moon base.',
+    text: (who) => `${who('bring', 'brings')} the little rocket down on the landing pad, the door of the big dome slides open, and everyone in their space suits comes out to wave. The pad, the clouds, the station, the rocks, the dusty plain, and now this. One hundred and twenty-nine places, and the whole blue Earth rising over the rim.`,
+    note: 'On the way home the rocket comes down in the wrong valley, a hidden one full of ferns, and something with a very long neck pokes its head out to say hello. Chapter twenty-two is open.',
+  },
+  {
+    title: 'Sunset with the herd.',
+    text: (who) => `${who('ride', 'rides')} the little long-neck up the last hill as the volcano glows orange, and the whole herd is there round a campfire, with a brand new baby just out of its egg. The ferns, the herd, the tar, the river, the nest, and now this. One hundred and thirty-five places, and the sky going pink over all of them.`,
+    note: 'In the morning the little long-neck walks you to the edge of the valley and points over the hill, where the trees look like lollipops and the air smells of peppermint. Chapter twenty-three is open.',
+  },
+  {
+    title: 'A candle on every tower.',
+    text: (who) => `${who('run', 'runs')} up the last iced hill to the cake castle just as they light the final candle, and there is a table as long as a street and the biggest slice saved for you. The lollipops, the chocolate, the gingerbread, the floss, the jelly, and now this. One hundred and forty-one places, and sprinkles coming down like snow.`,
+    note: 'You take one bite of the very last cake, everything goes whoosh, and when you look round you are the size of a toy on a bookshelf in a big sunny bedroom. Chapter twenty-four is open.',
+  },
+  {
+    title: 'The toys stay up late.',
+    text: (who) => `${who('come', 'comes')} out from under the bed into the glow of the night-light, where the drum is going and the teddy bear has saved a seat at the table. The shelf, the train, the blocks, the dollhouse, the dark under the bed, and now this. One hundred and forty-seven places, and the stickers on the ceiling shining like stars.`,
     note: `That is every stage. The long way round still goes on and on, through all ${NUM_WORDS[STAGES.length]} places.`,
   },
 ];
